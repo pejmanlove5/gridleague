@@ -1,0 +1,17 @@
+{
+  "name": "gridleague",
+  "version": "0.1.0",
+  "private": true,
+  "description": "GridLeague - a daily puzzle league for Pi Network Pioneers (Pi Next hackathon entry)",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server/index.js",
+    "dev": "MOCK_PI=1 node --disable-warning=ExperimentalWarning server/index.js",
+    "test": "node --disable-warning=ExperimentalWarning --test \"test/*.test.js\"",
+    "screenshots": "node scripts/screenshots.mjs"
+  }
+}

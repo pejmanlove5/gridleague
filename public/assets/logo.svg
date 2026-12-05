@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="GridLeague">
+  <rect width="512" height="512" rx="112" fill="#0f1720"/>
+  <g transform="translate(96 96)">
+    <rect x="0"   y="0"   width="96" height="96" rx="22" fill="#1f3a4d"/>
+    <rect x="112" y="0"   width="96" height="96" rx="22" fill="#1f3a4d"/>
+    <rect x="224" y="0"   width="96" height="96" rx="22" fill="#3dd6b0"/>
+    <rect x="0"   y="112" width="96" height="96" rx="22" fill="#3dd6b0"/>
+    <rect x="112" y="112" width="96" height="96" rx="22" fill="#ffb454"/>
+    <rect x="224" y="112" width="96" height="96" rx="22" fill="#1f3a4d"/>
+    <rect x="0"   y="224" width="96" height="96" rx="22" fill="#1f3a4d"/>
+    <rect x="112" y="224" width="96" height="96" rx="22" fill="#3dd6b0"/>
+    <rect x="224" y="224" width="96" height="96" rx="22" fill="#1f3a4d"/>
+    <path d="M146 160l14 14 30-32" fill="none" stroke="#0f1720" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

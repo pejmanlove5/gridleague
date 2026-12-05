@@ -1,0 +1,26 @@
+/* Shared by privacy.html and terms.html. Follows the system light/dark setting. */
+:root {
+  color-scheme: dark light;
+  --bg: #0f1720; --surface: #182533; --line: #2a3b4e; --text: #e9eff6; --muted: #98a9bc; --accent: #3dd6b0;
+}
+@media (prefers-color-scheme: light) {
+  :root { --bg: #f4f1e8; --surface: #ffffff; --line: #dcd5c4; --text: #1d2733; --muted: #566678; --accent: #0b7d68; }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Arabic", sans-serif;
+}
+main { max-width: 760px; margin: 0 auto; padding: 24px 18px 64px; }
+a { color: var(--accent); }
+h1 { font-size: 28px; line-height: 1.2; margin: 8px 0 4px; }
+h2 { font-size: 19px; margin: 32px 0 6px; padding-top: 8px; border-top: 1px solid var(--line); }
+p, li { color: var(--text); }
+ul { padding-inline-start: 22px; }
+li { margin: 4px 0; }
+.meta { color: var(--muted); font-size: 14px; margin: 0 0 18px; }
+.note { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; margin: 16px 0; }
+.back { display: inline-block; margin-bottom: 8px; text-decoration: none; font-weight: 700; }
+table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 15px; }
+th, td { text-align: start; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; }
