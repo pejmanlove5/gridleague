@@ -1,0 +1,2982 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0f1720">
+  <meta name="description" content="GridLeague: a fresh Sudoku league every day for Pioneers. Keep your streak, climb the weekly league.">
+  <title>GridLeague</title>
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkdyaWRMZWFndWUiPgogIDxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTEyIiBmaWxsPSIjMGYxNzIwIi8+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTYgOTYpIj4KICAgIDxyZWN0IHg9IjAiICAgeT0iMCIgICB3aWR0aD0iOTYiIGhlaWdodD0iOTYiIHJ4PSIyMiIgZmlsbD0iIzFmM2E0ZCIvPgogICAgPHJlY3QgeD0iMTEyIiB5PSIwIiAgIHdpZHRoPSI5NiIgaGVpZ2h0PSI5NiIgcng9IjIyIiBmaWxsPSIjMWYzYTRkIi8+CiAgICA8cmVjdCB4PSIyMjQiIHk9IjAiICAgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiByeD0iMjIiIGZpbGw9IiMzZGQ2YjAiLz4KICAgIDxyZWN0IHg9IjAiICAgeT0iMTEyIiB3aWR0aD0iOTYiIGhlaWdodD0iOTYiIHJ4PSIyMiIgZmlsbD0iIzNkZDZiMCIvPgogICAgPHJlY3QgeD0iMTEyIiB5PSIxMTIiIHdpZHRoPSI5NiIgaGVpZ2h0PSI5NiIgcng9IjIyIiBmaWxsPSIjZmZiNDU0Ii8+CiAgICA8cmVjdCB4PSIyMjQiIHk9IjExMiIgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiByeD0iMjIiIGZpbGw9IiMxZjNhNGQiLz4KICAgIDxyZWN0IHg9IjAiICAgeT0iMjI0IiB3aWR0aD0iOTYiIGhlaWdodD0iOTYiIHJ4PSIyMiIgZmlsbD0iIzFmM2E0ZCIvPgogICAgPHJlY3QgeD0iMTEyIiB5PSIyMjQiIHdpZHRoPSI5NiIgaGVpZ2h0PSI5NiIgcng9IjIyIiBmaWxsPSIjM2RkNmIwIi8+CiAgICA8cmVjdCB4PSIyMjQiIHk9IjIyNCIgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiByeD0iMjIiIGZpbGw9IiMxZjNhNGQiLz4KICAgIDxwYXRoIGQ9Ik0xNDYgMTYwbDE0IDE0IDMwLTMyIiBmaWxsPSJub25lIiBzdHJva2U9IiMwZjE3MjAiIHN0cm9rZS13aWR0aD0iMTQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDwvZz4KPC9zdmc+Cg==" type="image/svg+xml">
+  <style>
+/* GridLeague - mobile first, RTL aware (logical properties), themeable through CSS variables. */
+:root {
+  --bg: #0f1720; --surface: #182533; --surface2: #213245; --line: #2a3b4e; --strong: #51677f;
+  --text: #e9eff6; --muted: #98a9bc; --accent: #3dd6b0; --accent-ink: #052a21; --accent2: #ffb454;
+  --bad: #ff7070; --good: #46d37f; --given: #e9eff6; --user: #6fe3c8; --hintc: #ffb454;
+  --sel: #2f5573; --peer: #1c2e40; --same: #24494a; --conf: rgba(255, 112, 112, .24);
+  --hero: linear-gradient(135deg, #17384a, #11404a); --radius: 16px; --shadow: 0 10px 28px rgba(0, 0, 0, .38);
+  color-scheme: dark;
+}
+[data-theme="light"] {
+  --bg: #f4f1e8; --surface: #ffffff; --surface2: #efebe0; --line: #dcd5c4; --strong: #8b8574;
+  --text: #1d2733; --muted: #566678; --accent: #0f9d82; --accent-ink: #ffffff; --accent2: #b36200;
+  --bad: #cf3f3f; --good: #1f9d55; --given: #1d2733; --user: #0b7f69; --hintc: #a55a00;
+  --sel: #bfe4dc; --peer: #ebe6d8; --same: #d3ece6; --conf: rgba(207, 63, 63, .16);
+  --hero: linear-gradient(135deg, #d8efe9, #f3e9cf); --shadow: 0 10px 24px rgba(60, 50, 20, .14); color-scheme: light;
+}
+[data-theme="contrast"] {
+  --bg: #000; --surface: #0a0a0a; --surface2: #151515; --line: #fff; --strong: #fff;
+  --text: #fff; --muted: #e3e3e3; --accent: #ffe600; --accent-ink: #000; --accent2: #7df9ff;
+  --bad: #ff6b6b; --good: #5dff8f; --given: #fff; --user: #ffe600; --hintc: #7df9ff;
+  --sel: #26267a; --peer: #181818; --same: #3a3a00; --conf: rgba(255, 90, 90, .35); --hero: #111;
+}
+[data-theme="aurora"] {
+  --bg: #0a1522; --surface: #10243a; --surface2: #173250; --line: #244a6d; --strong: #4f7fa8;
+  --text: #e6f4ff; --muted: #92b4d3; --accent: #5ef0c6; --accent-ink: #032b22; --accent2: #6aa6ff;
+  --user: #7ff5d6; --hintc: #8ab8ff; --sel: #1f5078; --peer: #112b45; --same: #17505f;
+  --hero: linear-gradient(135deg, #0f4a6e, #0c7a68);
+}
+[data-theme="sunset"] {
+  --bg: #1d1218; --surface: #2b1a23; --surface2: #3a212e; --line: #5a3344; --strong: #8f5a70;
+  --text: #ffeee6; --muted: #d6aa9d; --accent: #ff8a5c; --accent-ink: #2b0f06; --accent2: #ffd166;
+  --user: #ffb08a; --hintc: #ffd166; --sel: #61303d; --peer: #2d1b24; --same: #523029;
+  --hero: linear-gradient(135deg, #6b2f44, #8a4a2c);
+}
+[data-theme="paper"] {
+  --bg: #efe6d2; --surface: #f8f1e0; --surface2: #eadfc3; --line: #d2c3a0; --strong: #8b7a58;
+  --text: #3b2f22; --muted: #7b6a53; --accent: #8a5a2b; --accent-ink: #fff7e8; --accent2: #2f7d6b;
+  --bad: #b83a3a; --good: #2f7d4b; --given: #2b2118; --user: #7a4a1d; --hintc: #2f7d6b;
+  --sel: #e1cfa8; --peer: #ece0c4; --same: #e4d6b2; --conf: rgba(184, 58, 58, .16);
+  --hero: linear-gradient(135deg, #f1e3c2, #e6d3a6); --shadow: 0 10px 24px rgba(80, 60, 20, .16); color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text); min-height: 100dvh;
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Arabic", Tahoma, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+button, select, input { font: inherit; color: inherit; }
+a { color: var(--accent); }
+h1, h2, h3, p { margin: 0; }
+svg.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+[hidden] { display: none !important; }
+
+.shell { width: min(100%, 520px); margin: 0 auto; min-height: 100dvh; display: flex; flex-direction: column; padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+.topbar { display: flex; align-items: center; gap: 10px; padding: 12px 16px; position: sticky; top: 0; z-index: 5; background: var(--bg); }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: .2px; margin-inline-end: auto; text-decoration: none; color: var(--text); }
+.brand img { width: 30px; height: 30px; border-radius: 8px; }
+.chips { display: flex; gap: 8px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.chip svg.i { width: 16px; height: 16px; }
+.chip.flame svg { color: #ff9f43; }
+.chip.shield svg { color: var(--accent); }
+.view { padding: 4px 16px 24px; outline: none; }
+.stack > * + * { margin-top: 14px; }
+.muted { color: var(--muted); }
+.small { font-size: 14px; }
+.center { text-align: center; }
+.grow { flex: 1; min-width: 0; }
+.row-flex { display: flex; align-items: center; gap: 12px; }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+.card h2 { font-size: 18px; margin-bottom: 4px; }
+.hero { background: var(--hero); border: 1px solid var(--line); border-radius: 22px; padding: 22px 18px; }
+.hero h1 { font-size: 28px; line-height: 1.2; margin-bottom: 8px; }
+.puzzle-card { display: flex; align-items: center; gap: 14px; }
+.puzzle-card .grow h3 { font-size: 17px; }
+.status { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: var(--surface2); color: var(--muted); }
+.status.solved { background: color-mix(in srgb, var(--good) 22%, transparent); color: var(--good); }
+.status.playing { background: color-mix(in srgb, var(--accent2) 22%, transparent); color: var(--accent2); }
+.mini-grid { width: 52px; height: 52px; border-radius: 12px; display: grid; gap: 2px; padding: 4px; background: var(--surface2); flex: none; direction: ltr; }
+.mini-grid i { background: var(--line); border-radius: 3px; }
+.mini-grid i.on { background: var(--accent); }
+
+.btn { min-height: 48px; padding: 0 18px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface2); font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; color: var(--text); }
+.btn:active { transform: translateY(1px); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn.ghost { background: transparent; }
+.btn.danger { background: transparent; color: var(--bad); border-color: var(--bad); }
+.btn.block { width: 100%; }
+.btn.small { min-height: 40px; padding: 0 14px; font-size: 14px; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.back { background: none; border: 0; color: var(--text); min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 12px; margin-inline-start: -10px; }
+html[dir="rtl"] .back svg { transform: scaleX(-1); }
+
+.tabbar { position: fixed; inset-inline: 0; bottom: 0; margin-inline: auto; width: min(100%, 520px); display: grid; grid-template-columns: repeat(4, 1fr); background: var(--surface); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); z-index: 6; }
+.tab { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 9px 4px 8px; font-size: 12px; font-weight: 700; color: var(--muted); text-decoration: none; min-height: 56px; }
+.tab[aria-current="page"] { color: var(--accent); }
+
+/* ---- board ---- */
+.board { direction: ltr; display: grid; grid-template-columns: repeat(var(--n), 1fr); width: min(100%, 440px); margin: 0 auto; border: 2px solid var(--strong); border-radius: 14px; overflow: hidden; background: var(--surface); font-size: calc(min(100vw - 36px, 440px) / var(--n) * .52); touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.cell { aspect-ratio: 1; border: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: transparent; padding: 0; margin: 0; display: flex; align-items: center; justify-content: center; cursor: pointer; position: relative; line-height: 1; border-radius: 0; font-variant-numeric: tabular-nums; }
+.cell.bx { border-right: 2px solid var(--strong); }
+.cell.by { border-bottom: 2px solid var(--strong); }
+.cell.ec { border-right-color: transparent; }
+.cell.er { border-bottom-color: transparent; }
+.cell.peer { background: var(--peer); }
+.cell.same { background: var(--same); }
+.cell.conf { background: var(--conf); }
+.cell.sel { background: var(--sel); box-shadow: inset 0 0 0 2px var(--accent); }
+.cell .v { font-weight: 600; }
+.cell.given .v { color: var(--given); font-weight: 800; }
+.cell.user .v { color: var(--user); }
+.cell.hint .v { color: var(--hintc); font-weight: 800; }
+.cell.conf .v { color: var(--bad); }
+.notes { display: grid; grid-template-columns: repeat(var(--nc), 1fr); align-content: center; width: 100%; height: 100%; padding: 8%; font-size: .42em; color: var(--muted); font-weight: 700; }
+.notes span { display: flex; align-items: center; justify-content: center; }
+.notes span.off { visibility: hidden; }
+.game-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.game-head h2 { font-size: 18px; margin-inline-end: auto; }
+.timer { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+.tools { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 14px; }
+.tool { min-height: 54px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 12px; font-weight: 700; cursor: pointer; position: relative; }
+.tool[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.tool .count { position: absolute; top: 3px; inset-inline-end: 6px; font-size: 11px; color: var(--accent2); }
+.pad { direction: ltr; display: grid; grid-template-columns: repeat(var(--padcols), 1fr); gap: 7px; margin-top: 10px; }
+.pad button { min-height: 54px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface2); font-size: 22px; font-weight: 700; cursor: pointer; padding: 0; }
+.pad button.done { opacity: .3; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 13px; color: var(--muted); }
+
+/* ---- lists ---- */
+.seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 4px; gap: 4px; }
+.seg button { min-height: 40px; border: 0; border-radius: 10px; background: transparent; font-weight: 700; font-size: 14px; color: var(--muted); cursor: pointer; }
+.seg button[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); }
+.list { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.item { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-bottom: 1px solid var(--line); border-inline-start: 4px solid transparent; }
+.item:last-child { border-bottom: 0; }
+.item.me { background: var(--sel); }
+.item.promote { border-inline-start-color: var(--good); }
+.item.demote { border-inline-start-color: var(--bad); }
+.rank { width: 30px; font-weight: 800; text-align: center; font-variant-numeric: tabular-nums; color: var(--muted); }
+.name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; }
+.pts { font-weight: 800; font-variant-numeric: tabular-nums; }
+.badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-weight: 800; font-size: 13px; background: color-mix(in srgb, var(--tc, var(--accent)) 22%, transparent); color: var(--tc, var(--accent)); border: 1px solid color-mix(in srgb, var(--tc, var(--accent)) 50%, transparent); }
+.tier-bronze { --tc: #d98a4c; } .tier-silver { --tc: #c4cdd9; } .tier-gold { --tc: #f2c14e; } .tier-sapphire { --tc: #5aa4ff; } .tier-diamond { --tc: #7be0ff; }
+.stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+.stat b { display: block; font-size: 24px; font-variant-numeric: tabular-nums; }
+.shop-item { display: flex; gap: 14px; align-items: center; }
+.shop-ico { width: 46px; height: 46px; border-radius: 14px; background: var(--surface2); display: grid; place-items: center; color: var(--accent); flex: none; }
+.field { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.field:last-child { border-bottom: 0; }
+.field select { background: var(--surface2); border: 1px solid var(--line); border-radius: 12px; min-height: 44px; padding: 0 10px; max-width: 55%; }
+.switch { appearance: none; -webkit-appearance: none; width: 52px; height: 30px; border-radius: 999px; background: var(--surface2); border: 1px solid var(--line); position: relative; cursor: pointer; flex: none; transition: background .15s; }
+.switch::after { content: ""; position: absolute; top: 3px; inset-inline-start: 3px; width: 22px; height: 22px; border-radius: 50%; background: var(--muted); transition: inset-inline-start .15s, background .15s; }
+.switch:checked { background: var(--accent); }
+.switch:checked::after { inset-inline-start: 25px; background: var(--accent-ink); }
+.code { font-family: ui-monospace, Menlo, Consolas, monospace; background: var(--surface2); padding: 2px 8px; border-radius: 8px; direction: ltr; display: inline-block; }
+
+/* ---- overlays ---- */
+#toasts { position: fixed; bottom: calc(76px + env(safe-area-inset-bottom)); inset-inline: 0; display: flex; flex-direction: column-reverse; align-items: center; gap: 8px; z-index: 30; pointer-events: none; padding: 0 12px; }
+body:has(.shell[data-mode="play"]) #toasts { bottom: calc(18px + env(safe-area-inset-bottom)); }
+.toast { background: var(--surface2); border: 1px solid var(--strong); border-radius: 14px; padding: 10px 16px; box-shadow: var(--shadow); font-weight: 700; max-width: 440px; animation: rise .2s ease-out; }
+.toast.bad { border-color: var(--bad); } .toast.good { border-color: var(--good); }
+.overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, .6); display: flex; align-items: flex-end; justify-content: center; z-index: 20; padding: 12px; }
+.sheet { width: min(100%, 440px); background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 20px; box-shadow: var(--shadow); animation: rise .22s ease-out; max-height: 90dvh; overflow: auto; }
+.sheet h2 { font-size: 22px; margin-bottom: 8px; }
+.sheet .actions { display: grid; gap: 10px; margin-top: 16px; }
+.result-points { font-size: 52px; font-weight: 900; line-height: 1; color: var(--accent); font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
+.skeleton { height: 76px; border-radius: var(--radius); background: linear-gradient(90deg, var(--surface), var(--surface2), var(--surface)); background-size: 200% 100%; animation: shimmer 1.2s infinite linear; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+@keyframes drop { from { transform: translateY(-12px); opacity: 0; } }
+@keyframes rise { from { transform: translateY(24px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+@media (min-width: 560px) { .overlay { align-items: center; } }
+
+/* ---- additions ---- */
+.plain { text-decoration: none; color: inherit; }
+.gap12 { height: 12px; }
+.mt10 { margin-top: 10px; }
+.how { display: flex; gap: 14px; align-items: center; }
+.demo-banner { background: var(--accent2); color: #1b1b1b; font-size: 13px; font-weight: 700; text-align: center; padding: 6px 12px; }
+.shell[data-mode="play"] .tabbar { display: none; }
+.shell[data-mode="play"] { padding-bottom: 28px; }
+.badge svg.i { width: 14px; height: 14px; }
+.item svg.i { width: 14px; height: 14px; vertical-align: -2px; color: var(--accent2); }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-inline-end: 6px; }
+.dot.good { background: var(--good); } .dot.bad { background: var(--bad); }
+
+</style>
+  </head>
+<body>
+  <div id="app"></div>
+  <noscript><p style="padding:24px">GridLeague needs JavaScript. / برای اجرای برنامه جاوااسکریپت لازم است.</p></noscript>
+<script>window.__GL_LEGAL__ = {"privacy.html":"<!doctype html>\n<html lang=\"en\" dir=\"ltr\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n  <meta name=\"color-scheme\" content=\"dark light\">\n  <title>Privacy Policy · GridLeague</title>\n  <style>\n/* Shared by privacy.html and terms.html. Follows the system light/dark setting. */\n:root {\n  color-scheme: dark light;\n  --bg: #0f1720; --surface: #182533; --line: #2a3b4e; --text: #e9eff6; --muted: #98a9bc; --accent: #3dd6b0;\n}\n@media (prefers-color-scheme: light) {\n  :root { --bg: #f4f1e8; --surface: #ffffff; --line: #dcd5c4; --text: #1d2733; --muted: #566678; --accent: #0b7d68; }\n}\n* { box-sizing: border-box; }\nbody {\n  margin: 0; background: var(--bg); color: var(--text);\n  font: 16px/1.65 system-ui, -apple-system, \"Segoe UI\", Roboto, \"Noto Sans\", \"Noto Sans Arabic\", sans-serif;\n}\nmain { max-width: 760px; margin: 0 auto; padding: 24px 18px 64px; }\na { color: var(--accent); }\nh1 { font-size: 28px; line-height: 1.2; margin: 8px 0 4px; }\nh2 { font-size: 19px; margin: 32px 0 6px; padding-top: 8px; border-top: 1px solid var(--line); }\np, li { color: var(--text); }\nul { padding-inline-start: 22px; }\nli { margin: 4px 0; }\n.meta { color: var(--muted); font-size: 14px; margin: 0 0 18px; }\n.note { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; margin: 16px 0; }\n.back { display: inline-block; margin-bottom: 8px; text-decoration: none; font-weight: 700; }\ntable { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 15px; }\nth, td { text-align: start; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }\nth { color: var(--muted); font-weight: 600; }\n\n</style>\n</head>\n<body>\n<main>\n  <h1>Privacy Policy</h1>\n  <p class=\"meta\">Last updated: 3 December 2026</p>\n\n  <p>GridLeague is a daily Sudoku league for Pi Network Pioneers, designed and built by Pejman. This page explains in plain language what the app stores, why, for how long, and how you can delete it.</p>\n\n  <div class=\"note\"><strong>Independent app.</strong> GridLeague is not made, operated or endorsed by Pi Network or the Pi Core Team. Signing in and payments run through Pi Network&rsquo;s own SDK and servers, which follow Pi&rsquo;s own terms and privacy policy.</div>\n\n  <h2>1. What we collect</h2>\n  <table>\n    <tr><th>Data</th><th>Why</th></tr>\n    <tr><td>Your Pi user ID and Pi username, received when you sign in with Pi. We ask Pi for the <em>username</em> and <em>payments</em> permissions only.</td><td>To recognise you, show your name on leaderboards and keep your progress.</td></tr>\n    <tr><td>Game data: puzzles started and solved, solve times, hints used, points, streak, streak shields, weekly league group and rank.</td><td>To run the daily puzzles, streaks and leagues.</td></tr>\n    <tr><td>Settings: language, appearance (theme), whether you want a daily reminder, whether your name is hidden on leaderboards.</td><td>To remember your choices on every device.</td></tr>\n    <tr><td>Purchases made with Pi: payment ID, product, amount, status, transaction ID and times.</td><td>To deliver what you bought, prevent double delivery and keep accounting records.</td></tr>\n    <tr><td>Invitations: if you open an invite link, the Pioneer who invited you.</td><td>To give both of you the invite bonus.</td></tr>\n  </table>\n  <p>We do <strong>not</strong> ask for your email address, phone number, real name, contacts, photos or location. There is no advertising and no third-party analytics or tracking in the app.</p>\n\n  <h2>2. On your device</h2>\n  <p>The app keeps a sign-in token, your language, theme and a remembered invite code in your browser&rsquo;s local storage. It does not use cookies. Practice puzzles are generated on your device and are not sent to us.</p>\n\n  <h2>3. Network addresses</h2>\n  <p>Your IP address is used only in server memory for a short time to limit abuse (rate limiting). It is not written to our database. Our hosting provider may keep standard access logs.</p>\n\n  <h2>4. Who can see it</h2>\n  <ul>\n    <li><strong>Other players</strong> see your username, points, times and rank on leaderboards. In <em>Me → Settings</em> you can hide your name; you then appear as an anonymous &ldquo;Pioneer&rdquo; with a short code.</li>\n    <li><strong>Pi Network</strong> processes sign-in and payments. The app loads Pi&rsquo;s SDK from sdk.minepi.com. If you turn on the daily reminder, the app asks Pi to deliver a notification to your Pi user ID.</li>\n    <li><strong>Our hosting provider</strong> stores the database on our behalf.</li>\n    <li>We do not sell your data and do not share it for advertising. We may disclose data if the law requires it.</li>\n  </ul>\n\n  <h2>5. How long we keep it</h2>\n  <ul>\n    <li>Individual puzzle records: about 120 days.</li>\n    <li>Weekly league records: about 10 weeks.</li>\n    <li>Your profile, streak and totals: until you delete your account.</li>\n    <li>Payment records: kept for accounting and to settle disputes, even after you delete your account. After deletion they are linked only to your Pi user ID, not to your username.</li>\n  </ul>\n\n  <h2>6. Your choices</h2>\n  <ul>\n    <li><strong>Delete everything:</strong> <em>Me → Delete my account and data</em>. Your profile, plays, league history and invite links are erased and cannot be restored.</li>\n    <li><strong>Hide your name</strong> on leaderboards, or <strong>turn off reminders</strong>, any time in <em>Me → Settings</em>.</li>\n    <li>Ask us for a copy of your data or for help with deletion using the contact below.</li>\n  </ul>\n\n  <h2>7. Security</h2>\n  <p>The app is served over HTTPS. Every payment is checked against Pi&rsquo;s servers before anything is delivered. We never ask for your Pi wallet passphrase and you should never share it with anyone, including this app.</p>\n\n  <h2>8. Children</h2>\n  <p>The app is meant for people who may use Pi Network under Pi&rsquo;s own terms. We do not knowingly collect data from children.</p>\n\n  <h2>9. Changes</h2>\n  <p>If we change what we collect, we will update this page and its date before the change takes effect.</p>\n\n  <h2>10. Contact</h2>\n  <p>Questions or requests: the developer, Pejman.</p>\n</main>\n</body>\n</html>\n","terms.html":"<!doctype html>\n<html lang=\"en\" dir=\"ltr\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n  <meta name=\"color-scheme\" content=\"dark light\">\n  <title>Terms of Use · GridLeague</title>\n  <style>\n/* Shared by privacy.html and terms.html. Follows the system light/dark setting. */\n:root {\n  color-scheme: dark light;\n  --bg: #0f1720; --surface: #182533; --line: #2a3b4e; --text: #e9eff6; --muted: #98a9bc; --accent: #3dd6b0;\n}\n@media (prefers-color-scheme: light) {\n  :root { --bg: #f4f1e8; --surface: #ffffff; --line: #dcd5c4; --text: #1d2733; --muted: #566678; --accent: #0b7d68; }\n}\n* { box-sizing: border-box; }\nbody {\n  margin: 0; background: var(--bg); color: var(--text);\n  font: 16px/1.65 system-ui, -apple-system, \"Segoe UI\", Roboto, \"Noto Sans\", \"Noto Sans Arabic\", sans-serif;\n}\nmain { max-width: 760px; margin: 0 auto; padding: 24px 18px 64px; }\na { color: var(--accent); }\nh1 { font-size: 28px; line-height: 1.2; margin: 8px 0 4px; }\nh2 { font-size: 19px; margin: 32px 0 6px; padding-top: 8px; border-top: 1px solid var(--line); }\np, li { color: var(--text); }\nul { padding-inline-start: 22px; }\nli { margin: 4px 0; }\n.meta { color: var(--muted); font-size: 14px; margin: 0 0 18px; }\n.note { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; margin: 16px 0; }\n.back { display: inline-block; margin-bottom: 8px; text-decoration: none; font-weight: 700; }\ntable { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 15px; }\nth, td { text-align: start; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }\nth { color: var(--muted); font-weight: 600; }\n\n</style>\n</head>\n<body>\n<main>\n  <h1>Terms of Use</h1>\n  <p class=\"meta\">Last updated: 3 December 2026</p>\n\n  <p>By using GridLeague you agree to these terms. If you do not agree, please do not use the app. Please also read the Privacy Policy.</p>\n\n  <div class=\"note\"><strong>Independent app.</strong> GridLeague was designed and built by Pejman. It is not made, operated or endorsed by Pi Network or the Pi Core Team. Your use of Pi sign-in and Pi payments is also subject to Pi Network&rsquo;s own terms.</div>\n\n  <h2>1. The game</h2>\n  <p>GridLeague offers daily Sudoku puzzles, streaks and weekly leagues. Points and ranks are for fun and for bragging rights. The app does not promise prizes, income or any other reward.</p>\n\n  <h2>2. Your account</h2>\n  <p>You sign in with your Pi account. You are responsible for what happens under it. Do not share your Pi passphrase with anyone; this app will never ask for it.</p>\n\n  <h2>3. Fair play</h2>\n  <ul>\n    <li>Play as one person with one Pi account. No bots, scripts, solvers or other automation.</li>\n    <li>Do not try to attack, overload or reverse-engineer the service, or to get points or items you did not earn.</li>\n    <li>We may remove scores or suspend accounts that break these rules.</li>\n  </ul>\n\n  <h2>4. Optional purchases</h2>\n  <ul>\n    <li>Extras such as streak shields, extra hints, colour themes and a supporter badge are bought with Pi through Pi Browser. They are optional.</li>\n    <li>Nothing you can buy adds points. Hints always cost points, so spending Pi does not decide who wins a league.</li>\n    <li>Items are digital and are delivered once the payment is confirmed with Pi&rsquo;s servers. If a payment went through but the item did not arrive, contact us and we will fix it or refund it.</li>\n    <li>Pi has no value guaranteed by us. Nothing in the app is financial advice.</li>\n  </ul>\n\n  <h2>5. Availability</h2>\n  <p>We try to keep the app running, but it is provided &ldquo;as is&rdquo;, without guarantees. Features, prices and puzzles may change, and the service may be interrupted or stopped.</p>\n\n  <h2>6. Liability</h2>\n  <p>To the extent the law allows, we are not liable for indirect or consequential losses arising from the use of the app. Nothing in these terms limits rights that cannot be limited by law.</p>\n\n  <h2>7. Deleting your account</h2>\n  <p>You can delete your account and data at any time in <em>Me → Delete my account and data</em>. We may also close accounts that break these terms.</p>\n\n  <h2>8. Changes</h2>\n  <p>We may update these terms. The date at the top shows the latest version. Continuing to use the app after a change means you accept it.</p>\n\n  <h2>9. Contact</h2>\n  <p>Questions: the developer, Pejman.</p>\n</main>\n</body>\n</html>\n"};</script>
+<script>
+(function () {
+  'use strict';
+  var defs = {
+"js/api.js": function (exports, require, module) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.ApiError = exports.storedToken = void 0;
+exports.setToken = setToken;
+exports.api = api;
+exports.loadMe = loadMe;
+const state_js_1 = require("./state.js");
+const TOKEN_KEY = 'gl:token';
+function setToken(token) {
+    if (token)
+        state_js_1.store.set(TOKEN_KEY, token);
+    else
+        state_js_1.store.remove(TOKEN_KEY);
+    (0, state_js_1.patch)({ token: token || null });
+}
+const storedToken = () => state_js_1.store.get(TOKEN_KEY);
+exports.storedToken = storedToken;
+class ApiError extends Error {
+    constructor(status, code) {
+        super(code || `http_${status}`);
+        this.status = status;
+        this.code = code || `http_${status}`;
+    }
+}
+exports.ApiError = ApiError;
+/** JSON request helper. The session travels as a Bearer token (cookies do not work inside Pi Browser on iOS). */
+async function api(method, path, body) {
+    const headers = {};
+    if (body !== undefined)
+        headers['Content-Type'] = 'application/json';
+    if (state_js_1.state.token)
+        headers.Authorization = `Bearer ${state_js_1.state.token}`;
+    let res;
+    try {
+        res = await fetch(path, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) });
+    }
+    catch {
+        throw new ApiError(0, 'offline');
+    }
+    let json = {};
+    try {
+        json = await res.json();
+    }
+    catch {
+        /* empty body */
+    }
+    if (!res.ok) {
+        if (res.status === 401 && state_js_1.state.token && !path.startsWith('/api/auth')) {
+            setToken(null);
+            (0, state_js_1.patch)({ user: null, today: null, league: null, lastWeek: null });
+        }
+        throw new ApiError(res.status, json.error);
+    }
+    return json;
+}
+/** Refresh profile, today's status and league summary in one round trip. */
+async function loadMe() {
+    const me = await api('GET', '/api/me');
+    (0, state_js_1.patch)({ user: me.user, today: me.today, league: me.league, lastWeek: me.lastWeek, offset: me.serverNow - Date.now() });
+    return me;
+}
+
+},
+"js/board.js": function (exports, require, module) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.createBoard = createBoard;
+const sudoku_js_1 = require("../shared/sudoku.js");
+const h_js_1 = require("./h.js");
+const i18n_js_1 = require("./i18n.js");
+/**
+ * The sudoku board: rendering, selection, digits, pencil notes, undo and locked hint cells.
+ * No network code in here; the screen around it decides what to do with changes.
+ */
+function createBoard({ kind, puzzle, values, notes, hints = [], onChange }) {
+    const geo = (0, sudoku_js_1.geometry)(kind);
+    const { n, cells, br, bc, row, col, peers } = geo;
+    const given = Array.from(puzzle, Number);
+    const vals = values && values.length === cells ? values.slice() : given.slice();
+    const nts = notes && notes.length === cells ? notes.slice() : new Array(cells).fill(0);
+    const hintDigits = new Map();
+    let sel = Math.max(0, given.indexOf(0));
+    let noteMode = false;
+    let locked = false;
+    const history = [];
+    for (let i = 0; i < cells; i++)
+        if (given[i])
+            vals[i] = given[i]; // restored progress can never alter givens
+    for (const { cell, digit } of hints) {
+        hintDigits.set(cell, digit);
+        vals[cell] = digit;
+        nts[cell] = 0;
+    }
+    const el = (0, h_js_1.h)('div', { class: 'board', role: 'group', 'aria-label': (0, i18n_js_1.t)('play.board') });
+    el.style.setProperty('--n', n);
+    el.style.setProperty('--nc', bc);
+    const nodes = [];
+    const signature = new Array(cells).fill('');
+    for (let i = 0; i < cells; i++) {
+        const edges = [
+            (col[i] + 1) % bc === 0 && col[i] < n - 1 ? 'bx' : '',
+            (row[i] + 1) % br === 0 && row[i] < n - 1 ? 'by' : '',
+            col[i] === n - 1 ? 'ec' : '',
+            row[i] === n - 1 ? 'er' : '',
+        ].join(' ');
+        const b = (0, h_js_1.h)('button', { type: 'button', class: 'cell', tabindex: '-1', dataset: { i, edges } });
+        nodes.push(b);
+        el.append(b);
+    }
+    const editable = (i) => !given[i] && !hintDigits.has(i) && !locked;
+    const isPeer = (i) => i !== sel && (row[i] === row[sel] || col[i] === col[sel] || geo.box[i] === geo.box[sel]);
+    function paint() {
+        const bad = (0, sudoku_js_1.conflicts)(vals, kind);
+        const sv = vals[sel];
+        for (let i = 0; i < cells; i++) {
+            const v = vals[i];
+            let cls = `cell ${nodes[i].dataset.edges}`;
+            if (given[i])
+                cls += ' given';
+            else if (hintDigits.has(i))
+                cls += ' hint';
+            else if (v)
+                cls += ' user';
+            if (isPeer(i))
+                cls += ' peer';
+            if (v && v === sv && i !== sel)
+                cls += ' same';
+            if (bad.has(i))
+                cls += ' conf';
+            if (i === sel)
+                cls += ' sel';
+            const sig = `${cls}|${v}|${nts[i]}|${i === sel}`;
+            if (sig === signature[i])
+                continue;
+            signature[i] = sig;
+            const node = nodes[i];
+            node.className = cls;
+            node.tabIndex = i === sel ? 0 : -1;
+            let label = (0, i18n_js_1.t)('play.cell', { r: row[i] + 1, c: col[i] + 1, v: v || (0, i18n_js_1.t)('play.empty') });
+            if (given[i])
+                label += `, ${(0, i18n_js_1.t)('play.given')}`;
+            node.setAttribute('aria-label', label);
+            if (v)
+                node.replaceChildren((0, h_js_1.h)('span', { class: 'v' }, String(v)));
+            else if (nts[i]) {
+                const d = (0, h_js_1.h)('div', { class: 'notes' });
+                for (let k = 1; k <= n; k++)
+                    d.append((0, h_js_1.h)('span', { class: nts[i] & (1 << (k - 1)) ? '' : 'off' }, String(k)));
+                node.replaceChildren(d);
+            }
+            else
+                node.replaceChildren();
+        }
+    }
+    function changed() {
+        paint();
+        onChange?.();
+    }
+    function snapshot() {
+        history.push({ vals: vals.slice(), nts: nts.slice() });
+        if (history.length > 150)
+            history.shift();
+    }
+    function select(i, focus = false) {
+        sel = Math.min(cells - 1, Math.max(0, i));
+        paint();
+        if (focus)
+            nodes[sel].focus({ preventScroll: true });
+    }
+    function move(dr, dc) {
+        const r = Math.min(n - 1, Math.max(0, row[sel] + dr));
+        const c = Math.min(n - 1, Math.max(0, col[sel] + dc));
+        select(r * n + c, true);
+    }
+    function input(d) {
+        if (!editable(sel) || d < 1 || d > n)
+            return false;
+        if (noteMode) {
+            if (vals[sel])
+                return false;
+            snapshot();
+            nts[sel] ^= 1 << (d - 1);
+        }
+        else {
+            snapshot();
+            if (vals[sel] === d)
+                vals[sel] = 0;
+            else {
+                vals[sel] = d;
+                nts[sel] = 0;
+                for (const p of peers[sel])
+                    nts[p] &= ~(1 << (d - 1));
+            }
+        }
+        changed();
+        return true;
+    }
+    function erase() {
+        if (!editable(sel) || (!vals[sel] && !nts[sel]))
+            return;
+        snapshot();
+        vals[sel] = 0;
+        nts[sel] = 0;
+        changed();
+    }
+    function undo() {
+        const s = history.pop();
+        if (!s)
+            return;
+        for (let i = 0; i < cells; i++) {
+            vals[i] = s.vals[i];
+            nts[i] = s.nts[i];
+        }
+        for (const [c, d] of hintDigits)
+            vals[c] = d; // hints are permanent
+        changed();
+    }
+    function applyHint(cell, digit) {
+        hintDigits.set(cell, digit);
+        vals[cell] = digit;
+        nts[cell] = 0;
+        for (const p of peers[cell])
+            nts[p] &= ~(1 << (digit - 1));
+        sel = cell;
+        changed();
+    }
+    el.addEventListener('click', (e) => {
+        const b = e.target.closest('.cell');
+        if (b)
+            select(Number(b.dataset.i));
+    });
+    el.addEventListener('keydown', (e) => {
+        const k = e.key;
+        if (k === 'ArrowUp')
+            move(-1, 0);
+        else if (k === 'ArrowDown')
+            move(1, 0);
+        else if (k === 'ArrowLeft')
+            move(0, -1);
+        else if (k === 'ArrowRight')
+            move(0, 1);
+        else if (/^[1-9]$/.test(k))
+            input(Number(k));
+        else if (k === 'Backspace' || k === 'Delete' || k === '0')
+            erase();
+        else if (k === 'n' || k === 'N')
+            api.toggleNotes();
+        else if ((e.ctrlKey || e.metaKey) && (k === 'z' || k === 'Z'))
+            undo();
+        else
+            return;
+        e.preventDefault();
+    });
+    const api = {
+        el,
+        select,
+        input,
+        erase,
+        undo,
+        applyHint,
+        selected: () => sel,
+        canHint: () => editable(sel),
+        isComplete: () => vals.every((v) => v > 0) && (0, sudoku_js_1.conflicts)(vals, kind).size === 0,
+        grid: () => vals.join(''),
+        progress: () => ({ values: vals.slice(), notes: nts.slice() }),
+        counts: () => {
+            const c = new Array(n).fill(0);
+            for (const v of vals)
+                if (v)
+                    c[v - 1]++;
+            return c;
+        },
+        setLocked: (v) => {
+            locked = v;
+        },
+        toggleNotes: () => {
+            noteMode = !noteMode;
+            api.onMode?.(noteMode);
+            return noteMode;
+        },
+        notesOn: () => noteMode,
+        onMode: null,
+    };
+    paint();
+    return api;
+}
+
+},
+"js/h.js": function (exports, require, module) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.$ = void 0;
+exports.h = h;
+exports.append = append;
+// Tiny DOM helper. Text is always inserted as text nodes, never as HTML, so user names cannot inject markup.
+function h(tag, props, ...kids) {
+    const el = document.createElement(tag);
+    if (props) {
+        for (const [k, v] of Object.entries(props)) {
+            if (v === false || v == null)
+                continue;
+            if (k === 'class')
+                el.className = v;
+            else if (k === 'dataset')
+                Object.assign(el.dataset, v);
+            else if (k.startsWith('on') && typeof v === 'function')
+                el.addEventListener(k.slice(2).toLowerCase(), v);
+            else if (v === true)
+                el.setAttribute(k, '');
+            else
+                el.setAttribute(k, String(v));
+        }
+    }
+    append(el, kids);
+    return el;
+}
+function append(el, kids) {
+    for (const k of kids.flat(Infinity)) {
+        if (k == null || k === false)
+            continue;
+        el.append(k instanceof Node ? k : document.createTextNode(String(k)));
+    }
+    return el;
+}
+const $ = (sel, root = document) => root.querySelector(sel);
+exports.$ = $;
+
+},
+"js/i18n.js": function (exports, require, module) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.lang = exports.LANGS = void 0;
+exports.pickInitialLang = pickInitialLang;
+exports.setLang = setLang;
+exports.t = t;
+exports.fmt = fmt;
+exports.fmtClock = fmtClock;
+exports.fmtDuration = fmtDuration;
+const state_js_1 = require("./state.js");
+exports.LANGS = {
+    en: 'English', fa: 'فارسی', ar: 'العربية', es: 'Español', id: 'Bahasa Indonesia', tr: 'Türkçe', vi: 'Tiếng Việt',
+};
+const RTL = new Set(['fa', 'ar']);
+exports.lang = 'en';
+let dict = {};
+let base = null;
+function pickInitialLang() {
+    const saved = state_js_1.store.get('gl:lang');
+    if (saved && exports.LANGS[saved])
+        return saved;
+    for (const l of navigator.languages || [navigator.language || 'en']) {
+        const code = String(l).slice(0, 2).toLowerCase();
+        if (exports.LANGS[code])
+            return code;
+    }
+    return 'en';
+}
+async function setLang(code) {
+    if (!exports.LANGS[code])
+        code = 'en';
+    if (!base)
+        base = (await Promise.resolve().then(() => require('./locales/en.js'))).default;
+    try {
+        dict = code === 'en' ? base : (await Promise.resolve(`${`./locales/${code}.js`}`).then(s => require(s))).default;
+    }
+    catch {
+        // A missing or broken translation must never block the app: fall back to English.
+        code = 'en';
+        dict = base;
+    }
+    exports.lang = code;
+    document.documentElement.lang = code;
+    document.documentElement.dir = RTL.has(code) ? 'rtl' : 'ltr';
+    state_js_1.store.set('gl:lang', code);
+}
+/** Translate `key`, replacing {placeholders}. Falls back to English, then to the key itself. */
+function t(key, params) {
+    const s = dict[key] ?? base?.[key] ?? key;
+    return params ? s.replace(/\{(\w+)\}/g, (_, k) => (params[k] ?? '')) : s;
+}
+const formats = new Map();
+/** Numbers always use Latin digits so they match the board and the timer in every language. */
+function fmt(n) {
+    if (!formats.has(exports.lang))
+        formats.set(exports.lang, new Intl.NumberFormat(`${exports.lang}-u-nu-latn`));
+    return formats.get(exports.lang).format(n);
+}
+function fmtClock(ms) {
+    const total = Math.max(0, Math.round(ms / 1000));
+    const h = Math.floor(total / 3600);
+    const m = Math.floor((total % 3600) / 60);
+    const s = total % 60;
+    const ss = String(s).padStart(2, '0');
+    return h > 0 ? `${h}:${String(m).padStart(2, '0')}:${ss}` : `${m}:${ss}`;
+}
+function fmtDuration(ms) {
+    const mins = Math.max(0, Math.ceil(ms / 60000));
+    const d = Math.floor(mins / 1440);
+    const hh = Math.floor((mins % 1440) / 60);
+    const mm = mins % 60;
+    if (d > 0)
+        return t('time.dh', { d, h: hh });
+    return t('time.hm', { h: hh, m: mm });
+}
+
+},
+"js/icons.js": function (exports, require, module) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.icon = icon;
+// 24x24 stroke icons (static, trusted markup).
+const P = {
+    flame: 'M12 3c.4 3.2-3 4.8-3 8.6a3 3 0 0 0 6 0c0-1.1-.4-1.9-.9-2.6 2.6 1 4.9 3.2 4.9 6.5a7 7 0 0 1-14 0C5 10 10 8 12 3z',
+    shield: 'M12 3l7 3v5.5c0 4.6-3 7.8-7 9.5-4-1.700-7-4.900-7-9.500V6z',
+    trophy: 'M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 21h8M10 17h4',
+    bag: 'M6 8h12l-1 12H7zM9 8V6a3 3 0 0 1 6 0v2',
+    user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',
+    grid: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
+    bulb: 'M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.500c.700.700 1 1.500 1 2.500h6c0-1 .300-1.800 1-2.500A6 6 0 0 0 12 3z',
+    undo: 'M3 7v6h6M3.500 13a9 9 0 1 1 2.500 6.500',
+    eraser: 'M20 20H9l-5-5L14 5l6 6-4.500 5.500M8 12l7 7',
+    pencil: 'M4 20l1-4L16 5l3 3L8 19zM14 7l3 3',
+    share: 'M12 3v12M8 7l4-4 4 4M5 12v8h14v-8',
+    copy: 'M9 9h11v11H9zM5 15V4h11',
+    check: 'M5 12.500l5 5 9-10.500',
+    back: 'M15 5l-7 7 7 7',
+    lock: 'M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3',
+    star: 'M12 3l2.700 5.600 6.100.9-4.400 4.300 1 6.100L12 17l-5.400 2.900 1-6.100L3.200 9.500l6.100-.9z',
+    palette: 'M12 3a9 9 0 1 0 0 18c1.500 0 2-1 1.500-2-.5-1 0-2 1.500-2h2a3 3 0 0 0 3-3A9 9 0 0 0 12 3zM7.500 11h.01M10 7.500h.01M14 7.500h.01',
+    bolt: 'M13 3L5 14h6l-1 7 8-11h-6z',
+};
+function icon(name, cls = '') {
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('class', `i ${cls}`.trim());
+    svg.setAttribute('aria-hidden', 'true');
+    const path = document.createElementNS(ns, 'path');
+    path.setAttribute('d', P[name] || P.grid);
+    svg.append(path);
+    return svg;
+}
+
+},
+"js/locales/ar.js": function (exports, require, module) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+// Arabic (Modern Standard Arabic, short and friendly). Keys and {placeholders} must match en.js (see test/i18n.test.js).
+exports.default = {
+    'nav.label': 'التنقل الرئيسي', 'nav.today': 'اليوم', 'nav.league': 'الدوري', 'nav.store': 'المتجر', 'nav.me': 'أنا',
+    'common.close': 'إغلاق', 'common.cancel': 'إلغاء', 'common.back': 'رجوع', 'common.retry': 'حاول مجددًا',
+    'common.error': 'حدث خطأ ما. حاول مرة أخرى.', 'common.offline': 'يبدو أنك غير متصل بالإنترنت.', 'common.copied': 'تم النسخ',
+    'time.hm': '{h} س {m} د', 'time.dh': '{d} ي {h} س',
+    'auth.signIn': 'تسجيل الدخول عبر Pi', 'auth.failed': 'لم يكتمل تسجيل الدخول. حاول مرة أخرى.',
+    'auth.needPi.title': 'افتح التطبيق في Pi Browser',
+    'auth.needPi.body': 'يحتاج الدوري اليومي إلى حسابك في Pi. افتح هذا التطبيق في Pi Browser لتسجيل الدخول. ألغاز التدريب تعمل في أي مكان.',
+    'home.heroTitle': 'دوري ألغاز جديد كل يوم',
+    'home.heroText': 'حلّ سودوكو اليوم، حافظ على سلسلتك، وتقدّم في الدوري الأسبوعي مع بقية Pioneers.',
+    'home.how1': 'لغزان جديدان كل يوم، نفسهما للجميع',
+    'home.how2': 'ابنِ سلسلة أيام. درع يحمي يومًا فاتك',
+    'home.how3': 'دوريات أسبوعية من البرونز إلى الماس',
+    'home.daily': 'ألغاز اليوم', 'home.newIn': 'ألغاز جديدة بعد {t}', 'home.play': 'العب', 'home.resume': 'تابع', 'home.points': '{n} نقطة',
+    'home.streakDays': 'سلسلة {n} يومًا', 'home.shields': 'دروع السلسلة',
+    'home.leagueTitle': 'الدوري الأسبوعي', 'home.leagueJoin': 'حلّ لغزًا لتنضم إلى دوري هذا الأسبوع',
+    'home.leagueRank': '{tier} · المركز {rank} من {size}',
+    'home.practice': 'تدريب', 'home.practiceDesc': 'ألغاز بلا حدود وبلا ضغط',
+    'status.new': 'جديد', 'status.playing': 'قيد اللعب', 'status.solved': 'تم الحل',
+    'streak.new': 'حلّ لغزًا اليوم لتبدأ سلسلتك', 'streak.done': 'انتهيت لليوم. نراك غدًا!',
+    'streak.at_risk': 'حلّ لغزًا اليوم لتحافظ عليها', 'streak.shielded': 'سيغطي درع الأيام التي فاتتك',
+    'streak.broken': 'انتهت سلسلتك. ابدأ سلسلة جديدة اليوم',
+    'kind.quick': 'سريع 4×4', 'kind.quickDesc': 'إحماء، نحو دقيقة',
+    'kind.mini': 'مصغّر 6×6', 'kind.miniDesc': 'نحو 3 دقائق',
+    'kind.classic': 'كلاسيكي 9×9', 'kind.classicDesc': 'نحو 10 دقائق',
+    'practice.intro': 'تُنشأ ألغاز التدريب على جهازك ولا تُحتسب في الدوري. وتعمل دون اتصال.',
+    'play.board': 'لوحة اللغز', 'play.cell': 'الصف {r}، العمود {c}: {v}', 'play.empty': 'فارغة', 'play.given': 'معطاة',
+    'play.time': 'الوقت', 'play.undo': 'تراجع', 'play.erase': 'مسح', 'play.notes': 'ملاحظات', 'play.hint': 'تلميح',
+    'play.pickCell': 'اختر خلية فارغة أولًا', 'play.noHints': 'لا تلميحات متبقية',
+    'play.noHintsBody': 'لديك تلميحان مجانيان يوميًا. المزيد في المتجر.',
+    'play.incorrect': 'هذه الشبكة غير صحيحة. راجع الخلايا المظلّلة.', 'play.dayOver': 'انتهى هذا اللغز.',
+    'play.locked': 'إجابات خاطئة كثيرة لهذا اليوم.',
+    'play.solved': 'تم الحل!', 'play.pointsLabel': 'نقاط الدوري', 'play.rank': 'مركز اليوم', 'play.rankOf': '#{rank} من {total}',
+    'play.streak': 'السلسلة', 'play.days': 'أيام', 'play.hintsUsed': 'التلميحات المستخدمة',
+    'play.shieldUsed': 'درع أنقذ سلسلتك.', 'play.refBonus': 'مكافأة الدعوة: +1 درع!',
+    'play.share': 'مشاركة', 'play.leaderboard': 'لوحة المتصدرين', 'play.home': 'الرئيسية', 'play.alreadySolved': 'تم حلّه اليوم',
+    'play.practiceDone': 'وقتك:', 'play.newPuzzle': 'لغز جديد',
+    'play.shareText': '{app} {day} · {kind} ✅ {time} · 🔥 {streak}',
+    'league.mine': 'دوريّ', 'league.signIn': 'سجّل الدخول لرؤية الدوريات',
+    'league.empty': 'تنضم إلى دوري عند حلّ أول لغز لك في الأسبوع. تضم المجموعات حتى 30 لاعبًا بمستوى متقارب.',
+    'league.weekEnds': 'ينتهي الأسبوع بعد {t}', 'league.rankOf': 'المركز {rank} من {size}',
+    'league.promote': 'منطقة الصعود', 'league.demote': 'منطقة الهبوط',
+    'league.last': 'الأسبوع الماضي: {tier} · المركز {rank}', 'league.promoted': 'صعدت', 'league.demoted': 'هبطت', 'league.stayed': 'بقيت',
+    'league.todayEmpty': 'لم يحلّ أحد هذا اللغز بعد. كن الأول!',
+    'tier.bronze': 'برونز', 'tier.silver': 'فضة', 'tier.gold': 'ذهب', 'tier.sapphire': 'ياقوت', 'tier.diamond': 'ماس',
+    'store.title': 'المتجر', 'store.intro': 'إضافات اختيارية تُدفع بعملة Pi. لا شيء هنا يحسم الفائز: التلميحات تخصم نقاطًا دائمًا.',
+    'store.buy': '{price} Pi', 'store.owned': 'مملوك', 'store.max': 'ممتلئ', 'store.thanks': 'شكرًا لك!',
+    'store.cancelled': 'تم إلغاء الدفع.', 'store.failed': 'لم تتم عملية الدفع. لم يُخصم أي مبلغ.',
+    'store.item.shield': 'درع السلسلة', 'store.desc.shield': 'يغطي يومًا فاتك لتبقى سلسلتك. يتسع لـ 3 دروع.',
+    'store.item.hints5': '5 تلميحات إضافية', 'store.desc.hints5': 'للأيام التي يصعب فيها اللغز.',
+    'store.item.theme_aurora': 'سمة الشفق', 'store.desc.theme_aurora': 'ألوان زرقاء وخضراء هادئة.',
+    'store.item.theme_sunset': 'سمة الغروب', 'store.desc.theme_sunset': 'ألوان برتقالية ووردية دافئة.',
+    'store.item.theme_paper': 'سمة الورق', 'store.desc.theme_paper': 'مظهر ورقي دافئ مثل كتاب الألغاز.',
+    'store.item.supporter': 'شارة الداعم', 'store.desc.supporter': 'نجمة بجانب اسمك وشكر لمساهمتك في استمرار هذا التطبيق.',
+    'me.title': 'أنا', 'me.solved': 'الألغاز المحلولة', 'me.points': 'مجموع النقاط', 'me.best': 'أفضل سلسلة', 'me.invited': 'الأصدقاء المنضمون',
+    'me.invite': 'ادعُ أصدقاءك', 'me.inviteText': 'عندما يحلّ صديقك أول لغز له، يحصل كلاكما على درع سلسلة.',
+    'me.copyLink': 'مشاركة رابط الدعوة', 'me.shareText': 'انضم إليّ في {app}: دوري ألغاز جديد كل يوم.',
+    'me.settings': 'الإعدادات', 'me.language': 'اللغة', 'me.theme': 'المظهر', 'me.notify': 'تذكير يومي', 'me.hide': 'إخفاء اسمي من لوحات المتصدرين',
+    'me.privacy': 'الخصوصية', 'me.terms': 'الشروط', 'me.delete': 'حذف حسابي وبياناتي',
+    'me.deleteTitle': 'حذف كل بياناتك؟', 'me.deleteText': 'ستُمحى نقاطك وسلسلتك وسجل دورياتك ولا يمكن استعادتها. تُحفظ سجلات الدفع لأغراض المحاسبة.',
+    'me.deleteDo': 'حذف', 'me.deleted': 'تم حذف بياناتك.',
+    'theme.default': 'الافتراضي (داكن)', 'theme.light': 'فاتح', 'theme.contrast': 'تباين عالٍ', 'theme.aurora': 'الشفق', 'theme.sunset': 'الغروب', 'theme.paper': 'الورق',
+    'about.credit': 'تصميم وتطوير: Pejman',
+    'demo.banner': 'عرض تفاعلي · تسجيل دخول Pi والدفع واللاعبون كلها محاكاة',
+};
+
+},
+"js/locales/en.js": function (exports, require, module) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+// English is the source language: every other locale file must define the same keys (see test/i18n.test.js).
+exports.default = {
+    'nav.label': 'Main navigation', 'nav.today': 'Today', 'nav.league': 'League', 'nav.store': 'Store', 'nav.me': 'Me',
+    'common.close': 'Close', 'common.cancel': 'Cancel', 'common.back': 'Back', 'common.retry': 'Try again',
+    'common.error': 'Something went wrong. Please try again.', 'common.offline': 'You seem to be offline.', 'common.copied': 'Copied',
+    'time.hm': '{h}h {m}m', 'time.dh': '{d}d {h}h',
+    'auth.signIn': 'Sign in with Pi', 'auth.failed': 'Sign-in did not finish. Please try again.',
+    'auth.needPi.title': 'Open in Pi Browser',
+    'auth.needPi.body': 'The daily league needs your Pi account. Open this app in Pi Browser to sign in. Practice puzzles work everywhere.',
+    'home.heroTitle': 'A fresh puzzle league, every day',
+    'home.heroText': 'Solve today’s Sudoku, keep your streak alive and climb the weekly league with other Pioneers.',
+    'home.how1': 'Two new puzzles every day, the same for everyone',
+    'home.how2': 'Build a streak. A shield protects a missed day',
+    'home.how3': 'Weekly leagues from Bronze to Diamond',
+    'home.daily': 'Today’s puzzles', 'home.newIn': 'New puzzles in {t}', 'home.play': 'Play', 'home.resume': 'Resume', 'home.points': '{n} pts',
+    'home.streakDays': '{n}-day streak', 'home.shields': 'Streak shields',
+    'home.leagueTitle': 'Weekly league', 'home.leagueJoin': 'Solve a puzzle to join this week’s league',
+    'home.leagueRank': '{tier} · rank {rank} of {size}',
+    'home.practice': 'Practice', 'home.practiceDesc': 'Unlimited puzzles, no pressure',
+    'status.new': 'New', 'status.playing': 'In progress', 'status.solved': 'Solved',
+    'streak.new': 'Solve a puzzle today to start your streak', 'streak.done': 'Done for today. See you tomorrow!',
+    'streak.at_risk': 'Solve a puzzle today to keep it going', 'streak.shielded': 'A shield will cover the days you missed',
+    'streak.broken': 'Your streak ended. Start a new one today',
+    'kind.quick': 'Quick 4×4', 'kind.quickDesc': 'Warm-up, about a minute',
+    'kind.mini': 'Mini 6×6', 'kind.miniDesc': 'About 3 minutes',
+    'kind.classic': 'Classic 9×9', 'kind.classicDesc': 'About 10 minutes',
+    'practice.intro': 'Practice puzzles are generated on your device and do not count for the league. They work offline.',
+    'play.board': 'Puzzle board', 'play.cell': 'Row {r}, column {c}: {v}', 'play.empty': 'empty', 'play.given': 'given',
+    'play.time': 'Time', 'play.undo': 'Undo', 'play.erase': 'Erase', 'play.notes': 'Notes', 'play.hint': 'Hint',
+    'play.pickCell': 'Select an empty cell first', 'play.noHints': 'No hints left',
+    'play.noHintsBody': 'You get 2 free hints a day. More hints are in the store.',
+    'play.incorrect': 'That grid is not right. Check the highlighted cells.', 'play.dayOver': 'This puzzle has ended.',
+    'play.locked': 'Too many wrong answers for today.',
+    'play.solved': 'Solved!', 'play.pointsLabel': 'league points', 'play.rank': 'Today’s rank', 'play.rankOf': '#{rank} of {total}',
+    'play.streak': 'Streak', 'play.days': 'days', 'play.hintsUsed': 'Hints used',
+    'play.shieldUsed': 'A shield saved your streak.', 'play.refBonus': 'Invite bonus: +1 shield!',
+    'play.share': 'Share', 'play.leaderboard': 'Leaderboard', 'play.home': 'Home', 'play.alreadySolved': 'Solved today',
+    'play.practiceDone': 'Your time:', 'play.newPuzzle': 'New puzzle',
+    'play.shareText': '{app} {day} · {kind} ✅ {time} · 🔥 {streak}',
+    'league.mine': 'My league', 'league.signIn': 'Sign in to see the leagues',
+    'league.empty': 'You join a league with your first solve of the week. Groups hold up to 30 players of a similar level.',
+    'league.weekEnds': 'Week ends in {t}', 'league.rankOf': 'Rank {rank} of {size}',
+    'league.promote': 'Promotion zone', 'league.demote': 'Relegation zone',
+    'league.last': 'Last week: {tier} · rank {rank}', 'league.promoted': 'Promoted', 'league.demoted': 'Relegated', 'league.stayed': 'Stayed',
+    'league.todayEmpty': 'Nobody has solved this puzzle yet. Be the first!',
+    'tier.bronze': 'Bronze', 'tier.silver': 'Silver', 'tier.gold': 'Gold', 'tier.sapphire': 'Sapphire', 'tier.diamond': 'Diamond',
+    'store.title': 'Store', 'store.intro': 'Optional extras, paid in Pi. Nothing here decides who wins: hints always cost points.',
+    'store.buy': '{price} Pi', 'store.owned': 'Owned', 'store.max': 'Full', 'store.thanks': 'Thank you!',
+    'store.cancelled': 'Payment cancelled.', 'store.failed': 'The payment did not go through. Nothing was charged.',
+    'store.item.shield': 'Streak Shield', 'store.desc.shield': 'Covers one missed day so your streak survives. Holds up to 3.',
+    'store.item.hints5': '5 extra hints', 'store.desc.hints5': 'For the days a puzzle fights back.',
+    'store.item.theme_aurora': 'Aurora theme', 'store.desc.theme_aurora': 'Calm blue and green colours.',
+    'store.item.theme_sunset': 'Sunset theme', 'store.desc.theme_sunset': 'Warm orange and rose colours.',
+    'store.item.theme_paper': 'Paper theme', 'store.desc.theme_paper': 'A warm paper look, like a puzzle book.',
+    'store.item.supporter': 'Supporter badge', 'store.desc.supporter': 'A star next to your name and a thank-you for keeping this going.',
+    'me.title': 'Me', 'me.solved': 'Puzzles solved', 'me.points': 'Total points', 'me.best': 'Best streak', 'me.invited': 'Friends joined',
+    'me.invite': 'Invite friends', 'me.inviteText': 'When a friend solves their first puzzle, you both get a streak shield.',
+    'me.copyLink': 'Share invite link', 'me.shareText': 'Join me on {app}: a fresh puzzle league every day.',
+    'me.settings': 'Settings', 'me.language': 'Language', 'me.theme': 'Appearance', 'me.notify': 'Daily reminder', 'me.hide': 'Hide my name on leaderboards',
+    'me.privacy': 'Privacy', 'me.terms': 'Terms', 'me.delete': 'Delete my account and data',
+    'me.deleteTitle': 'Delete all your data?', 'me.deleteText': 'Your points, streak and league history are erased and cannot be restored. Payment records are kept for accounting.',
+    'me.deleteDo': 'Delete', 'me.deleted': 'Your data was deleted.',
+    'theme.default': 'Default (dark)', 'theme.light': 'Light', 'theme.contrast': 'High contrast', 'theme.aurora': 'Aurora', 'theme.sunset': 'Sunset', 'theme.paper': 'Paper',
+    'about.credit': 'Designed & built by Pejman',
+    'demo.banner': 'Interactive demo · simulated Pi sign-in, payments and players',
+};
+
+},
+"js/locales/es.js": function (exports, require, module) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+// Spanish (neutral Latin American, informal "tú"). Keys and {placeholders} must match en.js (see test/i18n.test.js).
+exports.default = {
+    'nav.label': 'Navegación principal', 'nav.today': 'Hoy', 'nav.league': 'Liga', 'nav.store': 'Tienda', 'nav.me': 'Yo',
+    'common.close': 'Cerrar', 'common.cancel': 'Cancelar', 'common.back': 'Atrás', 'common.retry': 'Reintentar',
+    'common.error': 'Algo salió mal. Inténtalo de nuevo.', 'common.offline': 'Parece que no tienes conexión.', 'common.copied': 'Copiado',
+    'time.hm': '{h} h {m} min', 'time.dh': '{d} d {h} h',
+    'auth.signIn': 'Entrar con Pi', 'auth.failed': 'No se completó el inicio de sesión. Inténtalo de nuevo.',
+    'auth.needPi.title': 'Ábrela en Pi Browser',
+    'auth.needPi.body': 'La liga diaria necesita tu cuenta de Pi. Abre esta app en Pi Browser para entrar. Los puzzles de práctica funcionan en cualquier lugar.',
+    'home.heroTitle': 'Una liga de puzzles nueva cada día',
+    'home.heroText': 'Resuelve el sudoku de hoy, mantén tu racha y sube en la liga semanal con otros Pioneers.',
+    'home.how1': 'Dos puzzles nuevos al día, iguales para todos',
+    'home.how2': 'Crea una racha. Un escudo protege un día perdido',
+    'home.how3': 'Ligas semanales de Bronce a Diamante',
+    'home.daily': 'Puzzles de hoy', 'home.newIn': 'Puzzles nuevos en {t}', 'home.play': 'Jugar', 'home.resume': 'Continuar', 'home.points': '{n} pts',
+    'home.streakDays': 'Racha de {n} días', 'home.shields': 'Escudos de racha',
+    'home.leagueTitle': 'Liga semanal', 'home.leagueJoin': 'Resuelve un puzzle para unirte a la liga de esta semana',
+    'home.leagueRank': '{tier} · puesto {rank} de {size}',
+    'home.practice': 'Práctica', 'home.practiceDesc': 'Puzzles ilimitados, sin presión',
+    'status.new': 'Nuevo', 'status.playing': 'En curso', 'status.solved': 'Resuelto',
+    'streak.new': 'Resuelve un puzzle hoy para empezar tu racha', 'streak.done': '¡Listo por hoy! Hasta mañana.',
+    'streak.at_risk': 'Resuelve un puzzle hoy para mantenerla', 'streak.shielded': 'Un escudo cubrirá los días que te saltaste',
+    'streak.broken': 'Tu racha terminó. Empieza una nueva hoy',
+    'kind.quick': 'Rápido 4×4', 'kind.quickDesc': 'Calentamiento, cerca de un minuto',
+    'kind.mini': 'Mini 6×6', 'kind.miniDesc': 'Unos 3 minutos',
+    'kind.classic': 'Clásico 9×9', 'kind.classicDesc': 'Unos 10 minutos',
+    'practice.intro': 'Los puzzles de práctica se generan en tu dispositivo y no cuentan para la liga. Funcionan sin conexión.',
+    'play.board': 'Tablero', 'play.cell': 'Fila {r}, columna {c}: {v}', 'play.empty': 'vacía', 'play.given': 'dada',
+    'play.time': 'Tiempo', 'play.undo': 'Deshacer', 'play.erase': 'Borrar', 'play.notes': 'Notas', 'play.hint': 'Pista',
+    'play.pickCell': 'Primero elige una casilla vacía', 'play.noHints': 'Sin pistas',
+    'play.noHintsBody': 'Tienes 2 pistas gratis al día. Hay más en la tienda.',
+    'play.incorrect': 'Esa cuadrícula no es correcta. Revisa las casillas marcadas.', 'play.dayOver': 'Este puzzle ya terminó.',
+    'play.locked': 'Demasiados intentos fallidos por hoy.',
+    'play.solved': '¡Resuelto!', 'play.pointsLabel': 'puntos de liga', 'play.rank': 'Puesto de hoy', 'play.rankOf': '#{rank} de {total}',
+    'play.streak': 'Racha', 'play.days': 'días', 'play.hintsUsed': 'Pistas usadas',
+    'play.shieldUsed': 'Un escudo salvó tu racha.', 'play.refBonus': 'Bono por invitar: ¡+1 escudo!',
+    'play.share': 'Compartir', 'play.leaderboard': 'Clasificación', 'play.home': 'Inicio', 'play.alreadySolved': 'Resuelto hoy',
+    'play.practiceDone': 'Tu tiempo:', 'play.newPuzzle': 'Nuevo puzzle',
+    'play.shareText': '{app} {day} · {kind} ✅ {time} · 🔥 {streak}',
+    'league.mine': 'Mi liga', 'league.signIn': 'Inicia sesión para ver las ligas',
+    'league.empty': 'Entras a una liga con tu primer puzzle resuelto de la semana. Los grupos tienen hasta 30 jugadores de nivel parecido.',
+    'league.weekEnds': 'La semana termina en {t}', 'league.rankOf': 'Puesto {rank} de {size}',
+    'league.promote': 'Zona de ascenso', 'league.demote': 'Zona de descenso',
+    'league.last': 'Semana pasada: {tier} · puesto {rank}', 'league.promoted': 'Ascendiste', 'league.demoted': 'Descendiste', 'league.stayed': 'Te mantuviste',
+    'league.todayEmpty': 'Nadie ha resuelto este puzzle todavía. ¡Sé el primero!',
+    'tier.bronze': 'Bronce', 'tier.silver': 'Plata', 'tier.gold': 'Oro', 'tier.sapphire': 'Zafiro', 'tier.diamond': 'Diamante',
+    'store.title': 'Tienda', 'store.intro': 'Extras opcionales, pagados con Pi. Nada aquí decide quién gana: las pistas siempre cuestan puntos.',
+    'store.buy': '{price} Pi', 'store.owned': 'Adquirido', 'store.max': 'Máximo', 'store.thanks': '¡Gracias!',
+    'store.cancelled': 'Pago cancelado.', 'store.failed': 'El pago no se completó. No se cobró nada.',
+    'store.item.shield': 'Escudo de racha', 'store.desc.shield': 'Cubre un día perdido para que tu racha sobreviva. Hasta 3.',
+    'store.item.hints5': '5 pistas extra', 'store.desc.hints5': 'Para los días en que un puzzle se pone difícil.',
+    'store.item.theme_aurora': 'Tema Aurora', 'store.desc.theme_aurora': 'Colores azules y verdes, muy tranquilos.',
+    'store.item.theme_sunset': 'Tema Atardecer', 'store.desc.theme_sunset': 'Colores cálidos de naranja y rosa.',
+    'store.item.theme_paper': 'Tema Papel', 'store.desc.theme_paper': 'Un aspecto cálido de papel, como un libro de pasatiempos.',
+    'store.item.supporter': 'Insignia de apoyo', 'store.desc.supporter': 'Una estrella junto a tu nombre y un gracias por mantener esto en marcha.',
+    'me.title': 'Yo', 'me.solved': 'Puzzles resueltos', 'me.points': 'Puntos totales', 'me.best': 'Mejor racha', 'me.invited': 'Amigos que se unieron',
+    'me.invite': 'Invita a tus amigos', 'me.inviteText': 'Cuando un amigo resuelva su primer puzzle, los dos reciben un escudo de racha.',
+    'me.copyLink': 'Compartir enlace de invitación', 'me.shareText': 'Únete a mí en {app}: una liga de puzzles nueva cada día.',
+    'me.settings': 'Ajustes', 'me.language': 'Idioma', 'me.theme': 'Apariencia', 'me.notify': 'Recordatorio diario', 'me.hide': 'Ocultar mi nombre en las clasificaciones',
+    'me.privacy': 'Privacidad', 'me.terms': 'Términos', 'me.delete': 'Eliminar mi cuenta y mis datos',
+    'me.deleteTitle': '¿Eliminar todos tus datos?', 'me.deleteText': 'Tus puntos, tu racha y tu historial de ligas se borran y no se pueden recuperar. Los registros de pagos se conservan por contabilidad.',
+    'me.deleteDo': 'Eliminar', 'me.deleted': 'Tus datos fueron eliminados.',
+    'theme.default': 'Predeterminado (oscuro)', 'theme.light': 'Claro', 'theme.contrast': 'Alto contraste', 'theme.aurora': 'Aurora', 'theme.sunset': 'Atardecer', 'theme.paper': 'Papel',
+    'about.credit': 'Diseñado y creado por Pejman',
+    'demo.banner': 'Demo interactiva · inicio de sesión, pagos y jugadores de Pi simulados',
+};
+
+},
+"js/locales/fa.js": function (exports, require, module) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.default = {
+    'nav.label': 'ناوبری اصلی', 'nav.today': 'امروز', 'nav.league': 'لیگ', 'nav.store': 'فروشگاه', 'nav.me': 'من',
+    'common.close': 'بستن', 'common.cancel': 'انصراف', 'common.back': 'بازگشت', 'common.retry': 'تلاش دوباره',
+    'common.error': 'مشکلی پیش آمد. دوباره تلاش کن.', 'common.offline': 'به نظر می‌رسد آفلاین هستی.', 'common.copied': 'کپی شد',
+    'time.hm': '{h} ساعت و {m} دقیقه', 'time.dh': '{d} روز و {h} ساعت',
+    'auth.signIn': 'ورود با Pi', 'auth.failed': 'ورود کامل نشد. دوباره تلاش کن.',
+    'auth.needPi.title': 'در Pi Browser باز کن',
+    'auth.needPi.body': 'لیگ روزانه به حساب Pi نیاز دارد. برنامه را در Pi Browser باز کن تا وارد شوی. معماهای تمرینی همه‌جا کار می‌کنند.',
+    'home.heroTitle': 'هر روز یک لیگ معمای تازه',
+    'home.heroText': 'سودوکوی امروز را حل کن، رشتهٔ روزانه‌ات را نگه دار و با پایونیرهای دیگر در لیگ هفتگی بالا برو.',
+    'home.how1': 'هر روز دو معمای جدید، یکسان برای همه',
+    'home.how2': 'رشته بساز. سپر یک روز غیبت را پوشش می‌دهد',
+    'home.how3': 'لیگ‌های هفتگی از برنز تا الماس',
+    'home.daily': 'معماهای امروز', 'home.newIn': 'معماهای جدید تا {t} دیگر', 'home.play': 'شروع', 'home.resume': 'ادامه', 'home.points': '{n} امتیاز',
+    'home.streakDays': 'رشتهٔ {n} روزه', 'home.shields': 'سپرهای رشته',
+    'home.leagueTitle': 'لیگ هفتگی', 'home.leagueJoin': 'با حل یک معما وارد لیگ این هفته شو',
+    'home.leagueRank': '{tier} · رتبهٔ {rank} از {size}',
+    'home.practice': 'تمرین', 'home.practiceDesc': 'معمای نامحدود، بدون فشار',
+    'status.new': 'جدید', 'status.playing': 'در حال حل', 'status.solved': 'حل شد',
+    'streak.new': 'امروز یک معما حل کن تا رشته‌ات شروع شود', 'streak.done': 'برای امروز تمام شد. فردا می‌بینمت!',
+    'streak.at_risk': 'امروز یک معما حل کن تا رشته ادامه پیدا کند', 'streak.shielded': 'یک سپر روزهای غیبتت را می‌پوشاند',
+    'streak.broken': 'رشته‌ات تمام شد. امروز دوباره شروع کن',
+    'kind.quick': 'سریع 4×4', 'kind.quickDesc': 'گرم‌کردن، حدود یک دقیقه',
+    'kind.mini': 'مینی 6×6', 'kind.miniDesc': 'حدود سه دقیقه',
+    'kind.classic': 'کلاسیک 9×9', 'kind.classicDesc': 'حدود ده دقیقه',
+    'practice.intro': 'معماهای تمرینی روی دستگاه خودت ساخته می‌شوند، در لیگ حساب نمی‌شوند و بدون اینترنت هم کار می‌کنند.',
+    'play.board': 'صفحهٔ معما', 'play.cell': 'سطر {r}، ستون {c}: {v}', 'play.empty': 'خالی', 'play.given': 'عدد اولیه',
+    'play.time': 'زمان', 'play.undo': 'برگردان', 'play.erase': 'پاک‌کن', 'play.notes': 'یادداشت', 'play.hint': 'راهنما',
+    'play.pickCell': 'اول یک خانهٔ خالی را انتخاب کن', 'play.noHints': 'راهنما تمام شد',
+    'play.noHintsBody': 'هر روز 2 راهنمای رایگان داری. راهنمای بیشتر در فروشگاه است.',
+    'play.incorrect': 'این جدول درست نیست. خانه‌های قرمز را ببین.', 'play.dayOver': 'زمان این معما تمام شده است.',
+    'play.locked': 'امروز پاسخ اشتباه زیادی فرستادی.',
+    'play.solved': 'حل شد!', 'play.pointsLabel': 'امتیاز لیگ', 'play.rank': 'رتبهٔ امروز', 'play.rankOf': 'رتبهٔ {rank} از {total}',
+    'play.streak': 'رشته', 'play.days': 'روز', 'play.hintsUsed': 'راهنمای استفاده‌شده',
+    'play.shieldUsed': 'یک سپر رشته‌ات را نجات داد.', 'play.refBonus': 'هدیهٔ دعوت: یک سپر!',
+    'play.share': 'اشتراک‌گذاری', 'play.leaderboard': 'جدول امتیازها', 'play.home': 'خانه', 'play.alreadySolved': 'امروز حل شده',
+    'play.practiceDone': 'زمان تو:', 'play.newPuzzle': 'معمای تازه',
+    'play.shareText': '{app} {day} · {kind} ✅ {time} · 🔥 {streak}',
+    'league.mine': 'لیگ من', 'league.signIn': 'برای دیدن لیگ‌ها وارد شو',
+    'league.empty': 'با اولین حل در هفته وارد یک لیگ می‌شوی. هر گروه تا 30 بازیکن هم‌سطح دارد.',
+    'league.weekEnds': 'هفته تا {t} دیگر تمام می‌شود', 'league.rankOf': 'رتبهٔ {rank} از {size}',
+    'league.promote': 'منطقهٔ صعود', 'league.demote': 'منطقهٔ سقوط',
+    'league.last': 'هفتهٔ پیش: {tier} · رتبهٔ {rank}', 'league.promoted': 'صعود', 'league.demoted': 'سقوط', 'league.stayed': 'ماندی',
+    'league.todayEmpty': 'هنوز کسی این معما را حل نکرده. اولین نفر باش!',
+    'tier.bronze': 'برنز', 'tier.silver': 'نقره', 'tier.gold': 'طلا', 'tier.sapphire': 'یاقوت کبود', 'tier.diamond': 'الماس',
+    'store.title': 'فروشگاه', 'store.intro': 'امکانات اختیاری که با Pi پرداخت می‌شوند. هیچ‌کدام برنده را تعیین نمی‌کنند: راهنما همیشه امتیاز کم می‌کند.',
+    'store.buy': '{price} Pi', 'store.owned': 'داری', 'store.max': 'پر است', 'store.thanks': 'ممنون!',
+    'store.cancelled': 'پرداخت لغو شد.', 'store.failed': 'پرداخت انجام نشد. چیزی از حسابت کم نشد.',
+    'store.item.shield': 'سپر رشته', 'store.desc.shield': 'یک روز غیبت را می‌پوشاند تا رشته‌ات نسوزد. تا 3 سپر.',
+    'store.item.hints5': 'پنج راهنمای اضافه', 'store.desc.hints5': 'برای روزهایی که معما سخت می‌گیرد.',
+    'store.item.theme_aurora': 'تم شفق', 'store.desc.theme_aurora': 'رنگ‌های آرام آبی و سبز.',
+    'store.item.theme_sunset': 'تم غروب', 'store.desc.theme_sunset': 'رنگ‌های گرم نارنجی و صورتی.',
+    'store.item.theme_paper': 'تم کاغذ', 'store.desc.theme_paper': 'ظاهر گرم کاغذ، مثل کتاب معما.',
+    'store.item.supporter': 'نشان حامی', 'store.desc.supporter': 'یک ستاره کنار نامت و تشکر از اینکه این برنامه ادامه پیدا کند.',
+    'me.title': 'من', 'me.solved': 'معمای حل‌شده', 'me.points': 'امتیاز کل', 'me.best': 'بهترین رشته', 'me.invited': 'دوست دعوت‌شده',
+    'me.invite': 'دوستانت را دعوت کن', 'me.inviteText': 'وقتی دوستت اولین معما را حل کند، هر دو یک سپر رشته می‌گیرید.',
+    'me.copyLink': 'ارسال لینک دعوت', 'me.shareText': 'با من در {app} همراه شو: هر روز یک لیگ معمای تازه.',
+    'me.settings': 'تنظیمات', 'me.language': 'زبان', 'me.theme': 'ظاهر', 'me.notify': 'یادآور روزانه', 'me.hide': 'نام من در جدول‌ها پنهان باشد',
+    'me.privacy': 'حریم خصوصی', 'me.terms': 'شرایط استفاده', 'me.delete': 'حذف حساب و داده‌هایم',
+    'me.deleteTitle': 'همهٔ داده‌هایت حذف شود؟', 'me.deleteText': 'امتیازها، رشته و سابقهٔ لیگ‌هایت پاک می‌شوند و برگشت ندارد. سوابق پرداخت برای حسابداری نگه داشته می‌شود.',
+    'me.deleteDo': 'حذف کن', 'me.deleted': 'داده‌هایت حذف شد.',
+    'theme.default': 'پیش‌فرض (تیره)', 'theme.light': 'روشن', 'theme.contrast': 'کنتراست بالا', 'theme.aurora': 'شفق', 'theme.sunset': 'غروب', 'theme.paper': 'کاغذ',
+    'about.credit': 'طراحی و ساخت: پژمان',
+    'demo.banner': 'نسخهٔ نمایشی تعاملی · ورود Pi، پرداخت و بازیکن‌ها شبیه‌سازی شده‌اند',
+};
+
+},
+"js/locales/id.js": function (exports, require, module) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+// Indonesian (casual "kamu"). Keys and {placeholders} must match en.js (see test/i18n.test.js).
+exports.default = {
+    'nav.label': 'Navigasi utama', 'nav.today': 'Hari Ini', 'nav.league': 'Liga', 'nav.store': 'Toko', 'nav.me': 'Saya',
+    'common.close': 'Tutup', 'common.cancel': 'Batal', 'common.back': 'Kembali', 'common.retry': 'Coba lagi',
+    'common.error': 'Terjadi kesalahan. Silakan coba lagi.', 'common.offline': 'Sepertinya kamu sedang offline.', 'common.copied': 'Disalin',
+    'time.hm': '{h} j {m} mnt', 'time.dh': '{d} hr {h} j',
+    'auth.signIn': 'Masuk dengan Pi', 'auth.failed': 'Proses masuk belum selesai. Silakan coba lagi.',
+    'auth.needPi.title': 'Buka di Pi Browser',
+    'auth.needPi.body': 'Liga harian memerlukan akun Pi kamu. Buka aplikasi ini di Pi Browser untuk masuk. Puzzle latihan bisa dimainkan di mana saja.',
+    'home.heroTitle': 'Liga puzzle baru setiap hari',
+    'home.heroText': 'Selesaikan Sudoku hari ini, jaga streak-mu, dan naik peringkat di liga mingguan bersama Pioneer lain.',
+    'home.how1': 'Dua puzzle baru setiap hari, sama untuk semua orang',
+    'home.how2': 'Bangun streak. Satu perisai melindungi hari yang terlewat',
+    'home.how3': 'Liga mingguan dari Perunggu hingga Berlian',
+    'home.daily': 'Puzzle hari ini', 'home.newIn': 'Puzzle baru dalam {t}', 'home.play': 'Main', 'home.resume': 'Lanjutkan', 'home.points': '{n} poin',
+    'home.streakDays': 'Streak {n} hari', 'home.shields': 'Perisai streak',
+    'home.leagueTitle': 'Liga mingguan', 'home.leagueJoin': 'Selesaikan satu puzzle untuk bergabung di liga minggu ini',
+    'home.leagueRank': '{tier} · peringkat {rank} dari {size}',
+    'home.practice': 'Latihan', 'home.practiceDesc': 'Puzzle tanpa batas, tanpa tekanan',
+    'status.new': 'Baru', 'status.playing': 'Sedang dimainkan', 'status.solved': 'Selesai',
+    'streak.new': 'Selesaikan satu puzzle hari ini untuk memulai streak', 'streak.done': 'Selesai untuk hari ini. Sampai jumpa besok!',
+    'streak.at_risk': 'Selesaikan satu puzzle hari ini agar streak berlanjut', 'streak.shielded': 'Perisai akan menutup hari-hari yang terlewat',
+    'streak.broken': 'Streak-mu berakhir. Mulai yang baru hari ini',
+    'kind.quick': 'Cepat 4×4', 'kind.quickDesc': 'Pemanasan, sekitar satu menit',
+    'kind.mini': 'Mini 6×6', 'kind.miniDesc': 'Sekitar 3 menit',
+    'kind.classic': 'Klasik 9×9', 'kind.classicDesc': 'Sekitar 10 menit',
+    'practice.intro': 'Puzzle latihan dibuat di perangkatmu dan tidak dihitung untuk liga. Bisa dimainkan tanpa internet.',
+    'play.board': 'Papan puzzle', 'play.cell': 'Baris {r}, kolom {c}: {v}', 'play.empty': 'kosong', 'play.given': 'angka awal',
+    'play.time': 'Waktu', 'play.undo': 'Urungkan', 'play.erase': 'Hapus', 'play.notes': 'Catatan', 'play.hint': 'Petunjuk',
+    'play.pickCell': 'Pilih kotak kosong dulu', 'play.noHints': 'Petunjuk habis',
+    'play.noHintsBody': 'Kamu dapat 2 petunjuk gratis per hari. Petunjuk tambahan ada di toko.',
+    'play.incorrect': 'Isian itu belum benar. Periksa kotak yang ditandai.', 'play.dayOver': 'Puzzle ini sudah berakhir.',
+    'play.locked': 'Terlalu banyak jawaban salah hari ini.',
+    'play.solved': 'Selesai!', 'play.pointsLabel': 'poin liga', 'play.rank': 'Peringkat hari ini', 'play.rankOf': '#{rank} dari {total}',
+    'play.streak': 'Streak', 'play.days': 'hari', 'play.hintsUsed': 'Petunjuk terpakai',
+    'play.shieldUsed': 'Sebuah perisai menyelamatkan streak-mu.', 'play.refBonus': 'Bonus undangan: +1 perisai!',
+    'play.share': 'Bagikan', 'play.leaderboard': 'Papan peringkat', 'play.home': 'Beranda', 'play.alreadySolved': 'Selesai hari ini',
+    'play.practiceDone': 'Waktumu:', 'play.newPuzzle': 'Puzzle baru',
+    'play.shareText': '{app} {day} · {kind} ✅ {time} · 🔥 {streak}',
+    'league.mine': 'Liga saya', 'league.signIn': 'Masuk untuk melihat liga',
+    'league.empty': 'Kamu masuk liga lewat puzzle pertama yang kamu selesaikan minggu ini. Satu grup berisi hingga 30 pemain dengan level serupa.',
+    'league.weekEnds': 'Minggu berakhir dalam {t}', 'league.rankOf': 'Peringkat {rank} dari {size}',
+    'league.promote': 'Zona promosi', 'league.demote': 'Zona degradasi',
+    'league.last': 'Minggu lalu: {tier} · peringkat {rank}', 'league.promoted': 'Naik', 'league.demoted': 'Turun', 'league.stayed': 'Bertahan',
+    'league.todayEmpty': 'Belum ada yang menyelesaikan puzzle ini. Jadilah yang pertama!',
+    'tier.bronze': 'Perunggu', 'tier.silver': 'Perak', 'tier.gold': 'Emas', 'tier.sapphire': 'Safir', 'tier.diamond': 'Berlian',
+    'store.title': 'Toko', 'store.intro': 'Tambahan opsional, dibayar dengan Pi. Tidak ada yang menentukan pemenang: petunjuk selalu memotong poin.',
+    'store.buy': '{price} Pi', 'store.owned': 'Dimiliki', 'store.max': 'Penuh', 'store.thanks': 'Terima kasih!',
+    'store.cancelled': 'Pembayaran dibatalkan.', 'store.failed': 'Pembayaran tidak berhasil. Tidak ada yang ditagih.',
+    'store.item.shield': 'Perisai Streak', 'store.desc.shield': 'Menutup satu hari yang terlewat agar streak-mu bertahan. Maksimal 3.',
+    'store.item.hints5': '5 petunjuk tambahan', 'store.desc.hints5': 'Untuk hari ketika puzzle terasa sulit.',
+    'store.item.theme_aurora': 'Tema Aurora', 'store.desc.theme_aurora': 'Warna biru dan hijau yang tenang.',
+    'store.item.theme_sunset': 'Tema Senja', 'store.desc.theme_sunset': 'Warna jingga dan merah muda yang hangat.',
+    'store.item.theme_paper': 'Tema Kertas', 'store.desc.theme_paper': 'Tampilan kertas yang hangat, seperti buku teka-teki.',
+    'store.item.supporter': 'Lencana Pendukung', 'store.desc.supporter': 'Bintang di samping namamu dan ucapan terima kasih karena ikut menjaga aplikasi ini.',
+    'me.title': 'Saya', 'me.solved': 'Puzzle selesai', 'me.points': 'Total poin', 'me.best': 'Streak terbaik', 'me.invited': 'Teman yang bergabung',
+    'me.invite': 'Undang teman', 'me.inviteText': 'Saat temanmu menyelesaikan puzzle pertamanya, kalian berdua mendapat perisai streak.',
+    'me.copyLink': 'Bagikan tautan undangan', 'me.shareText': 'Gabung bareng aku di {app}: liga puzzle baru setiap hari.',
+    'me.settings': 'Pengaturan', 'me.language': 'Bahasa', 'me.theme': 'Tampilan', 'me.notify': 'Pengingat harian', 'me.hide': 'Sembunyikan namaku di papan peringkat',
+    'me.privacy': 'Privasi', 'me.terms': 'Ketentuan', 'me.delete': 'Hapus akun dan data saya',
+    'me.deleteTitle': 'Hapus semua datamu?', 'me.deleteText': 'Poin, streak, dan riwayat ligamu dihapus dan tidak bisa dipulihkan. Catatan pembayaran disimpan untuk pembukuan.',
+    'me.deleteDo': 'Hapus', 'me.deleted': 'Datamu sudah dihapus.',
+    'theme.default': 'Bawaan (gelap)', 'theme.light': 'Terang', 'theme.contrast': 'Kontras tinggi', 'theme.aurora': 'Aurora', 'theme.sunset': 'Senja', 'theme.paper': 'Kertas',
+    'about.credit': 'Dirancang & dibuat oleh Pejman',
+    'demo.banner': 'Demo interaktif · login Pi, pembayaran, dan pemain hanya simulasi',
+};
+
+},
+"js/locales/tr.js": function (exports, require, module) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+// Turkish (informal "sen"). Keys and {placeholders} must match en.js (see test/i18n.test.js).
+exports.default = {
+    'nav.label': 'Ana gezinme', 'nav.today': 'Bugün', 'nav.league': 'Lig', 'nav.store': 'Mağaza', 'nav.me': 'Ben',
+    'common.close': 'Kapat', 'common.cancel': 'İptal', 'common.back': 'Geri', 'common.retry': 'Tekrar dene',
+    'common.error': 'Bir şeyler ters gitti. Lütfen tekrar dene.', 'common.offline': 'Çevrimdışı görünüyorsun.', 'common.copied': 'Kopyalandı',
+    'time.hm': '{h} sa {m} dk', 'time.dh': '{d} g {h} sa',
+    'auth.signIn': 'Pi ile giriş yap', 'auth.failed': 'Giriş tamamlanamadı. Lütfen tekrar dene.',
+    'auth.needPi.title': 'Pi Browser’da aç',
+    'auth.needPi.body': 'Günlük lig için Pi hesabın gerekir. Giriş yapmak için bu uygulamayı Pi Browser’da aç. Alıştırma bulmacaları her yerde çalışır.',
+    'home.heroTitle': 'Her gün yeni bir bulmaca ligi',
+    'home.heroText': 'Bugünün Sudoku’sunu çöz, serini koru ve diğer Pioneer’larla haftalık ligde yüksel.',
+    'home.how1': 'Her gün iki yeni bulmaca, herkes için aynı',
+    'home.how2': 'Bir seri oluştur. Kalkan, kaçırdığın günü korur',
+    'home.how3': 'Bronzdan Elmasa haftalık ligler',
+    'home.daily': 'Bugünün bulmacaları', 'home.newIn': 'Yeni bulmacalara {t} var', 'home.play': 'Oyna', 'home.resume': 'Devam et', 'home.points': '{n} puan',
+    'home.streakDays': '{n} günlük seri', 'home.shields': 'Seri kalkanları',
+    'home.leagueTitle': 'Haftalık lig', 'home.leagueJoin': 'Bu haftaki lige katılmak için bir bulmaca çöz',
+    'home.leagueRank': '{tier} · {size} kişi içinde {rank}. sıra',
+    'home.practice': 'Alıştırma', 'home.practiceDesc': 'Sınırsız bulmaca, baskı yok',
+    'status.new': 'Yeni', 'status.playing': 'Devam ediyor', 'status.solved': 'Çözüldü',
+    'streak.new': 'Serini başlatmak için bugün bir bulmaca çöz', 'streak.done': 'Bugünlük tamam. Yarın görüşürüz!',
+    'streak.at_risk': 'Serini sürdürmek için bugün bir bulmaca çöz', 'streak.shielded': 'Kaçırdığın günleri bir kalkan kapatacak',
+    'streak.broken': 'Serin bitti. Bugün yenisini başlat',
+    'kind.quick': 'Hızlı 4×4', 'kind.quickDesc': 'Isınma, yaklaşık bir dakika',
+    'kind.mini': 'Mini 6×6', 'kind.miniDesc': 'Yaklaşık 3 dakika',
+    'kind.classic': 'Klasik 9×9', 'kind.classicDesc': 'Yaklaşık 10 dakika',
+    'practice.intro': 'Alıştırma bulmacaları cihazında üretilir ve lige sayılmaz. Çevrimdışı da çalışır.',
+    'play.board': 'Bulmaca tahtası', 'play.cell': '{r}. satır, {c}. sütun: {v}', 'play.empty': 'boş', 'play.given': 'verilen',
+    'play.time': 'Süre', 'play.undo': 'Geri al', 'play.erase': 'Sil', 'play.notes': 'Notlar', 'play.hint': 'İpucu',
+    'play.pickCell': 'Önce boş bir hücre seç', 'play.noHints': 'İpucu kalmadı',
+    'play.noHintsBody': 'Günde 2 ücretsiz ipucu alırsın. Daha fazlası mağazada.',
+    'play.incorrect': 'Bu ızgara doğru değil. İşaretli hücrelere bak.', 'play.dayOver': 'Bu bulmaca sona erdi.',
+    'play.locked': 'Bugün için çok fazla yanlış cevap verildi.',
+    'play.solved': 'Çözüldü!', 'play.pointsLabel': 'lig puanı', 'play.rank': 'Bugünkü sıran', 'play.rankOf': '#{rank} / {total}',
+    'play.streak': 'Seri', 'play.days': 'gün', 'play.hintsUsed': 'Kullanılan ipucu',
+    'play.shieldUsed': 'Bir kalkan serini kurtardı.', 'play.refBonus': 'Davet bonusu: +1 kalkan!',
+    'play.share': 'Paylaş', 'play.leaderboard': 'Sıralama', 'play.home': 'Ana sayfa', 'play.alreadySolved': 'Bugün çözüldü',
+    'play.practiceDone': 'Süren:', 'play.newPuzzle': 'Yeni bulmaca',
+    'play.shareText': '{app} {day} · {kind} ✅ {time} · 🔥 {streak}',
+    'league.mine': 'Ligim', 'league.signIn': 'Ligleri görmek için giriş yap',
+    'league.empty': 'Haftanın ilk çözümünle bir lige katılırsın. Gruplar benzer seviyede en fazla 30 oyuncudan oluşur.',
+    'league.weekEnds': 'Hafta {t} sonra bitiyor', 'league.rankOf': '{size} kişi içinde {rank}. sıra',
+    'league.promote': 'Yükselme bölgesi', 'league.demote': 'Düşme bölgesi',
+    'league.last': 'Geçen hafta: {tier} · {rank}. sıra', 'league.promoted': 'Yükseldin', 'league.demoted': 'Düştün', 'league.stayed': 'Kaldın',
+    'league.todayEmpty': 'Bu bulmacayı henüz kimse çözmedi. İlk sen ol!',
+    'tier.bronze': 'Bronz', 'tier.silver': 'Gümüş', 'tier.gold': 'Altın', 'tier.sapphire': 'Safir', 'tier.diamond': 'Elmas',
+    'store.title': 'Mağaza', 'store.intro': 'İsteğe bağlı ekstralar, Pi ile ödenir. Burada hiçbir şey kimin kazanacağını belirlemez: ipuçları her zaman puana mal olur.',
+    'store.buy': '{price} Pi', 'store.owned': 'Sahipsin', 'store.max': 'Dolu', 'store.thanks': 'Teşekkürler!',
+    'store.cancelled': 'Ödeme iptal edildi.', 'store.failed': 'Ödeme gerçekleşmedi. Hesabından bir şey çekilmedi.',
+    'store.item.shield': 'Seri Kalkanı', 'store.desc.shield': 'Kaçırılan bir günü kapatır, serin yaşar. En fazla 3 tane taşınır.',
+    'store.item.hints5': '5 ekstra ipucu', 'store.desc.hints5': 'Bulmacanın zorlandığı günler için.',
+    'store.item.theme_aurora': 'Aurora teması', 'store.desc.theme_aurora': 'Sakin mavi ve yeşil renkler.',
+    'store.item.theme_sunset': 'Gün batımı teması', 'store.desc.theme_sunset': 'Sıcak turuncu ve gül renkleri.',
+    'store.item.theme_paper': 'Kâğıt teması', 'store.desc.theme_paper': 'Bulmaca kitabı gibi sıcak bir kâğıt görünümü.',
+    'store.item.supporter': 'Destekçi rozeti', 'store.desc.supporter': 'Adının yanında bir yıldız ve bu uygulamayı yaşattığın için bir teşekkür.',
+    'me.title': 'Ben', 'me.solved': 'Çözülen bulmaca', 'me.points': 'Toplam puan', 'me.best': 'En iyi seri', 'me.invited': 'Katılan arkadaşlar',
+    'me.invite': 'Arkadaşlarını davet et', 'me.inviteText': 'Bir arkadaşın ilk bulmacasını çözünce ikiniz de bir seri kalkanı kazanırsınız.',
+    'me.copyLink': 'Davet bağlantısını paylaş', 'me.shareText': '{app} uygulamasında bana katıl: her gün yeni bir bulmaca ligi.',
+    'me.settings': 'Ayarlar', 'me.language': 'Dil', 'me.theme': 'Görünüm', 'me.notify': 'Günlük hatırlatma', 'me.hide': 'Adımı sıralamalarda gizle',
+    'me.privacy': 'Gizlilik', 'me.terms': 'Şartlar', 'me.delete': 'Hesabımı ve verilerimi sil',
+    'me.deleteTitle': 'Tüm verilerin silinsin mi?', 'me.deleteText': 'Puanların, serin ve lig geçmişin silinir, geri getirilemez. Ödeme kayıtları muhasebe için saklanır.',
+    'me.deleteDo': 'Sil', 'me.deleted': 'Verilerin silindi.',
+    'theme.default': 'Varsayılan (koyu)', 'theme.light': 'Açık', 'theme.contrast': 'Yüksek kontrast', 'theme.aurora': 'Aurora', 'theme.sunset': 'Gün batımı', 'theme.paper': 'Kâğıt',
+    'about.credit': 'Tasarım ve yapım: Pejman',
+    'demo.banner': 'Etkileşimli demo · Pi girişi, ödemeler ve oyuncular simülasyondur',
+};
+
+},
+"js/locales/vi.js": function (exports, require, module) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+// Vietnamese (informal "bạn"). Keys and {placeholders} must match en.js (see test/i18n.test.js).
+exports.default = {
+    'nav.label': 'Điều hướng chính', 'nav.today': 'Hôm nay', 'nav.league': 'Giải đấu', 'nav.store': 'Cửa hàng', 'nav.me': 'Tôi',
+    'common.close': 'Đóng', 'common.cancel': 'Hủy', 'common.back': 'Quay lại', 'common.retry': 'Thử lại',
+    'common.error': 'Đã xảy ra lỗi. Vui lòng thử lại.', 'common.offline': 'Có vẻ bạn đang ngoại tuyến.', 'common.copied': 'Đã sao chép',
+    'time.hm': '{h} g {m} p', 'time.dh': '{d} ng {h} g',
+    'auth.signIn': 'Đăng nhập bằng Pi', 'auth.failed': 'Chưa đăng nhập xong. Vui lòng thử lại.',
+    'auth.needPi.title': 'Mở trong Pi Browser',
+    'auth.needPi.body': 'Giải đấu hằng ngày cần tài khoản Pi của bạn. Hãy mở ứng dụng này trong Pi Browser để đăng nhập. Câu đố luyện tập chơi được ở mọi nơi.',
+    'home.heroTitle': 'Mỗi ngày một giải đố mới',
+    'home.heroText': 'Giải Sudoku hôm nay, giữ chuỗi ngày và leo hạng giải tuần cùng các Pioneer khác.',
+    'home.how1': 'Mỗi ngày hai câu đố mới, ai cũng như nhau',
+    'home.how2': 'Xây chuỗi ngày. Một khiên bảo vệ ngày bạn lỡ',
+    'home.how3': 'Giải tuần từ Đồng đến Kim cương',
+    'home.daily': 'Câu đố hôm nay', 'home.newIn': 'Câu đố mới sau {t}', 'home.play': 'Chơi', 'home.resume': 'Tiếp tục', 'home.points': '{n} điểm',
+    'home.streakDays': 'Chuỗi {n} ngày', 'home.shields': 'Khiên chuỗi ngày',
+    'home.leagueTitle': 'Giải đấu tuần', 'home.leagueJoin': 'Giải một câu đố để tham gia giải tuần này',
+    'home.leagueRank': '{tier} · hạng {rank}/{size}',
+    'home.practice': 'Luyện tập', 'home.practiceDesc': 'Câu đố không giới hạn, không áp lực',
+    'status.new': 'Mới', 'status.playing': 'Đang chơi', 'status.solved': 'Đã giải',
+    'streak.new': 'Giải một câu đố hôm nay để bắt đầu chuỗi ngày', 'streak.done': 'Xong hôm nay rồi. Hẹn gặp bạn ngày mai!',
+    'streak.at_risk': 'Giải một câu đố hôm nay để giữ chuỗi', 'streak.shielded': 'Một khiên sẽ che những ngày bạn bỏ lỡ',
+    'streak.broken': 'Chuỗi ngày đã kết thúc. Hãy bắt đầu chuỗi mới hôm nay',
+    'kind.quick': 'Nhanh 4×4', 'kind.quickDesc': 'Khởi động, khoảng một phút',
+    'kind.mini': 'Mini 6×6', 'kind.miniDesc': 'Khoảng 3 phút',
+    'kind.classic': 'Cổ điển 9×9', 'kind.classicDesc': 'Khoảng 10 phút',
+    'practice.intro': 'Câu đố luyện tập được tạo ngay trên thiết bị của bạn và không tính vào giải đấu. Chơi được khi không có mạng.',
+    'play.board': 'Bảng câu đố', 'play.cell': 'Hàng {r}, cột {c}: {v}', 'play.empty': 'trống', 'play.given': 'số cho sẵn',
+    'play.time': 'Thời gian', 'play.undo': 'Hoàn tác', 'play.erase': 'Xóa', 'play.notes': 'Ghi chú', 'play.hint': 'Gợi ý',
+    'play.pickCell': 'Hãy chọn một ô trống trước', 'play.noHints': 'Hết gợi ý',
+    'play.noHintsBody': 'Mỗi ngày bạn có 2 gợi ý miễn phí. Có thêm gợi ý trong cửa hàng.',
+    'play.incorrect': 'Bảng này chưa đúng. Hãy kiểm tra các ô được tô sáng.', 'play.dayOver': 'Câu đố này đã kết thúc.',
+    'play.locked': 'Hôm nay bạn đã trả lời sai quá nhiều lần.',
+    'play.solved': 'Đã giải!', 'play.pointsLabel': 'điểm giải đấu', 'play.rank': 'Hạng hôm nay', 'play.rankOf': '#{rank}/{total}',
+    'play.streak': 'Chuỗi ngày', 'play.days': 'ngày', 'play.hintsUsed': 'Gợi ý đã dùng',
+    'play.shieldUsed': 'Một khiên đã cứu chuỗi ngày của bạn.', 'play.refBonus': 'Thưởng mời bạn: +1 khiên!',
+    'play.share': 'Chia sẻ', 'play.leaderboard': 'Bảng xếp hạng', 'play.home': 'Trang chủ', 'play.alreadySolved': 'Đã giải hôm nay',
+    'play.practiceDone': 'Thời gian của bạn:', 'play.newPuzzle': 'Câu đố mới',
+    'play.shareText': '{app} {day} · {kind} ✅ {time} · 🔥 {streak}',
+    'league.mine': 'Giải của tôi', 'league.signIn': 'Đăng nhập để xem các giải đấu',
+    'league.empty': 'Bạn vào giải khi giải xong câu đố đầu tiên trong tuần. Mỗi nhóm có tối đa 30 người chơi trình độ tương đương.',
+    'league.weekEnds': 'Tuần kết thúc sau {t}', 'league.rankOf': 'Hạng {rank}/{size}',
+    'league.promote': 'Vùng thăng hạng', 'league.demote': 'Vùng xuống hạng',
+    'league.last': 'Tuần trước: {tier} · hạng {rank}', 'league.promoted': 'Thăng hạng', 'league.demoted': 'Xuống hạng', 'league.stayed': 'Giữ nguyên',
+    'league.todayEmpty': 'Chưa ai giải câu đố này. Hãy là người đầu tiên!',
+    'tier.bronze': 'Đồng', 'tier.silver': 'Bạc', 'tier.gold': 'Vàng', 'tier.sapphire': 'Sapphire', 'tier.diamond': 'Kim cương',
+    'store.title': 'Cửa hàng', 'store.intro': 'Phần thêm tùy chọn, trả bằng Pi. Không món nào quyết định ai thắng: gợi ý luôn bị trừ điểm.',
+    'store.buy': '{price} Pi', 'store.owned': 'Đã sở hữu', 'store.max': 'Đã đầy', 'store.thanks': 'Cảm ơn bạn!',
+    'store.cancelled': 'Đã hủy thanh toán.', 'store.failed': 'Thanh toán không thành công. Bạn chưa bị trừ khoản nào.',
+    'store.item.shield': 'Khiên chuỗi ngày', 'store.desc.shield': 'Che một ngày bị lỡ để chuỗi ngày không bị đứt. Giữ tối đa 3.',
+    'store.item.hints5': '5 gợi ý thêm', 'store.desc.hints5': 'Cho những ngày câu đố khó nhằn.',
+    'store.item.theme_aurora': 'Giao diện Cực quang', 'store.desc.theme_aurora': 'Màu xanh dương và xanh lá dịu mắt.',
+    'store.item.theme_sunset': 'Giao diện Hoàng hôn', 'store.desc.theme_sunset': 'Màu cam và hồng ấm áp.',
+    'store.item.theme_paper': 'Giao diện Giấy', 'store.desc.theme_paper': 'Vẻ ngoài như tờ giấy ấm, giống sách câu đố.',
+    'store.item.supporter': 'Huy hiệu Ủng hộ', 'store.desc.supporter': 'Một ngôi sao cạnh tên bạn và lời cảm ơn vì đã giúp ứng dụng này tiếp tục.',
+    'me.title': 'Tôi', 'me.solved': 'Câu đố đã giải', 'me.points': 'Tổng điểm', 'me.best': 'Chuỗi ngày dài nhất', 'me.invited': 'Bạn bè đã tham gia',
+    'me.invite': 'Mời bạn bè', 'me.inviteText': 'Khi bạn của bạn giải xong câu đố đầu tiên, cả hai cùng nhận một khiên chuỗi ngày.',
+    'me.copyLink': 'Chia sẻ liên kết mời', 'me.shareText': 'Chơi cùng mình trên {app}: mỗi ngày một giải đố mới.',
+    'me.settings': 'Cài đặt', 'me.language': 'Ngôn ngữ', 'me.theme': 'Giao diện', 'me.notify': 'Nhắc nhở hằng ngày', 'me.hide': 'Ẩn tên tôi trên bảng xếp hạng',
+    'me.privacy': 'Quyền riêng tư', 'me.terms': 'Điều khoản', 'me.delete': 'Xóa tài khoản và dữ liệu của tôi',
+    'me.deleteTitle': 'Xóa toàn bộ dữ liệu của bạn?', 'me.deleteText': 'Điểm, chuỗi ngày và lịch sử giải đấu của bạn sẽ bị xóa và không thể khôi phục. Hồ sơ thanh toán được giữ lại để phục vụ kế toán.',
+    'me.deleteDo': 'Xóa', 'me.deleted': 'Dữ liệu của bạn đã được xóa.',
+    'theme.default': 'Mặc định (tối)', 'theme.light': 'Sáng', 'theme.contrast': 'Tương phản cao', 'theme.aurora': 'Cực quang', 'theme.sunset': 'Hoàng hôn', 'theme.paper': 'Giấy',
+    'about.credit': 'Thiết kế & xây dựng bởi Pejman',
+    'demo.banner': 'Bản demo tương tác · đăng nhập Pi, thanh toán và người chơi đều là mô phỏng',
+};
+
+},
+"js/main.js": function (exports, require, module) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const api_js_1 = require("./api.js");
+const h_js_1 = require("./h.js");
+const icons_js_1 = require("./icons.js");
+const i18n_js_1 = require("./i18n.js");
+const pi_js_1 = require("./pi.js");
+const state_js_1 = require("./state.js");
+const ui_js_1 = require("./ui.js");
+const home_js_1 = require("./views/home.js");
+const league_js_1 = require("./views/league.js");
+const play_js_1 = require("./views/play.js");
+const profile_js_1 = require("./views/profile.js");
+const shop_js_1 = require("./views/shop.js");
+const TABS = [['#/', 'nav.today', 'grid'], ['#/league', 'nav.league', 'trophy'], ['#/store', 'nav.store', 'bag'], ['#/me', 'nav.me', 'user']];
+const VIEWS = {
+    '': () => (0, home_js_1.homeView)(),
+    league: (arg) => (0, league_js_1.leagueView)(arg),
+    store: () => (0, shop_js_1.shopView)(),
+    me: () => (0, profile_js_1.profileView)(),
+    play: (arg) => (['mini', 'classic'].includes(arg) ? (0, play_js_1.dailyView)(arg) : (0, home_js_1.homeView)()),
+    practice: (arg) => (0, play_js_1.practiceView)(arg),
+};
+const TAB_OF = { '': 0, play: 0, practice: 0, league: 1, store: 2, me: 3 };
+let shell;
+let main;
+let chipFlame;
+let chipShield;
+let current = null;
+function buildShell() {
+    const app = (0, h_js_1.$)('#app');
+    chipFlame = (0, h_js_1.h)('span', { class: 'chip flame', hidden: true }, (0, icons_js_1.icon)('flame'), (0, h_js_1.h)('span'));
+    chipShield = (0, h_js_1.h)('span', { class: 'chip shield', hidden: true, title: (0, i18n_js_1.t)('home.shields') }, (0, icons_js_1.icon)('shield'), (0, h_js_1.h)('span'));
+    main = (0, h_js_1.h)('main', { class: 'view', id: 'view', tabindex: '-1' });
+    shell = (0, h_js_1.h)('div', { class: 'shell' }, state_js_1.state.cfg?.mock ? (0, h_js_1.h)('div', { class: 'demo-banner' }, (0, i18n_js_1.t)('demo.banner')) : null, (0, h_js_1.h)('header', { class: 'topbar' }, (0, h_js_1.h)('a', { class: 'brand', href: '#/' }, (0, h_js_1.h)('img', { src: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkdyaWRMZWFndWUiPgogIDxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTEyIiBmaWxsPSIjMGYxNzIwIi8+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTYgOTYpIj4KICAgIDxyZWN0IHg9IjAiICAgeT0iMCIgICB3aWR0aD0iOTYiIGhlaWdodD0iOTYiIHJ4PSIyMiIgZmlsbD0iIzFmM2E0ZCIvPgogICAgPHJlY3QgeD0iMTEyIiB5PSIwIiAgIHdpZHRoPSI5NiIgaGVpZ2h0PSI5NiIgcng9IjIyIiBmaWxsPSIjMWYzYTRkIi8+CiAgICA8cmVjdCB4PSIyMjQiIHk9IjAiICAgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiByeD0iMjIiIGZpbGw9IiMzZGQ2YjAiLz4KICAgIDxyZWN0IHg9IjAiICAgeT0iMTEyIiB3aWR0aD0iOTYiIGhlaWdodD0iOTYiIHJ4PSIyMiIgZmlsbD0iIzNkZDZiMCIvPgogICAgPHJlY3QgeD0iMTEyIiB5PSIxMTIiIHdpZHRoPSI5NiIgaGVpZ2h0PSI5NiIgcng9IjIyIiBmaWxsPSIjZmZiNDU0Ii8+CiAgICA8cmVjdCB4PSIyMjQiIHk9IjExMiIgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiByeD0iMjIiIGZpbGw9IiMxZjNhNGQiLz4KICAgIDxyZWN0IHg9IjAiICAgeT0iMjI0IiB3aWR0aD0iOTYiIGhlaWdodD0iOTYiIHJ4PSIyMiIgZmlsbD0iIzFmM2E0ZCIvPgogICAgPHJlY3QgeD0iMTEyIiB5PSIyMjQiIHdpZHRoPSI5NiIgaGVpZ2h0PSI5NiIgcng9IjIyIiBmaWxsPSIjM2RkNmIwIi8+CiAgICA8cmVjdCB4PSIyMjQiIHk9IjIyNCIgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiByeD0iMjIiIGZpbGw9IiMxZjNhNGQiLz4KICAgIDxwYXRoIGQ9Ik0xNDYgMTYwbDE0IDE0IDMwLTMyIiBmaWxsPSJub25lIiBzdHJva2U9IiMwZjE3MjAiIHN0cm9rZS13aWR0aD0iMTQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDwvZz4KPC9zdmc+Cg==", alt: '', width: 30, height: 30 }), state_js_1.state.cfg?.appName || 'GridLeague'), (0, h_js_1.h)('div', { class: 'chips' }, chipFlame, chipShield)), main, (0, h_js_1.h)('nav', { class: 'tabbar', 'aria-label': (0, i18n_js_1.t)('nav.label') }, TABS.map(([href, key, ic]) => (0, h_js_1.h)('a', { class: 'tab', href }, (0, icons_js_1.icon)(ic), (0, i18n_js_1.t)(key)))));
+    app.replaceChildren(shell, (0, h_js_1.h)('div', { id: 'toasts', 'aria-live': 'polite' }));
+    updateChips();
+}
+function updateChips() {
+    if (!chipFlame)
+        return;
+    const u = state_js_1.state.user;
+    chipFlame.hidden = !u;
+    chipShield.hidden = !u;
+    if (u) {
+        chipFlame.lastChild.textContent = (0, i18n_js_1.fmt)(u.streak);
+        chipShield.lastChild.textContent = (0, i18n_js_1.fmt)(u.shields);
+        chipShield.title = (0, i18n_js_1.t)('home.shields');
+    }
+}
+function route() {
+    const [name = '', arg] = location.hash.replace(/^#\/?/, '').split('/');
+    current?.destroy?.();
+    const make = VIEWS[name] || VIEWS[''];
+    current = make(arg);
+    main.replaceChildren(current.el);
+    shell.dataset.mode = name === 'play' || (name === 'practice' && arg) ? 'play' : 'tabs';
+    document.querySelectorAll('.tab').forEach((a, i) => {
+        if (i === (TAB_OF[name] ?? 0))
+            a.setAttribute('aria-current', 'page');
+        else
+            a.removeAttribute('aria-current');
+    });
+    window.scrollTo(0, 0);
+}
+function adoptPreferences() {
+    const u = state_js_1.state.user;
+    if (!u)
+        return Promise.resolve();
+    if (u.theme)
+        (0, ui_js_1.applyTheme)(u.theme);
+    return u.lang && u.lang !== i18n_js_1.lang ? (0, i18n_js_1.setLang)(u.lang) : Promise.resolve();
+}
+function fixDeepLink() {
+    // Pi notification sub-routes arrive as paths (e.g. /daily); the app itself uses hash routes.
+    const map = { '/daily': '#/', '/league': '#/league', '/store': '#/store' };
+    const hash = map[location.pathname];
+    if (hash)
+        history.replaceState(null, '', `/${location.search}${hash}`);
+}
+async function boot() {
+    (0, pi_js_1.rememberReferral)();
+    await (0, i18n_js_1.setLang)((0, i18n_js_1.pickInitialLang)());
+    (0, ui_js_1.applyTheme)(state_js_1.store.get('gl:theme') || 'default');
+    try {
+        (0, state_js_1.patch)({ cfg: await (0, api_js_1.api)('GET', '/api/config') });
+    }
+    catch (err) {
+        buildShell();
+        main.replaceChildren((0, h_js_1.h)('div', { class: 'card center stack' }, (0, h_js_1.h)('p', null, err instanceof api_js_1.ApiError && err.code === 'offline' ? (0, i18n_js_1.t)('common.offline') : (0, i18n_js_1.t)('common.error')), (0, h_js_1.h)('button', { type: 'button', class: 'btn primary', onclick: () => location.reload() }, (0, i18n_js_1.t)('common.retry'))));
+        return;
+    }
+    if (await (0, pi_js_1.sdkReady)())
+        (0, pi_js_1.initPi)(state_js_1.state.cfg);
+    const token = (0, api_js_1.storedToken)();
+    if (token) {
+        (0, api_js_1.setToken)(token);
+        try {
+            await (0, api_js_1.loadMe)();
+            await adoptPreferences();
+        }
+        catch {
+            /* expired session: the player signs in again when needed */
+        }
+    }
+    buildShell();
+    fixDeepLink();
+    (0, state_js_1.subscribe)(updateChips);
+    window.addEventListener('hashchange', route);
+    window.addEventListener('gl:relang', () => {
+        buildShell();
+        route();
+    });
+    route();
+}
+boot();
+
+},
+"js/pi.js": function (exports, require, module) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.rememberReferral = exports.hasPi = void 0;
+exports.sdkReady = sdkReady;
+exports.initPi = initPi;
+exports.signIn = signIn;
+exports.pay = pay;
+const api_js_1 = require("./api.js");
+const i18n_js_1 = require("./i18n.js");
+const state_js_1 = require("./state.js");
+const hasPi = () => typeof window.Pi !== 'undefined';
+exports.hasPi = hasPi;
+/** Resolves when the Pi SDK script has loaded (or failed / timed out, e.g. outside Pi Browser). */
+function sdkReady(timeoutMs = 4000) {
+    return new Promise((resolve) => {
+        if ((0, exports.hasPi)())
+            return resolve(true);
+        const el = document.getElementById('pi-sdk');
+        if (!el)
+            return resolve(false);
+        el.addEventListener('load', () => resolve((0, exports.hasPi)()));
+        el.addEventListener('error', () => resolve(false));
+        setTimeout(() => resolve((0, exports.hasPi)()), timeoutMs);
+    });
+}
+function initPi(cfg) {
+    if (!(0, exports.hasPi)())
+        return false;
+    try {
+        window.Pi.init({ version: '2.0', sandbox: !!cfg.sandbox });
+        (0, state_js_1.patch)({ piReady: true });
+        return true;
+    }
+    catch (err) {
+        console.warn('Pi.init failed', err);
+        return false;
+    }
+}
+const incomplete = [];
+async function settleIncomplete() {
+    for (const id of incomplete.splice(0)) {
+        try {
+            await (0, api_js_1.api)('POST', '/api/payments/incomplete', { paymentId: id });
+        }
+        catch {
+            /* it will be offered again on the next sign-in */
+        }
+    }
+}
+let inFlight = null;
+/** Pi.authenticate -> our server verifies the access token with Pi and returns a session. */
+function signIn() {
+    if (inFlight)
+        return inFlight;
+    inFlight = (async () => {
+        if (!(0, exports.hasPi)())
+            throw new api_js_1.ApiError(0, 'no_pi');
+        const auth = await window.Pi.authenticate(['username', 'payments'], (payment) => {
+            if (payment?.identifier)
+                incomplete.push(payment.identifier);
+        });
+        const ref = (() => {
+            try {
+                return sessionStorage.getItem('gl:ref') || undefined;
+            }
+            catch {
+                return undefined;
+            }
+        })();
+        const res = await (0, api_js_1.api)('POST', '/api/auth', { accessToken: auth.accessToken, lang: i18n_js_1.lang, ref });
+        (0, api_js_1.setToken)(res.token);
+        (0, state_js_1.patch)({ user: res.user });
+        await settleIncomplete();
+        await (0, api_js_1.loadMe)();
+        return res.user;
+    })().finally(() => {
+        inFlight = null;
+    });
+    return inFlight;
+}
+/** Start a user-to-app payment. Resolves { status: 'completed' | 'cancelled' | 'error', code? }. */
+function pay(item, memo) {
+    return new Promise((resolve) => {
+        let settled = false;
+        const done = (v) => {
+            if (!settled) {
+                settled = true;
+                resolve(v);
+            }
+        };
+        try {
+            window.Pi.createPayment({ amount: item.amount, memo, metadata: { product: item.id } }, {
+                onReadyForServerApproval: (paymentId) => {
+                    (0, api_js_1.api)('POST', '/api/payments/approve', { paymentId }).catch((e) => done({ status: 'error', code: e.code }));
+                },
+                onReadyForServerCompletion: (paymentId, txid) => {
+                    (0, api_js_1.api)('POST', '/api/payments/complete', { paymentId, txid })
+                        .then((r) => {
+                        (0, state_js_1.patch)({ user: r.user });
+                        done({ status: 'completed' });
+                    })
+                        .catch((e) => done({ status: 'error', code: e.code }));
+                },
+                onCancel: (paymentId) => {
+                    (0, api_js_1.api)('POST', '/api/payments/cancel', { paymentId }).catch(() => { });
+                    done({ status: 'cancelled' });
+                },
+                onError: (error) => done({ status: 'error', code: String(error?.message || error) }),
+            });
+        }
+        catch (err) {
+            done({ status: 'error', code: String(err?.message || err) });
+        }
+    });
+}
+const rememberReferral = () => {
+    const ref = new URLSearchParams(location.search).get('ref');
+    if (ref && /^[a-z0-9]{7}$/.test(ref)) {
+        try {
+            sessionStorage.setItem('gl:ref', ref);
+        }
+        catch {
+            /* ignore */
+        }
+        state_js_1.store.set('gl:ref-seen', ref);
+    }
+};
+exports.rememberReferral = rememberReferral;
+
+},
+"js/session.js": function (exports, require, module) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.ensureSignedIn = ensureSignedIn;
+const h_js_1 = require("./h.js");
+const i18n_js_1 = require("./i18n.js");
+const pi_js_1 = require("./pi.js");
+const state_js_1 = require("./state.js");
+const ui_js_1 = require("./ui.js");
+/** True when the player has a session. Starts the Pi sign-in (or explains why it cannot) when they do not. */
+async function ensureSignedIn() {
+    if (state_js_1.state.user)
+        return true;
+    if (!(0, pi_js_1.hasPi)()) {
+        (0, ui_js_1.modal)({
+            title: (0, i18n_js_1.t)('auth.needPi.title'),
+            body: (0, h_js_1.h)('p', { class: 'muted' }, (0, i18n_js_1.t)('auth.needPi.body')),
+            actions: [{ label: (0, i18n_js_1.t)('common.close'), primary: true }],
+        });
+        return false;
+    }
+    try {
+        await (0, pi_js_1.signIn)();
+        return true;
+    }
+    catch {
+        (0, ui_js_1.toast)((0, i18n_js_1.t)('auth.failed'), 'bad');
+        return false;
+    }
+}
+
+},
+"js/state.js": function (exports, require, module) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.store = exports.serverNow = exports.state = void 0;
+exports.subscribe = subscribe;
+exports.patch = patch;
+// One small observable store shared by all views.
+exports.state = {
+    cfg: null,
+    token: null,
+    user: null,
+    today: null,
+    league: null,
+    lastWeek: null,
+    offset: 0, // server clock minus device clock (ms)
+    piReady: false,
+};
+const listeners = new Set();
+function subscribe(fn) {
+    listeners.add(fn);
+    return () => listeners.delete(fn);
+}
+function patch(p) {
+    Object.assign(exports.state, p);
+    for (const fn of listeners)
+        fn(exports.state);
+}
+const serverNow = () => Date.now() + exports.state.offset;
+exports.serverNow = serverNow;
+exports.store = {
+    get(key) {
+        try {
+            return localStorage.getItem(key);
+        }
+        catch {
+            return null;
+        }
+    },
+    set(key, value) {
+        try {
+            localStorage.setItem(key, value);
+        }
+        catch {
+            /* private mode or blocked storage: the app still works */
+        }
+    },
+    remove(key) {
+        try {
+            localStorage.removeItem(key);
+        }
+        catch {
+            /* ignore */
+        }
+    },
+};
+
+},
+"js/ui.js": function (exports, require, module) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.tierBadge = exports.miniGrid = exports.confirmDialog = void 0;
+exports.toast = toast;
+exports.modal = modal;
+exports.applyTheme = applyTheme;
+exports.share = share;
+const h_js_1 = require("./h.js");
+const icons_js_1 = require("./icons.js");
+const i18n_js_1 = require("./i18n.js");
+function toast(message, kind = '') {
+    const host = document.getElementById('toasts');
+    if (!host)
+        return;
+    const el = (0, h_js_1.h)('div', { class: `toast ${kind}`, role: 'status' }, message);
+    host.append(el);
+    setTimeout(() => el.remove(), 3800);
+}
+/** Bottom sheet dialog. `actions` = [{ label, primary, danger, onClick }]. Returns close(). */
+function modal({ title, body, actions = [] }) {
+    const previous = document.activeElement;
+    const sheet = (0, h_js_1.h)('div', { class: 'sheet', role: 'dialog', 'aria-modal': 'true', 'aria-label': title || '' });
+    if (title)
+        sheet.append((0, h_js_1.h)('h2', null, title));
+    if (body)
+        sheet.append(...[].concat(body));
+    const overlay = (0, h_js_1.h)('div', { class: 'overlay' }, sheet);
+    const close = () => {
+        overlay.remove();
+        document.removeEventListener('keydown', onKey);
+        previous?.focus?.();
+    };
+    const onKey = (e) => {
+        if (e.key === 'Escape')
+            close();
+    };
+    const bar = (0, h_js_1.h)('div', { class: 'actions' });
+    for (const a of actions) {
+        bar.append((0, h_js_1.h)('button', {
+            type: 'button',
+            class: `btn ${a.primary ? 'primary' : ''} ${a.danger ? 'danger' : ''}`,
+            onclick: async () => {
+                if (a.onClick)
+                    await a.onClick(close);
+                if (!a.keepOpen)
+                    close();
+            },
+        }, a.label));
+    }
+    if (actions.length)
+        sheet.append(bar);
+    overlay.addEventListener('click', (e) => {
+        if (e.target === overlay)
+            close();
+    });
+    document.addEventListener('keydown', onKey);
+    document.body.append(overlay);
+    (bar.querySelector('button') || sheet).focus?.();
+    return close;
+}
+const confirmDialog = (title, text, okLabel, danger = false) => new Promise((resolve) => {
+    modal({
+        title,
+        body: (0, h_js_1.h)('p', { class: 'muted' }, text),
+        actions: [
+            { label: okLabel, primary: !danger, danger, onClick: () => resolve(true) },
+            { label: (0, i18n_js_1.t)('common.cancel'), onClick: () => resolve(false) },
+        ],
+    });
+});
+exports.confirmDialog = confirmDialog;
+/** Small decorative 3x3 tile used on the puzzle cards. */
+const miniGrid = (kind, on = []) => {
+    const el = (0, h_js_1.h)('div', { class: 'mini-grid', 'aria-hidden': 'true' });
+    el.style.gridTemplateColumns = 'repeat(3, 1fr)';
+    for (let i = 0; i < 9; i++)
+        el.append((0, h_js_1.h)('i', { class: on.includes(i) ? 'on' : '' }));
+    return el;
+};
+exports.miniGrid = miniGrid;
+const tierBadge = (name) => (0, h_js_1.h)('span', { class: `badge tier-${name}` }, (0, icons_js_1.icon)('trophy'), (0, i18n_js_1.t)(`tier.${name}`));
+exports.tierBadge = tierBadge;
+/** Apply a colour theme ("default" removes the attribute) and remember it on this device. */
+function applyTheme(name) {
+    const root = document.documentElement;
+    if (name && name !== 'default')
+        root.dataset.theme = name;
+    else
+        delete root.dataset.theme;
+    try {
+        localStorage.setItem('gl:theme', name || 'default');
+    }
+    catch { /* ignore */ }
+    requestAnimationFrame(() => {
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta)
+            meta.content = getComputedStyle(document.body).backgroundColor;
+    });
+}
+async function share(text, url) {
+    try {
+        if (navigator.share) {
+            await navigator.share({ text, url });
+            return 'shared';
+        }
+    }
+    catch (err) {
+        if (err?.name === 'AbortError')
+            return 'cancelled';
+    }
+    try {
+        await navigator.clipboard.writeText(url ? `${text} ${url}` : text);
+        return 'copied';
+    }
+    catch {
+        return 'failed';
+    }
+}
+
+},
+"js/views/home.js": function (exports, require, module) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.homeView = homeView;
+const h_js_1 = require("../h.js");
+const icons_js_1 = require("../icons.js");
+const i18n_js_1 = require("../i18n.js");
+const session_js_1 = require("../session.js");
+const state_js_1 = require("../state.js");
+const ui_js_1 = require("../ui.js");
+const PATTERN = { mini: [0, 4, 8], classic: [0, 2, 4, 6, 8] };
+function homeView() {
+    const el = (0, h_js_1.h)('div', { class: 'stack' });
+    let timer = null;
+    let last = { user: null, today: null, league: null };
+    function puzzleCard(kind) {
+        const k = state_js_1.state.today?.kinds?.[kind] || { status: 'new' };
+        const status = k.status === 'solved' ? 'solved' : k.status === 'playing' ? 'playing' : 'new';
+        return (0, h_js_1.h)('a', { class: 'card puzzle-card plain', href: `#/play/${kind}` }, (0, ui_js_1.miniGrid)(kind, PATTERN[kind]), (0, h_js_1.h)('div', { class: 'grow' }, (0, h_js_1.h)('h3', null, (0, i18n_js_1.t)(`kind.${kind}`)), (0, h_js_1.h)('p', { class: 'muted small' }, (0, i18n_js_1.t)(`kind.${kind}Desc`)), (0, h_js_1.h)('span', { class: `status ${status}` }, status === 'solved' ? (0, icons_js_1.icon)('check') : null, (0, i18n_js_1.t)(`status.${status}`))), status === 'solved'
+            ? (0, h_js_1.h)('b', { class: 'pts' }, (0, i18n_js_1.t)('home.points', { n: (0, i18n_js_1.fmt)(k.points) }))
+            : (0, h_js_1.h)('span', { class: 'btn primary small' }, status === 'playing' ? (0, i18n_js_1.t)('home.resume') : (0, i18n_js_1.t)('home.play')));
+    }
+    function signedOut() {
+        const how = (ic, key) => (0, h_js_1.h)('div', { class: 'card how' }, (0, h_js_1.h)('div', { class: 'shop-ico' }, (0, icons_js_1.icon)(ic)), (0, h_js_1.h)('p', { class: 'grow' }, (0, i18n_js_1.t)(key)));
+        return [
+            (0, h_js_1.h)('section', { class: 'hero stack' }, (0, h_js_1.h)('h1', null, (0, i18n_js_1.t)('home.heroTitle')), (0, h_js_1.h)('p', null, (0, i18n_js_1.t)('home.heroText')), (0, h_js_1.h)('button', { type: 'button', class: 'btn primary block', onclick: async () => { if (await (0, session_js_1.ensureSignedIn)())
+                    render(); } }, (0, icons_js_1.icon)('bolt'), (0, i18n_js_1.t)('auth.signIn')), (0, h_js_1.h)('a', { class: 'btn block', href: '#/practice' }, (0, icons_js_1.icon)('grid'), (0, i18n_js_1.t)('home.practice'))),
+            how('grid', 'home.how1'),
+            how('flame', 'home.how2'),
+            how('trophy', 'home.how3'),
+            (0, h_js_1.h)('p', { class: 'muted small center' }, (0, i18n_js_1.t)('about.credit')),
+        ];
+    }
+    function signedIn() {
+        const u = state_js_1.state.user;
+        const today = state_js_1.state.today;
+        const l = state_js_1.state.league;
+        const countdown = (0, h_js_1.h)('p', { class: 'muted small center' });
+        const tick = () => {
+            if (today)
+                countdown.textContent = (0, i18n_js_1.t)('home.newIn', { t: (0, i18n_js_1.fmtDuration)(today.dayEndsAt - (0, state_js_1.serverNow)()) });
+        };
+        tick();
+        timer = setInterval(tick, 30000);
+        return [
+            (0, h_js_1.h)('div', { class: 'card row-flex' }, (0, h_js_1.h)('div', { class: 'shop-ico' }, (0, icons_js_1.icon)('flame')), (0, h_js_1.h)('div', { class: 'grow' }, (0, h_js_1.h)('h2', null, (0, i18n_js_1.t)('home.streakDays', { n: (0, i18n_js_1.fmt)(u.streak) })), (0, h_js_1.h)('p', { class: 'muted small' }, (0, i18n_js_1.t)(`streak.${u.streakState}`)))),
+            (0, h_js_1.h)('h2', null, (0, i18n_js_1.t)('home.daily')),
+            puzzleCard('mini'),
+            puzzleCard('classic'),
+            countdown,
+            (0, h_js_1.h)('a', { class: 'card row-flex plain', href: '#/league' }, (0, h_js_1.h)('div', { class: 'shop-ico' }, (0, icons_js_1.icon)('trophy')), (0, h_js_1.h)('div', { class: 'grow' }, (0, h_js_1.h)('h2', null, (0, i18n_js_1.t)('home.leagueTitle')), (0, h_js_1.h)('p', { class: 'muted small' }, l?.joined ? (0, i18n_js_1.t)('home.leagueRank', { tier: (0, i18n_js_1.t)(`tier.${l.tierName}`), rank: (0, i18n_js_1.fmt)(l.rank), size: (0, i18n_js_1.fmt)(l.size) }) : (0, i18n_js_1.t)('home.leagueJoin'))), (0, ui_js_1.tierBadge)(l?.tierName || 'bronze')),
+            (0, h_js_1.h)('a', { class: 'card row-flex plain', href: '#/practice' }, (0, h_js_1.h)('div', { class: 'shop-ico' }, (0, icons_js_1.icon)('bolt')), (0, h_js_1.h)('div', { class: 'grow' }, (0, h_js_1.h)('h2', null, (0, i18n_js_1.t)('home.practice')), (0, h_js_1.h)('p', { class: 'muted small' }, (0, i18n_js_1.t)('home.practiceDesc')))),
+        ];
+    }
+    function render() {
+        clearInterval(timer);
+        last = { user: state_js_1.state.user, today: state_js_1.state.today, league: state_js_1.state.league };
+        el.replaceChildren(...(state_js_1.state.user ? signedIn() : signedOut()));
+    }
+    const unsub = (0, state_js_1.subscribe)((s) => {
+        if (s.user !== last.user || s.today !== last.today || s.league !== last.league)
+            render();
+    });
+    render();
+    return { el, destroy() { clearInterval(timer); unsub(); } };
+}
+
+},
+"js/views/league.js": function (exports, require, module) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.leagueView = leagueView;
+const api_js_1 = require("../api.js");
+const h_js_1 = require("../h.js");
+const icons_js_1 = require("../icons.js");
+const i18n_js_1 = require("../i18n.js");
+const session_js_1 = require("../session.js");
+const state_js_1 = require("../state.js");
+const ui_js_1 = require("../ui.js");
+const TABS = ['mine', 'mini', 'classic'];
+function leagueView(arg) {
+    let tab = arg === 'today' ? 'classic' : 'mine';
+    let dead = false;
+    const body = (0, h_js_1.h)('div', { class: 'stack' });
+    const seg = (0, h_js_1.h)('div', { class: 'seg', role: 'tablist' });
+    const drawTabs = () => seg.replaceChildren(...TABS.map((k) => (0, h_js_1.h)('button', {
+        type: 'button',
+        role: 'tab',
+        'aria-selected': String(k === tab),
+        onclick: () => {
+            tab = k;
+            drawTabs();
+            load();
+        },
+    }, k === 'mine' ? (0, i18n_js_1.t)('league.mine') : (0, i18n_js_1.t)(`kind.${k}`))));
+    const cta = () => (0, h_js_1.h)('div', { class: 'card center stack' }, (0, h_js_1.h)('p', { class: 'muted' }, (0, i18n_js_1.t)('league.signIn')), (0, h_js_1.h)('button', { type: 'button', class: 'btn primary', onclick: async () => { if (await (0, session_js_1.ensureSignedIn)())
+            load(); } }, (0, icons_js_1.icon)('bolt'), (0, i18n_js_1.t)('auth.signIn')));
+    const row = (r, extra = '') => (0, h_js_1.h)('div', { class: `item ${r.me ? 'me' : ''} ${r.zone || ''}` }, (0, h_js_1.h)('span', { class: 'rank' }, (0, i18n_js_1.fmt)(r.rank)), (0, h_js_1.h)('span', { class: 'name' }, r.name, r.supporter ? [' ', (0, icons_js_1.icon)('star')] : null), extra ? (0, h_js_1.h)('span', { class: 'muted small' }, extra) : null, (0, h_js_1.h)('b', { class: 'pts' }, (0, i18n_js_1.fmt)(r.points)));
+    function drawLeague(r) {
+        if (!r.joined) {
+            return [(0, h_js_1.h)('div', { class: 'card stack center' }, (0, ui_js_1.tierBadge)(r.tierName), (0, h_js_1.h)('p', { class: 'muted' }, (0, i18n_js_1.t)('league.empty')), lastWeekCard())];
+        }
+        const out = [
+            (0, h_js_1.h)('div', { class: 'card stack' }, (0, h_js_1.h)('div', { class: 'row-flex' }, (0, ui_js_1.tierBadge)(r.tierName), (0, h_js_1.h)('span', { class: 'grow muted small' }, (0, i18n_js_1.t)('league.rankOf', { rank: (0, i18n_js_1.fmt)(r.rank), size: (0, i18n_js_1.fmt)(r.size) })), (0, h_js_1.h)('b', { class: 'pts' }, `${(0, i18n_js_1.fmt)(r.points)}`)), (0, h_js_1.h)('p', { class: 'muted small' }, (0, i18n_js_1.t)('league.weekEnds', { t: (0, i18n_js_1.fmtDuration)(r.endsAt - (0, state_js_1.serverNow)()) })), (0, h_js_1.h)('div', { class: 'legend' }, r.promoteCut ? (0, h_js_1.h)('span', null, (0, h_js_1.h)('i', { class: 'dot good' }), (0, i18n_js_1.t)('league.promote')) : null, r.demoteCut ? (0, h_js_1.h)('span', null, (0, h_js_1.h)('i', { class: 'dot bad' }), (0, i18n_js_1.t)('league.demote')) : null)),
+            (0, h_js_1.h)('div', { class: 'list' }, r.rows.map((x) => row(x))),
+        ];
+        const lw = lastWeekCard();
+        if (lw)
+            out.push(lw);
+        return out;
+    }
+    function lastWeekCard() {
+        const lw = state_js_1.state.lastWeek;
+        if (!lw)
+            return null;
+        return (0, h_js_1.h)('div', { class: 'card row-flex' }, (0, icons_js_1.icon)('trophy'), (0, h_js_1.h)('p', { class: 'grow' }, (0, i18n_js_1.t)('league.last', { tier: (0, i18n_js_1.t)(`tier.${lw.tierName}`), rank: (0, i18n_js_1.fmt)(lw.rank) })), (0, h_js_1.h)('span', { class: `badge ${lw.result === 'promoted' ? 'tier-gold' : lw.result === 'demoted' ? 'tier-bronze' : 'tier-silver'}` }, (0, i18n_js_1.t)(`league.${lw.result}`)));
+    }
+    function drawDay(r) {
+        if (!r.rows.length)
+            return [(0, h_js_1.h)('div', { class: 'card center muted' }, (0, i18n_js_1.t)('league.todayEmpty'))];
+        const out = [(0, h_js_1.h)('div', { class: 'list' }, r.rows.map((x) => row(x, (0, i18n_js_1.fmtClock)(x.timeMs))))];
+        if (r.me && !r.rows.some((x) => x.me))
+            out.push((0, h_js_1.h)('div', { class: 'list' }, row({ ...r.me, name: state_js_1.state.user?.name || '', me: true }, (0, i18n_js_1.fmtClock)(r.me.timeMs))));
+        return out;
+    }
+    async function load() {
+        if (!state_js_1.state.user) {
+            body.replaceChildren(cta());
+            return;
+        }
+        body.replaceChildren((0, h_js_1.h)('div', { class: 'skeleton' }));
+        try {
+            const r = await (0, api_js_1.api)('GET', tab === 'mine' ? '/api/leaderboard?scope=league' : `/api/leaderboard?scope=day&kind=${tab}`);
+            if (!dead)
+                body.replaceChildren(...(tab === 'mine' ? drawLeague(r) : drawDay(r)));
+        }
+        catch (err) {
+            if (!dead)
+                body.replaceChildren((0, h_js_1.h)('div', { class: 'card center muted' }, err instanceof api_js_1.ApiError && err.code === 'offline' ? (0, i18n_js_1.t)('common.offline') : (0, i18n_js_1.t)('common.error')));
+        }
+    }
+    drawTabs();
+    load();
+    return { el: (0, h_js_1.h)('div', { class: 'stack' }, (0, h_js_1.h)('h2', null, (0, i18n_js_1.t)('nav.league')), seg, body), destroy() { dead = true; } };
+}
+
+},
+"js/views/play.js": function (exports, require, module) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.dailyView = dailyView;
+exports.practiceView = practiceView;
+const sudoku_js_1 = require("../../shared/sudoku.js");
+const api_js_1 = require("../api.js");
+const board_js_1 = require("../board.js");
+const h_js_1 = require("../h.js");
+const icons_js_1 = require("../icons.js");
+const i18n_js_1 = require("../i18n.js");
+const session_js_1 = require("../session.js");
+const state_js_1 = require("../state.js");
+const ui_js_1 = require("../ui.js");
+const progressKey = (day, kind) => `gl:p:${state_js_1.state.user?.refCode}:${day}:${kind}`;
+function loadProgress(day, kind, puzzle) {
+    try {
+        const saved = JSON.parse(state_js_1.store.get(progressKey(day, kind)) || 'null');
+        if (saved && saved.puzzle === puzzle && Array.isArray(saved.values))
+            return saved;
+    }
+    catch {
+        /* corrupted entry: ignore */
+    }
+    return null;
+}
+/** The playing surface: header, board, tools and number pad. `opts.onHint` / `opts.onComplete` do the I/O. */
+function gameScreen({ kind, title, puzzle, saved, hints = [], getElapsed, hintsLeft, onPersist, onHint, onComplete }) {
+    const n = sudoku_js_1.KINDS[kind].n;
+    let left = hintsLeft; // null = unlimited (practice)
+    let completing = false;
+    let persistTimer = null;
+    const board = (0, board_js_1.createBoard)({
+        kind,
+        puzzle,
+        values: saved?.values,
+        notes: saved?.notes,
+        hints,
+        onChange: () => {
+            refreshPad();
+            if (onPersist) {
+                clearTimeout(persistTimer);
+                persistTimer = setTimeout(() => onPersist(board.progress()), 250);
+            }
+            if (board.isComplete() && !completing)
+                finish();
+        },
+    });
+    const timer = (0, h_js_1.h)('span', { class: 'chip timer', role: 'timer', 'aria-label': (0, i18n_js_1.t)('play.time') }, (0, i18n_js_1.fmtClock)(getElapsed()));
+    const interval = setInterval(() => {
+        timer.textContent = (0, i18n_js_1.fmtClock)(getElapsed());
+    }, 500);
+    const hintCount = (0, h_js_1.h)('span', { class: 'count' });
+    const notesBtn = (0, h_js_1.h)('button', { type: 'button', class: 'tool', 'aria-pressed': 'false', onclick: () => board.toggleNotes() }, (0, icons_js_1.icon)('pencil'), (0, i18n_js_1.t)('play.notes'));
+    board.onMode = (on) => notesBtn.setAttribute('aria-pressed', String(on));
+    const hintBtn = (0, h_js_1.h)('button', { type: 'button', class: 'tool', onclick: askHint }, (0, icons_js_1.icon)('bulb'), (0, i18n_js_1.t)('play.hint'), hintCount);
+    const tools = (0, h_js_1.h)('div', { class: 'tools' }, (0, h_js_1.h)('button', { type: 'button', class: 'tool', onclick: () => board.undo() }, (0, icons_js_1.icon)('undo'), (0, i18n_js_1.t)('play.undo')), (0, h_js_1.h)('button', { type: 'button', class: 'tool', onclick: () => board.erase() }, (0, icons_js_1.icon)('eraser'), (0, i18n_js_1.t)('play.erase')), notesBtn, hintBtn);
+    const pad = (0, h_js_1.h)('div', { class: 'pad' });
+    pad.style.setProperty('--padcols', String(n));
+    const padButtons = [];
+    for (let d = 1; d <= n; d++) {
+        const b = (0, h_js_1.h)('button', { type: 'button', 'aria-label': String(d), onclick: () => board.input(d) }, String(d));
+        padButtons.push(b);
+        pad.append(b);
+    }
+    function refreshHintCount() {
+        hintCount.textContent = left == null ? '' : (0, i18n_js_1.fmt)(left);
+    }
+    function refreshPad() {
+        const c = board.counts();
+        padButtons.forEach((b, i) => b.classList.toggle('done', c[i] >= n));
+    }
+    async function askHint() {
+        if (!board.canHint())
+            return (0, ui_js_1.toast)((0, i18n_js_1.t)('play.pickCell'));
+        const cell = board.selected();
+        try {
+            const r = await onHint(cell);
+            if (r.left != null)
+                left = r.left;
+            board.applyHint(cell, r.digit);
+            refreshHintCount();
+        }
+        catch (err) {
+            if (err.code === 'no_hints') {
+                (0, ui_js_1.modal)({
+                    title: (0, i18n_js_1.t)('play.noHints'),
+                    body: (0, h_js_1.h)('p', { class: 'muted' }, (0, i18n_js_1.t)('play.noHintsBody')),
+                    actions: [
+                        { label: (0, i18n_js_1.t)('nav.store'), primary: true, onClick: () => { location.hash = '#/store'; } },
+                        { label: (0, i18n_js_1.t)('common.close') },
+                    ],
+                });
+            }
+            else
+                (0, ui_js_1.toast)((0, i18n_js_1.t)('common.error'), 'bad');
+        }
+    }
+    async function finish() {
+        completing = true;
+        board.setLocked(true);
+        try {
+            await onComplete(board.grid());
+        }
+        catch (err) {
+            completing = false;
+            board.setLocked(false);
+            if (err.code === 'incorrect')
+                (0, ui_js_1.toast)((0, i18n_js_1.t)('play.incorrect'), 'bad');
+            else if (err.code === 'day_over')
+                (0, ui_js_1.toast)((0, i18n_js_1.t)('play.dayOver'), 'bad');
+            else if (err.code === 'locked')
+                (0, ui_js_1.toast)((0, i18n_js_1.t)('play.locked'), 'bad');
+            else
+                (0, ui_js_1.toast)((0, i18n_js_1.t)('common.error'), 'bad');
+        }
+    }
+    const head = (0, h_js_1.h)('div', { class: 'game-head' }, (0, h_js_1.h)('button', { type: 'button', class: 'back', 'aria-label': (0, i18n_js_1.t)('common.back'), onclick: () => { location.hash = '#/'; } }, (0, icons_js_1.icon)('back')), (0, h_js_1.h)('h2', null, title), timer);
+    const el = (0, h_js_1.h)('section', { class: 'stack' }, head, board.el, tools, pad);
+    refreshHintCount();
+    refreshPad();
+    return {
+        el,
+        board,
+        destroy() {
+            clearInterval(interval);
+            if (persistTimer) {
+                clearTimeout(persistTimer);
+                onPersist?.(board.progress());
+            }
+        },
+    };
+}
+function rows(items) {
+    return (0, h_js_1.h)('div', { class: 'list' }, items.map(([k, v]) => (0, h_js_1.h)('div', { class: 'item' }, (0, h_js_1.h)('span', { class: 'grow' }, k), (0, h_js_1.h)('b', { class: 'pts' }, v))));
+}
+function resultSheet(res, kind, day) {
+    const r = res.result;
+    const items = [
+        [(0, i18n_js_1.t)('play.time'), (0, i18n_js_1.fmtClock)(r.timeMs)],
+        [(0, i18n_js_1.t)('play.rank'), (0, i18n_js_1.t)('play.rankOf', { rank: (0, i18n_js_1.fmt)(res.rank), total: (0, i18n_js_1.fmt)(res.solvers) })],
+        [(0, i18n_js_1.t)('play.streak'), `${(0, i18n_js_1.fmt)(res.streak)} ${(0, i18n_js_1.t)('play.days')}`],
+    ];
+    if (r.hintsUsed)
+        items.push([(0, i18n_js_1.t)('play.hintsUsed'), (0, i18n_js_1.fmt)(r.hintsUsed)]);
+    const body = [
+        (0, h_js_1.h)('div', { class: 'center' }, (0, h_js_1.h)('div', { class: 'result-points' }, `+${(0, i18n_js_1.fmt)(r.points)}`), (0, h_js_1.h)('p', { class: 'muted' }, (0, i18n_js_1.t)('play.pointsLabel'))),
+        (0, h_js_1.h)('div', { class: 'gap12' }),
+        rows(items),
+    ];
+    if (res.shieldsUsed)
+        body.push((0, h_js_1.h)('p', { class: 'small mt10 row-flex' }, (0, icons_js_1.icon)('shield'), (0, i18n_js_1.t)('play.shieldUsed')));
+    if (res.referral?.shieldForYou)
+        body.push((0, h_js_1.h)('p', { class: 'small mt10 row-flex' }, (0, icons_js_1.icon)('star'), (0, i18n_js_1.t)('play.refBonus')));
+    const text = (0, i18n_js_1.t)('play.shareText', { app: state_js_1.state.cfg.appName, day, kind: (0, i18n_js_1.t)(`kind.${kind}`), time: (0, i18n_js_1.fmtClock)(r.timeMs), streak: (0, i18n_js_1.fmt)(res.streak) });
+    (0, ui_js_1.modal)({
+        title: (0, i18n_js_1.t)('play.solved'),
+        body,
+        actions: [
+            {
+                label: (0, i18n_js_1.t)('play.share'),
+                primary: true,
+                keepOpen: true,
+                onClick: async () => {
+                    const out = await (0, ui_js_1.share)(text, state_js_1.state.cfg.publicUrl || location.origin);
+                    if (out === 'copied')
+                        (0, ui_js_1.toast)((0, i18n_js_1.t)('common.copied'), 'good');
+                },
+            },
+            { label: (0, i18n_js_1.t)('play.leaderboard'), onClick: () => { location.hash = '#/league/today'; } },
+            { label: (0, i18n_js_1.t)('play.home'), onClick: () => { location.hash = '#/'; } },
+        ],
+    });
+}
+function dailyView(kind) {
+    const el = (0, h_js_1.h)('div', { class: 'stack' }, (0, h_js_1.h)('div', { class: 'skeleton' }));
+    let screen = null;
+    let dead = false;
+    (async () => {
+        if (!(await (0, session_js_1.ensureSignedIn)())) {
+            location.hash = '#/';
+            return;
+        }
+        let res;
+        try {
+            res = await (0, api_js_1.api)('POST', '/api/play/start', { kind });
+        }
+        catch (err) {
+            el.replaceChildren((0, h_js_1.h)('div', { class: 'card center stack' }, (0, h_js_1.h)('p', null, err instanceof api_js_1.ApiError && err.code === 'offline' ? (0, i18n_js_1.t)('common.offline') : (0, i18n_js_1.t)('common.error')), (0, h_js_1.h)('button', { class: 'btn primary', type: 'button', onclick: () => location.reload() }, (0, i18n_js_1.t)('common.retry'))));
+            return;
+        }
+        if (dead)
+            return;
+        (0, state_js_1.patch)({ offset: res.serverNow - Date.now() });
+        if (res.status === 'solved') {
+            el.replaceChildren(solvedCard(res, kind));
+            return;
+        }
+        const today = state_js_1.state.today;
+        const hintsLeft = (today?.freeHintsLeft ?? 0) + (state_js_1.state.user?.extraHints ?? 0);
+        let left = hintsLeft;
+        screen = gameScreen({
+            kind,
+            title: (0, i18n_js_1.t)(`kind.${kind}`),
+            puzzle: res.puzzle,
+            saved: loadProgress(res.day, kind, res.puzzle),
+            hints: res.hints,
+            getElapsed: () => (0, state_js_1.serverNow)() - res.startedAt,
+            hintsLeft,
+            onPersist: (p) => state_js_1.store.set(progressKey(res.day, kind), JSON.stringify({ puzzle: res.puzzle, values: p.values, notes: p.notes })),
+            onHint: async (cell) => {
+                const r = await (0, api_js_1.api)('POST', '/api/play/hint', { kind, day: res.day, cell });
+                left = r.freeHintsLeft + r.extraHints;
+                (0, state_js_1.patch)({ user: { ...state_js_1.state.user, extraHints: r.extraHints } });
+                return { digit: r.digit, left };
+            },
+            onComplete: async (grid) => {
+                const out = await (0, api_js_1.api)('POST', '/api/play/submit', { kind, day: res.day, grid });
+                state_js_1.store.remove(progressKey(res.day, kind));
+                await (0, api_js_1.loadMe)().catch(() => { });
+                resultSheet(out, kind, res.day);
+            },
+        });
+        el.replaceChildren(screen.el);
+    })();
+    return { el, destroy: () => { dead = true; screen?.destroy(); } };
+}
+function solvedCard(res, kind) {
+    const r = res.result;
+    return (0, h_js_1.h)('div', { class: 'stack' }, (0, h_js_1.h)('div', { class: 'game-head' }, (0, h_js_1.h)('button', { type: 'button', class: 'back', 'aria-label': (0, i18n_js_1.t)('common.back'), onclick: () => { location.hash = '#/'; } }, (0, icons_js_1.icon)('back')), (0, h_js_1.h)('h2', null, (0, i18n_js_1.t)(`kind.${kind}`))), (0, h_js_1.h)('div', { class: 'card center stack' }, (0, h_js_1.h)('div', { class: 'result-points' }, `+${(0, i18n_js_1.fmt)(r.points)}`), (0, h_js_1.h)('p', { class: 'muted' }, `${(0, i18n_js_1.t)('play.alreadySolved')} · ${(0, i18n_js_1.fmtClock)(r.timeMs)}`)), (0, h_js_1.h)('a', { class: 'btn primary block', href: '#/league/today' }, (0, icons_js_1.icon)('trophy'), (0, i18n_js_1.t)('play.leaderboard')));
+}
+const PRACTICE = ['quick', 'mini', 'classic'];
+function practiceView(kind) {
+    if (!kind || !PRACTICE.includes(kind)) {
+        const card = (k) => (0, h_js_1.h)('a', { class: 'card puzzle-card plain', href: `#/practice/${k}` }, (0, h_js_1.h)('div', { class: 'grow' }, (0, h_js_1.h)('h3', null, (0, i18n_js_1.t)(`kind.${k}`)), (0, h_js_1.h)('p', { class: 'muted small' }, (0, i18n_js_1.t)(`kind.${k}Desc`))), (0, icons_js_1.icon)('bolt'));
+        return {
+            el: (0, h_js_1.h)('div', { class: 'stack' }, (0, h_js_1.h)('div', { class: 'game-head' }, (0, h_js_1.h)('button', { type: 'button', class: 'back', 'aria-label': (0, i18n_js_1.t)('common.back'), onclick: () => { location.hash = '#/'; } }, (0, icons_js_1.icon)('back')), (0, h_js_1.h)('h2', null, (0, i18n_js_1.t)('home.practice'))), (0, h_js_1.h)('p', { class: 'muted' }, (0, i18n_js_1.t)('practice.intro')), PRACTICE.map(card)),
+            destroy() { },
+        };
+    }
+    const host = (0, h_js_1.h)('div', { class: 'stack' });
+    let screen = null;
+    let dead = false;
+    const start = () => {
+        screen?.destroy();
+        host.replaceChildren((0, h_js_1.h)('div', { class: 'skeleton' }));
+        setTimeout(() => {
+            if (dead)
+                return;
+            const seed = (crypto.getRandomValues(new Uint32Array(1))[0]) >>> 0;
+            const { puzzle } = (0, sudoku_js_1.generatePuzzle)(kind, seed);
+            const began = Date.now();
+            screen = gameScreen({
+                kind,
+                title: `${(0, i18n_js_1.t)(`kind.${kind}`)} · ${(0, i18n_js_1.t)('home.practice')}`,
+                puzzle,
+                getElapsed: () => Date.now() - began,
+                hintsLeft: null,
+                onHint: async (cell) => {
+                    const solved = (await Promise.resolve().then(() => require('../../shared/sudoku.js'))).solve(puzzle, kind, { limit: 1 }).solution;
+                    return { digit: solved[cell], left: null };
+                },
+                onComplete: async () => {
+                    (0, ui_js_1.modal)({
+                        title: (0, i18n_js_1.t)('play.solved'),
+                        body: (0, h_js_1.h)('p', { class: 'muted' }, `${(0, i18n_js_1.t)('play.practiceDone')} ${(0, i18n_js_1.fmtClock)(Date.now() - began)}`),
+                        actions: [
+                            { label: (0, i18n_js_1.t)('play.newPuzzle'), primary: true, onClick: () => start() },
+                            { label: (0, i18n_js_1.t)('play.home'), onClick: () => { location.hash = '#/'; } },
+                        ],
+                    });
+                },
+            });
+            host.replaceChildren(screen.el);
+        }, 20);
+    };
+    start();
+    return { el: host, destroy: () => { dead = true; screen?.destroy(); } };
+}
+
+},
+"js/views/profile.js": function (exports, require, module) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.profileView = profileView;
+const api_js_1 = require("../api.js");
+const h_js_1 = require("../h.js");
+const icons_js_1 = require("../icons.js");
+const i18n_js_1 = require("../i18n.js");
+const session_js_1 = require("../session.js");
+const state_js_1 = require("../state.js");
+const ui_js_1 = require("../ui.js");
+const TIERS = ['bronze', 'silver', 'gold', 'sapphire', 'diamond'];
+const FREE = ['default', 'light', 'contrast'];
+const PAID = ['aurora', 'sunset', 'paper'];
+function profileView() {
+    const el = (0, h_js_1.h)('div', { class: 'stack' });
+    async function save(patchBody) {
+        try {
+            const r = await (0, api_js_1.api)('POST', '/api/settings', patchBody);
+            (0, state_js_1.patch)({ user: r.user });
+            return r.user;
+        }
+        catch {
+            (0, ui_js_1.toast)((0, i18n_js_1.t)('common.error'), 'bad');
+            return null;
+        }
+    }
+    function signedOut() {
+        return [
+            (0, h_js_1.h)('h2', null, (0, i18n_js_1.t)('me.title')),
+            (0, h_js_1.h)('div', { class: 'card center stack' }, (0, h_js_1.h)('p', { class: 'muted' }, (0, i18n_js_1.t)('league.signIn')), (0, h_js_1.h)('button', { type: 'button', class: 'btn primary', onclick: async () => { if (await (0, session_js_1.ensureSignedIn)())
+                    render(); } }, (0, icons_js_1.icon)('bolt'), (0, i18n_js_1.t)('auth.signIn'))),
+            settingsCard(null),
+            footer(),
+        ];
+    }
+    function settingsCard(u) {
+        const langSel = (0, h_js_1.h)('select', { id: 'lang', 'aria-label': (0, i18n_js_1.t)('me.language'), onchange: async (e) => {
+                const code = e.target.value;
+                if (u)
+                    await save({ lang: code });
+                await (0, i18n_js_1.setLang)(code);
+                window.dispatchEvent(new Event('gl:relang'));
+            } }, Object.entries(i18n_js_1.LANGS).map(([code, name]) => (0, h_js_1.h)('option', { value: code, selected: code === i18n_js_1.lang }, name)));
+        const owned = new Set(u?.ownedThemes || []);
+        const current = u?.theme || document.documentElement.dataset.theme || 'default';
+        const themeSel = (0, h_js_1.h)('select', { id: 'theme', 'aria-label': (0, i18n_js_1.t)('me.theme'), onchange: async (e) => {
+                const name = e.target.value;
+                if (u && !(await save({ theme: name })))
+                    return;
+                (0, ui_js_1.applyTheme)(name);
+            } }, [...FREE, ...PAID].map((name) => {
+            const locked = PAID.includes(name) && !owned.has(name);
+            return (0, h_js_1.h)('option', { value: name, disabled: locked, selected: name === current }, `${(0, i18n_js_1.t)(`theme.${name}`)}${locked ? ' 🔒' : ''}`);
+        }));
+        const toggle = (id, label, checked, onChange) => (0, h_js_1.h)('label', { class: 'field', for: id }, (0, h_js_1.h)('span', null, label), (0, h_js_1.h)('input', { id, type: 'checkbox', role: 'switch', class: 'switch', checked, onchange: (e) => onChange(e.target.checked) }));
+        return (0, h_js_1.h)('div', { class: 'card' }, (0, h_js_1.h)('h2', null, (0, i18n_js_1.t)('me.settings')), (0, h_js_1.h)('div', { class: 'field' }, (0, h_js_1.h)('label', { for: 'lang' }, (0, i18n_js_1.t)('me.language')), langSel), (0, h_js_1.h)('div', { class: 'field' }, (0, h_js_1.h)('label', { for: 'theme' }, (0, i18n_js_1.t)('me.theme')), themeSel), u && state_js_1.state.cfg.notifications ? toggle('notify', (0, i18n_js_1.t)('me.notify'), u.notify, (v) => save({ notify: v })) : null, u ? toggle('anon', (0, i18n_js_1.t)('me.hide'), u.anon, (v) => save({ anon: v })) : null);
+    }
+    function footer() {
+        return (0, h_js_1.h)('div', { class: 'stack' }, (0, h_js_1.h)('div', { class: 'row-flex' }, (0, h_js_1.h)('a', { class: 'btn ghost small', href: 'privacy.html' }, (0, i18n_js_1.t)('me.privacy')), (0, h_js_1.h)('a', { class: 'btn ghost small', href: 'terms.html' }, (0, i18n_js_1.t)('me.terms'))), (0, h_js_1.h)('p', { class: 'muted small center' }, (0, i18n_js_1.t)('about.credit')), (0, h_js_1.h)('p', { class: 'muted small center' }, `${state_js_1.state.cfg.appName} v${state_js_1.state.cfg.version}`));
+    }
+    function signedIn() {
+        const u = state_js_1.state.user;
+        const link = `${state_js_1.state.cfg.publicUrl || location.origin}/?ref=${u.refCode}`;
+        const stat = (label, value) => (0, h_js_1.h)('div', { class: 'stat' }, (0, h_js_1.h)('b', null, (0, i18n_js_1.fmt)(value)), (0, h_js_1.h)('span', { class: 'muted small' }, label));
+        return [
+            (0, h_js_1.h)('div', { class: 'card row-flex' }, (0, h_js_1.h)('div', { class: 'shop-ico' }, (0, icons_js_1.icon)('user')), (0, h_js_1.h)('div', { class: 'grow' }, (0, h_js_1.h)('h2', null, u.name, u.supporter ? [' ', (0, icons_js_1.icon)('star')] : null), (0, h_js_1.h)('p', { class: 'muted small' }, (0, i18n_js_1.t)('home.streakDays', { n: (0, i18n_js_1.fmt)(u.streak) }))), (0, ui_js_1.tierBadge)(TIERS[u.tier] || 'bronze')),
+            (0, h_js_1.h)('div', { class: 'stats' }, stat((0, i18n_js_1.t)('me.solved'), u.solvedTotal), stat((0, i18n_js_1.t)('me.points'), u.pointsTotal), stat((0, i18n_js_1.t)('me.best'), u.bestStreak), stat((0, i18n_js_1.t)('me.invited'), u.invited)),
+            (0, h_js_1.h)('div', { class: 'card stack' }, (0, h_js_1.h)('h2', null, (0, i18n_js_1.t)('me.invite')), (0, h_js_1.h)('p', { class: 'muted small' }, (0, i18n_js_1.t)('me.inviteText')), (0, h_js_1.h)('span', { class: 'code' }, link), (0, h_js_1.h)('button', { type: 'button', class: 'btn primary block', onclick: async () => {
+                    const out = await (0, ui_js_1.share)((0, i18n_js_1.t)('me.shareText', { app: state_js_1.state.cfg.appName }), link);
+                    if (out === 'copied')
+                        (0, ui_js_1.toast)((0, i18n_js_1.t)('common.copied'), 'good');
+                } }, (0, icons_js_1.icon)('share'), (0, i18n_js_1.t)('me.copyLink'))),
+            settingsCard(u),
+            footer(),
+            (0, h_js_1.h)('button', { type: 'button', class: 'btn danger block', onclick: async () => {
+                    if (!(await (0, ui_js_1.confirmDialog)((0, i18n_js_1.t)('me.deleteTitle'), (0, i18n_js_1.t)('me.deleteText'), (0, i18n_js_1.t)('me.deleteDo'), true)))
+                        return;
+                    try {
+                        await (0, api_js_1.api)('POST', '/api/account/delete', { confirm: true });
+                        (0, api_js_1.setToken)(null);
+                        (0, state_js_1.patch)({ user: null, today: null, league: null, lastWeek: null });
+                        (0, ui_js_1.toast)((0, i18n_js_1.t)('me.deleted'));
+                        render();
+                    }
+                    catch {
+                        (0, ui_js_1.toast)((0, i18n_js_1.t)('common.error'), 'bad');
+                    }
+                } }, (0, i18n_js_1.t)('me.delete')),
+        ];
+    }
+    function render() {
+        el.replaceChildren(...(state_js_1.state.user ? [(0, h_js_1.h)('h2', null, (0, i18n_js_1.t)('me.title')), ...signedIn()] : signedOut()));
+    }
+    render();
+    return { el, destroy() { } };
+}
+
+},
+"js/views/shop.js": function (exports, require, module) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.shopView = shopView;
+const api_js_1 = require("../api.js");
+const h_js_1 = require("../h.js");
+const icons_js_1 = require("../icons.js");
+const i18n_js_1 = require("../i18n.js");
+const pi_js_1 = require("../pi.js");
+const session_js_1 = require("../session.js");
+const state_js_1 = require("../state.js");
+const ui_js_1 = require("../ui.js");
+const ICON = { shield: 'shield', hints5: 'bulb', theme_aurora: 'palette', theme_sunset: 'palette', theme_paper: 'palette', supporter: 'star' };
+function shopView() {
+    const el = (0, h_js_1.h)('div', { class: 'stack' });
+    let busy = false;
+    async function buy(item, btn) {
+        if (busy || !(await (0, session_js_1.ensureSignedIn)()))
+            return;
+        busy = true;
+        btn.disabled = true;
+        const memo = `${state_js_1.state.cfg.appName}: ${(0, i18n_js_1.t)(`store.item.${item.id}`)}`;
+        const out = await (0, pi_js_1.pay)(item, memo);
+        busy = false;
+        if (out.status === 'completed') {
+            (0, ui_js_1.toast)((0, i18n_js_1.t)('store.thanks'), 'good');
+            await (0, api_js_1.loadMe)().catch(() => { });
+            (0, ui_js_1.applyTheme)(state_js_1.state.user?.theme);
+        }
+        else if (out.status === 'cancelled')
+            (0, ui_js_1.toast)((0, i18n_js_1.t)('store.cancelled'));
+        else
+            (0, ui_js_1.toast)((0, i18n_js_1.t)('store.failed'), 'bad');
+        render();
+    }
+    function card(item) {
+        const u = state_js_1.state.user;
+        const owned = (item.kind === 'theme' && u?.ownedThemes.includes(item.theme)) || (item.id === 'supporter' && u?.supporter);
+        const full = item.id === 'shield' && u && u.shields >= state_js_1.state.cfg.maxShields;
+        const btn = (0, h_js_1.h)('button', { type: 'button', class: `btn small ${owned || full ? '' : 'primary'}`, disabled: owned || full }, owned ? (0, i18n_js_1.t)('store.owned') : full ? (0, i18n_js_1.t)('store.max') : (0, i18n_js_1.t)('store.buy', { price: (0, i18n_js_1.fmt)(item.amount) }));
+        btn.addEventListener('click', () => buy(item, btn));
+        return (0, h_js_1.h)('div', { class: 'card shop-item' }, (0, h_js_1.h)('div', { class: 'shop-ico' }, (0, icons_js_1.icon)(ICON[item.id] || 'star')), (0, h_js_1.h)('div', { class: 'grow' }, (0, h_js_1.h)('h3', null, (0, i18n_js_1.t)(`store.item.${item.id}`)), (0, h_js_1.h)('p', { class: 'muted small' }, (0, i18n_js_1.t)(`store.desc.${item.id}`))), btn);
+    }
+    function render() {
+        el.replaceChildren((0, h_js_1.h)('h2', null, (0, i18n_js_1.t)('store.title')), (0, h_js_1.h)('p', { class: 'muted' }, (0, i18n_js_1.t)('store.intro')), ...state_js_1.state.cfg.catalog.map(card));
+    }
+    const unsub = (0, state_js_1.subscribe)(() => {
+        if (!busy)
+            render();
+    });
+    render();
+    return { el, destroy: unsub };
+}
+
+},
+"shared/sudoku.js": function (exports, require, module) {
+"use strict";
+// Sudoku engine shared by the server and the browser (pure ES module, zero dependencies).
+// Supports 4x4 (2x2 boxes), 6x6 (2x3 boxes) and 9x9 (3x3 boxes).
+// Grids are plain arrays of integers (0 = empty) or strings of digits ("0" = empty).
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.KINDS = void 0;
+exports.mulberry32 = mulberry32;
+exports.shuffle = shuffle;
+exports.geometry = geometry;
+exports.parseGrid = parseGrid;
+exports.formatGrid = formatGrid;
+exports.solve = solve;
+exports.generatePuzzle = generatePuzzle;
+exports.conflicts = conflicts;
+exports.isSolved = isSolved;
+exports.candidatesMask = candidatesMask;
+exports.KINDS = Object.freeze({
+    quick: Object.freeze({ n: 4, br: 2, bc: 2, clues: 8 }),
+    mini: Object.freeze({ n: 6, br: 2, bc: 3, clues: 15 }),
+    classic: Object.freeze({ n: 9, br: 3, bc: 3, clues: 32 }),
+});
+/** Small, fast, seedable PRNG. Returns a function producing floats in [0, 1). */
+function mulberry32(seed) {
+    let a = seed >>> 0;
+    return function next() {
+        a = (a + 0x6d2b79f5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+}
+function shuffle(arr, rng) {
+    for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+}
+const POP = new Uint8Array(1 << 9);
+for (let m = 1; m < POP.length; m++)
+    POP[m] = POP[m >> 1] + (m & 1);
+const geoCache = new Map();
+/** Precomputed board geometry for a kind: row/col/box index per cell and peer lists. */
+function geometry(kind) {
+    const cached = geoCache.get(kind);
+    if (cached)
+        return cached;
+    const spec = exports.KINDS[kind];
+    if (!spec)
+        throw new Error(`unknown puzzle kind: ${kind}`);
+    const { n, br, bc } = spec;
+    const cells = n * n;
+    const boxesAcross = n / bc;
+    const row = new Uint8Array(cells);
+    const col = new Uint8Array(cells);
+    const box = new Uint8Array(cells);
+    for (let i = 0; i < cells; i++) {
+        row[i] = Math.floor(i / n);
+        col[i] = i % n;
+        box[i] = Math.floor(row[i] / br) * boxesAcross + Math.floor(col[i] / bc);
+    }
+    const peers = [];
+    for (let i = 0; i < cells; i++) {
+        const list = [];
+        for (let j = 0; j < cells; j++) {
+            if (j !== i && (row[j] === row[i] || col[j] === col[i] || box[j] === box[i]))
+                list.push(j);
+        }
+        peers.push(list);
+    }
+    const geo = Object.freeze({ kind, n, br, bc, cells, full: (1 << n) - 1, row, col, box, peers });
+    geoCache.set(kind, geo);
+    return geo;
+}
+function parseGrid(str, kind) {
+    const { n, cells } = geometry(kind);
+    if (typeof str !== 'string' || str.length !== cells || !/^[0-9]+$/.test(str))
+        return null;
+    const out = new Array(cells);
+    for (let i = 0; i < cells; i++) {
+        const v = str.charCodeAt(i) - 48;
+        if (v > n)
+            return null;
+        out[i] = v;
+    }
+    return out;
+}
+function formatGrid(cells) {
+    return cells.join('');
+}
+/**
+ * Count solutions (up to `limit`) of a partially filled grid.
+ * Returns { count, solution } where solution is the first solution found (array) or null.
+ * If `rng` is given, digits are tried in random order (used to generate random full grids).
+ */
+function solve(grid, kind, { limit = 2, rng = null } = {}) {
+    const geo = geometry(kind);
+    const { n, cells, full, row, col, box } = geo;
+    const board = Array.isArray(grid) ? grid.slice() : parseGrid(grid, kind);
+    if (!board)
+        return { count: 0, solution: null };
+    const rows = new Array(n).fill(0);
+    const cols = new Array(n).fill(0);
+    const boxes = new Array(n).fill(0);
+    for (let i = 0; i < cells; i++) {
+        const v = board[i];
+        if (!v)
+            continue;
+        const bit = 1 << (v - 1);
+        if ((rows[row[i]] | cols[col[i]] | boxes[box[i]]) & bit)
+            return { count: 0, solution: null };
+        rows[row[i]] |= bit;
+        cols[col[i]] |= bit;
+        boxes[box[i]] |= bit;
+    }
+    let count = 0;
+    let solution = null;
+    function rec() {
+        let best = -1;
+        let bestMask = 0;
+        let bestCnt = 99;
+        for (let i = 0; i < cells; i++) {
+            if (board[i])
+                continue;
+            const mask = full & ~(rows[row[i]] | cols[col[i]] | boxes[box[i]]);
+            const cnt = POP[mask];
+            if (cnt < bestCnt) {
+                best = i;
+                bestMask = mask;
+                bestCnt = cnt;
+                if (cnt <= 1)
+                    break;
+            }
+        }
+        if (best === -1) {
+            count++;
+            if (!solution)
+                solution = board.slice();
+            return count >= limit;
+        }
+        if (bestCnt === 0)
+            return false;
+        const digits = [];
+        for (let d = 1; d <= n; d++)
+            if (bestMask & (1 << (d - 1)))
+                digits.push(d);
+        if (rng)
+            shuffle(digits, rng);
+        const r = row[best];
+        const c = col[best];
+        const b = box[best];
+        for (const d of digits) {
+            const bit = 1 << (d - 1);
+            board[best] = d;
+            rows[r] |= bit;
+            cols[c] |= bit;
+            boxes[b] |= bit;
+            const stop = rec();
+            board[best] = 0;
+            rows[r] &= ~bit;
+            cols[c] &= ~bit;
+            boxes[b] &= ~bit;
+            if (stop)
+                return true;
+        }
+        return false;
+    }
+    rec();
+    return { count, solution };
+}
+/**
+ * Generate a puzzle with a unique solution, deterministically from `seed`.
+ * Returns { puzzle, solution, clues } with puzzle/solution as digit strings.
+ */
+function generatePuzzle(kind, seed, { clues: targetClues } = {}) {
+    const geo = geometry(kind);
+    const rng = mulberry32(seed);
+    const target = targetClues ?? exports.KINDS[kind].clues;
+    const { solution: full } = solve(new Array(geo.cells).fill(0), kind, { limit: 1, rng });
+    const puzzle = full.slice();
+    const order = shuffle([...Array(geo.cells).keys()], rng);
+    let clues = geo.cells;
+    for (const idx of order) {
+        if (clues <= target)
+            break;
+        const keep = puzzle[idx];
+        puzzle[idx] = 0;
+        if (solve(puzzle, kind, { limit: 2 }).count === 1)
+            clues--;
+        else
+            puzzle[idx] = keep;
+    }
+    return { puzzle: formatGrid(puzzle), solution: formatGrid(full), clues };
+}
+/** Indices of cells that break the "no repeated digit in a row/column/box" rule. */
+function conflicts(cells, kind) {
+    const { peers } = geometry(kind);
+    const bad = new Set();
+    for (let i = 0; i < cells.length; i++) {
+        if (!cells[i])
+            continue;
+        for (const j of peers[i]) {
+            if (cells[j] === cells[i]) {
+                bad.add(i);
+                bad.add(j);
+            }
+        }
+    }
+    return bad;
+}
+function isSolved(cells, kind) {
+    return cells.every((v) => v > 0) && conflicts(cells, kind).size === 0;
+}
+/** Bitmask of digits that can still be placed in cell `idx` without an immediate conflict. */
+function candidatesMask(cells, kind, idx) {
+    const { peers, full } = geometry(kind);
+    let used = 0;
+    for (const j of peers[idx])
+        if (cells[j])
+            used |= 1 << (cells[j] - 1);
+    return full & ~used;
+}
+
+},
+"shared/scoring.js": function (exports, require, module) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.SCORING = void 0;
+exports.scorePlay = scorePlay;
+// Scoring rules, shared so the browser can show exactly what the server will award.
+exports.SCORING = Object.freeze({
+    mini: Object.freeze({ base: 50, par: 180, hintCost: 5, minTime: 15 }),
+    classic: Object.freeze({ base: 100, par: 600, hintCost: 10, minTime: 60 }),
+});
+/**
+ * Points for a solved puzzle.
+ *  - faster than par/2 -> x1.5, linearly down to x1.0 at par, down to x0.4 at 3*par, then flat x0.4
+ *  - every hint costs `hintCost` points; a solve is always worth at least 10% of base
+ *  - times below `minTime` are treated as `minTime` (no extra reward for superhuman speed)
+ */
+function scorePlay(kind, timeMs, hints) {
+    const s = exports.SCORING[kind];
+    if (!s)
+        throw new Error(`unknown kind: ${kind}`);
+    const par = s.par * 1000;
+    const t = Math.max(timeMs, s.minTime * 1000);
+    let factor;
+    if (t <= par / 2)
+        factor = 1.5;
+    else if (t <= par)
+        factor = 1.5 - (0.5 * (t - par / 2)) / (par / 2);
+    else if (t <= 3 * par)
+        factor = 1.0 - (0.6 * (t - par)) / (2 * par);
+    else
+        factor = 0.4;
+    const raw = Math.round(s.base * factor) - Math.max(0, hints | 0) * s.hintCost;
+    return Math.max(Math.ceil(s.base * 0.1), raw);
+}
+
+},
+"demo/backend.js": function (exports, require, module) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.installDemoBackend = installDemoBackend;
+// In-browser stand-in for the GridLeague server AND for the Pi SDK. It exists only for the single-file demo
+// (scripts/build-single-html.mjs). The Pi sign-in, the payments and every league player are simulated, and all
+// progress stays in this browser. The real app talks to server/ and to Pi Network instead.
+const sudoku_js_1 = require("../shared/sudoku.js");
+const scoring_js_1 = require("../shared/scoring.js");
+const LANGS = ['en', 'fa', 'ar', 'es', 'id', 'tr', 'vi'];
+const KINDS = { quick: { n: 4, br: 2, bc: 2, clues: 8 }, mini: { n: 6, br: 2, bc: 3, clues: 15 }, classic: { n: 9, br: 3, bc: 3, clues: 32 } };
+const DAILY = ['mini', 'classic'];
+const CATALOG = [
+    { id: 'shield', amount: 0.2, kind: 'consumable', theme: null },
+    { id: 'hints5', amount: 0.1, kind: 'consumable', theme: null },
+    { id: 'theme_aurora', amount: 0.3, kind: 'theme', theme: 'aurora' },
+    { id: 'theme_sunset', amount: 0.3, kind: 'theme', theme: 'sunset' },
+    { id: 'theme_paper', amount: 0.3, kind: 'theme', theme: 'paper' },
+    { id: 'supporter', amount: 0.5, kind: 'badge', theme: null },
+];
+const FREE_THEMES = ['default', 'light', 'contrast'];
+const TIERS = ['bronze', 'silver', 'gold', 'sapphire', 'diamond'];
+const MAX_SHIELDS = 3;
+const FREE_HINTS = 2;
+const MAX_WRONG = 5;
+const DAY_MS = 86400000;
+const SESSION = 'demo-session';
+// Fictional league players. They are made up and not real people.
+const BOTS = ['sara_pi', 'amir_k', 'nasim_77', 'kourosh', 'mina', 'farid_dev', 'leila', 'omid_pi', 'zahra', 'reza', 'shabnam', 'kian'];
+class HttpError extends Error {
+    constructor(status, code) {
+        super(code);
+        this.status = status;
+        this.code = code;
+    }
+}
+// ---------------------------------------------------------------- dates and randomness
+const dayKey = (ms) => new Date(ms).toISOString().slice(0, 10);
+const parseDay = (key) => Date.parse(`${key}T00:00:00Z`);
+const daysBetween = (a, b) => Math.round((parseDay(b) - parseDay(a)) / DAY_MS);
+const weekKey = (ms) => {
+    const d = new Date(ms);
+    const dow = (d.getUTCDay() + 6) % 7; // Monday = 0
+    return dayKey(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - dow));
+};
+const cutFor = (n) => (n < 6 ? 0 : Math.min(5, Math.floor(n / 3)));
+function hash32(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+}
+function rnd(str) {
+    let h = hash32(str);
+    h ^= h >>> 16;
+    h = Math.imul(h, 0x45d9f3b);
+    h ^= h >>> 16;
+    h = Math.imul(h, 0x45d9f3b);
+    h ^= h >>> 16;
+    return (h >>> 0) / 4294967296;
+}
+// ---------------------------------------------------------------- state (kept in this browser)
+const KEY = 'gl:demo:v1';
+const fresh = () => ({ me: null, plays: {}, payments: {} });
+let S = (() => {
+    try {
+        const raw = localStorage.getItem(KEY);
+        const v = raw ? JSON.parse(raw) : null;
+        if (v && typeof v === 'object')
+            return { ...fresh(), ...v };
+    }
+    catch { /* storage unavailable: run in memory */ }
+    return fresh();
+})();
+function save() {
+    try {
+        localStorage.setItem(KEY, JSON.stringify(S));
+    }
+    catch { /* ignore */ }
+}
+// ---------------------------------------------------------------- users
+function newUser(uid, username, lang) {
+    return {
+        uid, username, anon: false, lang: LANGS.includes(lang) ? lang : 'en', theme: 'default', ownedThemes: [], supporter: false, notify: false,
+        streak: 0, bestStreak: 0, lastDay: null, shields: 0, extraHints: 0, pointsTotal: 0, solvedTotal: 0,
+        refCode: Math.random().toString(36).slice(2, 9), invited: 0,
+    };
+}
+const displayName = (u) => (u.anon ? `Pioneer-${u.uid.replace(/[^A-Za-z0-9]/g, '').slice(-4).toUpperCase()}` : u.username);
+function streakState(u, day) {
+    if (!u.lastDay)
+        return 'new';
+    if (u.lastDay === day)
+        return 'done';
+    const missed = daysBetween(u.lastDay, day) - 1;
+    if (missed <= 0)
+        return 'at_risk';
+    return u.shields >= missed ? 'shielded' : 'broken';
+}
+function publicUser(u) {
+    const state = streakState(u, dayKey(Date.now()));
+    return {
+        name: displayName(u), anon: u.anon, lang: u.lang, theme: u.theme, ownedThemes: u.ownedThemes.slice(), supporter: u.supporter, notify: u.notify,
+        streak: state === 'broken' ? 0 : u.streak, streakState: state, bestStreak: u.bestStreak, shields: u.shields, extraHints: u.extraHints,
+        pointsTotal: u.pointsTotal, solvedTotal: u.solvedTotal, tier: 0, refCode: u.refCode, invited: u.invited,
+    };
+}
+function progress(u, day, points) {
+    let shieldsUsed = 0;
+    if (!u.lastDay) {
+        u.streak = 1;
+    }
+    else {
+        const gap = daysBetween(u.lastDay, day);
+        if (gap === 1) {
+            u.streak += 1;
+        }
+        else if (gap > 1) {
+            const missed = gap - 1;
+            if (u.shields >= missed) {
+                u.shields -= missed;
+                shieldsUsed = missed;
+                u.streak += 1;
+            }
+            else {
+                u.streak = 1;
+            }
+        }
+    }
+    if (!u.lastDay || day > u.lastDay)
+        u.lastDay = day;
+    u.bestStreak = Math.max(u.bestStreak, u.streak);
+    u.pointsTotal += points;
+    u.solvedTotal += 1;
+    return { streak: u.streak, shieldsUsed };
+}
+// ---------------------------------------------------------------- puzzles and the fictional players
+const cache = new Map();
+function puzzleFor(day, kind) {
+    const key = `${day}|${kind}`;
+    if (!cache.has(key))
+        cache.set(key, (0, sudoku_js_1.generatePuzzle)(kind, hash32(`gridleague-demo|${day}|${kind}`)));
+    return cache.get(key);
+}
+function bot(i, day, kind) {
+    const seconds = kind === 'mini' ? 60 + i * 16 : 240 + i * 50;
+    const timeMs = Math.round(seconds * (0.85 + 0.3 * rnd(`t|${day}|${kind}|${i}`)) * 1000);
+    const hints = rnd(`h|${day}|${kind}|${i}`) < 0.25 ? 1 : 0;
+    return { name: BOTS[i], supporter: i % 5 === 0, timeMs, points: (0, scoring_js_1.scorePlay)(kind, timeMs, hints) };
+}
+const botsFor = (day, kind) => BOTS.map((_, i) => bot(i, day, kind));
+const ranksAbove = (a, b) => a.points > b.points || (a.points === b.points && a.timeMs < b.timeMs);
+const dayHints = (day) => DAILY.reduce((n, kind) => n + (S.plays[`${day}|${kind}`]?.hints.length ?? 0), 0);
+const solvedThisWeek = (week) => Object.values(S.plays).filter((p) => p.status === 'solved' && weekKey(parseDay(p.day)) === week);
+function todayView() {
+    const day = dayKey(Date.now());
+    const kinds = {};
+    for (const kind of DAILY) {
+        const p = S.plays[`${day}|${kind}`];
+        if (!p)
+            kinds[kind] = { status: 'new' };
+        else if (p.status === 'solved')
+            kinds[kind] = { status: 'solved', startedAt: p.startedAt, timeMs: p.timeMs, points: p.points, hintsUsed: p.hints.length };
+        else
+            kinds[kind] = { status: 'playing', startedAt: p.startedAt };
+    }
+    return { day, dayEndsAt: parseDay(day) + DAY_MS, kinds, freeHintsLeft: Math.max(0, FREE_HINTS - dayHints(day)) };
+}
+function leagueView(u, withRows) {
+    const now = Date.now();
+    const week = weekKey(now);
+    const today = dayKey(now);
+    const mine = solvedThisWeek(week);
+    const base = { week, tier: 0, tierName: TIERS[0] };
+    if (!mine.length)
+        return withRows ? { scope: 'league', ...base, joined: false, rows: [] } : { ...base, joined: false };
+    const myPoints = mine.reduce((n, p) => n + p.points, 0);
+    // The league starts when the player joins it: the simulated players only count from the player's first solved day this week.
+    const since = parseDay(mine.map((p) => p.day).sort()[0]);
+    const rows = BOTS.map((name, i) => {
+        let points = 0;
+        for (let d = since; d <= parseDay(today); d += DAY_MS)
+            points += bot(i, dayKey(d), 'mini').points + bot(i, dayKey(d), 'classic').points;
+        return { name, supporter: i % 5 === 0, points, me: false };
+    });
+    rows.push({ name: displayName(u), supporter: u.supporter, points: myPoints, me: true });
+    rows.sort((a, b) => b.points - a.points || Number(a.me) - Number(b.me));
+    const n = rows.length;
+    const up = cutFor(n);
+    const down = 0; // the demo player always sits in the bronze league, which has no relegation
+    const summary = {
+        joined: true, week, tier: 0, tierName: TIERS[0], size: n, rank: rows.findIndex((r) => r.me) + 1, points: myPoints,
+        promoteCut: up, demoteCut: down, endsAt: parseDay(week) + 7 * DAY_MS,
+    };
+    if (!withRows)
+        return summary;
+    return {
+        scope: 'league', ...summary,
+        rows: rows.map((r, i) => ({ rank: i + 1, name: r.name, supporter: !!r.supporter, points: r.points, zone: up && i + 1 <= up ? 'promote' : null, me: r.me })),
+    };
+}
+function dailyBoard(u, kind) {
+    if (!DAILY.includes(kind))
+        throw new HttpError(400, 'bad_kind');
+    const day = dayKey(Date.now());
+    const rows = botsFor(day, kind).map((b) => ({ ...b, me: false }));
+    const mine = S.plays[`${day}|${kind}`];
+    if (mine?.status === 'solved')
+        rows.push({ name: displayName(u), supporter: u.supporter, points: mine.points, timeMs: mine.timeMs, me: true });
+    rows.sort((a, b) => b.points - a.points || a.timeMs - b.timeMs);
+    const out = rows.slice(0, 50).map((r, i) => ({ rank: i + 1, name: r.name, supporter: !!r.supporter, points: r.points, timeMs: r.timeMs, me: r.me }));
+    const me = mine?.status === 'solved' ? { rank: rows.findIndex((r) => r.me) + 1, points: mine.points, timeMs: mine.timeMs } : null;
+    return { scope: 'day', kind, day, total: rows.length, rows: out, me };
+}
+// ---------------------------------------------------------------- plays
+function loadPlay(kind, day) {
+    if (!DAILY.includes(kind))
+        throw new HttpError(400, 'bad_kind');
+    if (day !== dayKey(Date.now()))
+        throw new HttpError(410, 'day_over');
+    const p = S.plays[`${day}|${kind}`];
+    if (!p)
+        throw new HttpError(404, 'not_started');
+    return p;
+}
+const resultOf = (p) => ({ status: 'solved', timeMs: p.timeMs, points: p.points, hintsUsed: p.hints.length });
+function startPlay({ body }) {
+    const kind = body.kind;
+    if (!DAILY.includes(kind))
+        throw new HttpError(400, 'bad_kind');
+    const now = Date.now();
+    const day = dayKey(now);
+    const key = `${day}|${kind}`;
+    if (!S.plays[key])
+        S.plays[key] = { day, kind, startedAt: now, status: 'playing', hints: [], wrong: 0, timeMs: 0, points: 0 };
+    const p = S.plays[key];
+    const pz = puzzleFor(day, kind);
+    const out = {
+        day, kind, size: KINDS[kind].n, status: p.status, startedAt: p.startedAt, serverNow: now, puzzle: pz.puzzle,
+        hints: p.hints.map((cell) => ({ cell, digit: Number(pz.solution[cell]) })),
+    };
+    if (p.status === 'solved') {
+        out.result = resultOf(p);
+        out.solution = pz.solution;
+    }
+    save();
+    return out;
+}
+function useHint({ u, body }) {
+    const { kind, day, cell } = body;
+    const p = loadPlay(kind, day);
+    const pz = puzzleFor(day, kind);
+    if (p.status !== 'playing')
+        throw new HttpError(409, 'not_playing');
+    if (!Number.isInteger(cell) || cell < 0 || cell >= KINDS[kind].n ** 2)
+        throw new HttpError(400, 'bad_cell');
+    if (pz.puzzle[cell] !== '0')
+        throw new HttpError(400, 'not_empty');
+    if (!p.hints.includes(cell)) {
+        if (dayHints(day) >= FREE_HINTS) {
+            if (u.extraHints < 1)
+                throw new HttpError(402, 'no_hints');
+            u.extraHints -= 1;
+        }
+        p.hints.push(cell);
+    }
+    save();
+    return { cell, digit: Number(pz.solution[cell]), hintsUsed: p.hints.length, extraHints: u.extraHints, freeHintsLeft: Math.max(0, FREE_HINTS - dayHints(day)) };
+}
+function submit({ u, body }) {
+    const { kind, day, grid } = body;
+    const p = loadPlay(kind, day);
+    const pz = puzzleFor(day, kind);
+    if (p.status === 'solved')
+        return { already: true, result: resultOf(p), user: publicUser(u) };
+    if (p.wrong >= MAX_WRONG)
+        throw new HttpError(429, 'locked');
+    if (typeof grid !== 'string' || grid !== pz.solution) {
+        p.wrong += 1;
+        save();
+        throw new HttpError(422, 'incorrect');
+    }
+    p.timeMs = Math.max(0, Date.now() - p.startedAt);
+    p.points = (0, scoring_js_1.scorePlay)(kind, p.timeMs, p.hints.length);
+    p.status = 'solved';
+    const prog = progress(u, day, p.points);
+    const bots = botsFor(day, kind);
+    save();
+    return {
+        already: false, result: resultOf(p), rank: 1 + bots.filter((b) => ranksAbove(b, p)).length, solvers: bots.length + 1,
+        streak: prog.streak, shieldsUsed: prog.shieldsUsed, referral: null, user: publicUser(u),
+    };
+}
+// ---------------------------------------------------------------- shop
+const owns = (u, item) => (item.id === 'shield' ? u.shields >= MAX_SHIELDS : item.kind === 'theme' ? u.ownedThemes.includes(item.theme) : item.id === 'supporter' ? u.supporter : false);
+function grant(u, item) {
+    if (item.id === 'shield')
+        u.shields = Math.min(MAX_SHIELDS, u.shields + 1);
+    else if (item.id === 'hints5')
+        u.extraHints += 5;
+    else if (item.kind === 'theme') {
+        if (!u.ownedThemes.includes(item.theme))
+            u.ownedThemes.push(item.theme);
+    }
+    else if (item.id === 'supporter')
+        u.supporter = true;
+}
+// ---------------------------------------------------------------- routes
+const PUBLIC = new Set(['/api/config', '/api/auth']);
+const routes = {
+    'GET /api/config': () => ({
+        appName: 'GridLeague', version: 'demo', sandbox: true, mock: true, now: Date.now(), day: dayKey(Date.now()), langs: LANGS, catalog: CATALOG,
+        maxShields: MAX_SHIELDS, freeHintsPerDay: FREE_HINTS, notifications: false, kinds: KINDS, publicUrl: '',
+    }),
+    'POST /api/auth': ({ body }) => {
+        const m = /^mock\.([\w-]{1,40})\.([\w.-]{1,40})$/.exec(String(body.accessToken || ''));
+        if (!m)
+            throw new HttpError(401, 'pi_auth_failed');
+        if (!S.me || S.me.uid !== m[1])
+            S = { ...fresh(), me: newUser(m[1], m[2], body.lang) };
+        save();
+        return { token: SESSION, user: publicUser(S.me) };
+    },
+    'GET /api/me': ({ u }) => ({ user: publicUser(u), today: todayView(), league: leagueView(u, false), lastWeek: null, serverNow: Date.now() }),
+    'POST /api/settings': ({ u, body }) => {
+        if (typeof body.lang === 'string' && LANGS.includes(body.lang))
+            u.lang = body.lang;
+        if (typeof body.theme === 'string' && (FREE_THEMES.includes(body.theme) || u.ownedThemes.includes(body.theme)))
+            u.theme = body.theme;
+        if (typeof body.anon === 'boolean')
+            u.anon = body.anon;
+        if (typeof body.notify === 'boolean')
+            u.notify = body.notify;
+        save();
+        return { user: publicUser(u) };
+    },
+    'POST /api/play/start': startPlay,
+    'POST /api/play/hint': useHint,
+    'POST /api/play/submit': submit,
+    'GET /api/leaderboard': ({ u, url }) => {
+        const scope = url.searchParams.get('scope') || 'day';
+        if (scope === 'league')
+            return leagueView(u, true);
+        if (scope === 'day')
+            return dailyBoard(u, url.searchParams.get('kind') || 'classic');
+        throw new HttpError(400, 'bad_scope');
+    },
+    'POST /api/payments/approve': ({ u, body }) => {
+        const pay = S.payments[body.paymentId];
+        if (!pay)
+            throw new HttpError(404, 'unknown_payment');
+        const item = CATALOG.find((c) => c.id === pay.product);
+        if (!item)
+            throw new HttpError(400, 'bad_product');
+        if (owns(u, item))
+            throw new HttpError(409, 'not_available');
+        pay.approved = true;
+        save();
+        return { ok: true };
+    },
+    'POST /api/payments/complete': ({ u, body }) => {
+        const pay = S.payments[body.paymentId];
+        if (!pay || !pay.approved)
+            throw new HttpError(409, 'not_approved');
+        if (!pay.completed) {
+            pay.completed = true;
+            grant(u, CATALOG.find((c) => c.id === pay.product));
+        }
+        save();
+        return { ok: true, product: pay.product, user: publicUser(u) };
+    },
+    'POST /api/payments/cancel': ({ body }) => {
+        if (S.payments[body.paymentId])
+            S.payments[body.paymentId].cancelled = true;
+        save();
+        return { ok: true };
+    },
+    'POST /api/payments/incomplete': () => ({ ok: true }),
+    'POST /api/account/delete': ({ body }) => {
+        if (body.confirm !== true)
+            throw new HttpError(400, 'confirm_required');
+        S = fresh();
+        save();
+        return { ok: true };
+    },
+};
+// ---------------------------------------------------------------- simulated Pi SDK
+function confirmDialog(amount, memo) {
+    return new Promise((resolve) => {
+        const fa = document.documentElement.lang === 'fa';
+        const el = (tag, cls, text) => {
+            const e = document.createElement(tag);
+            if (cls)
+                e.className = cls;
+            if (text !== undefined)
+                e.textContent = text;
+            return e;
+        };
+        const overlay = el('div', 'overlay');
+        const finish = (ok) => {
+            overlay.remove();
+            resolve(ok);
+        };
+        const pay = el('button', 'btn primary', fa ? `پرداخت ${amount} Pi` : `Pay ${amount} Pi`);
+        const no = el('button', 'btn', fa ? 'انصراف' : 'Cancel');
+        pay.id = 'mock-pay';
+        pay.type = no.type = 'button';
+        pay.onclick = () => finish(true);
+        no.onclick = () => finish(false);
+        const actions = el('div', 'actions');
+        actions.append(pay, no);
+        const sheet = el('div', 'sheet');
+        sheet.append(el('h2', '', fa ? 'Pi Browser (شبیه‌سازی‌شده)' : 'Pi Browser (simulated)'), el('p', 'muted', memo), el('p', 'result-points', `${amount} Pi`), actions);
+        overlay.append(sheet);
+        document.body.append(overlay);
+    });
+}
+function installPi() {
+    let uid = new URLSearchParams(location.search).get('mockuser');
+    try {
+        uid = uid || localStorage.getItem('gl:mockuser');
+    }
+    catch { /* ignore */ }
+    uid = String(uid || 'demo_pioneer').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 30) || 'demo_pioneer';
+    try {
+        localStorage.setItem('gl:mockuser', uid);
+    }
+    catch { /* ignore */ }
+    window.Pi = {
+        init() { },
+        async authenticate() {
+            return { accessToken: `mock.${uid}.${uid}`, user: { uid, username: uid } };
+        },
+        createPayment(data, cb) {
+            (async () => {
+                const id = `demo-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+                S.payments[id] = { product: data?.metadata?.product, amount: data.amount, approved: false, completed: false };
+                save();
+                cb.onReadyForServerApproval(id);
+                for (let i = 0; i < 50 && !S.payments[id].approved; i++)
+                    await new Promise((r) => setTimeout(r, 40));
+                if (!S.payments[id].approved)
+                    throw new Error('payment_not_approved');
+                if (!(await confirmDialog(data.amount, data.memo)))
+                    return cb.onCancel(id);
+                return cb.onReadyForServerCompletion(id, `demo-tx-${Math.random().toString(16).slice(2, 12)}`);
+            })().catch((err) => cb.onError(err, null));
+        },
+    };
+}
+/** The privacy and terms pages are embedded in the demo file; open them as blob pages. */
+function installLegalLinks() {
+    document.addEventListener('click', (e) => {
+        const a = e.target instanceof Element ? e.target.closest('a[href]') : null;
+        const m = a && /(privacy|terms)\.html$/.exec(a.getAttribute('href') || '');
+        const html = m && window.__GL_LEGAL__?.[`${m[1]}.html`];
+        if (!html)
+            return;
+        e.preventDefault();
+        const url = URL.createObjectURL(new Blob([html], { type: 'text/html;charset=utf-8' }));
+        if (!window.open(url, '_blank'))
+            location.href = url;
+    });
+}
+function installDemoBackend() {
+    const realFetch = typeof window.fetch === 'function' ? window.fetch.bind(window) : null;
+    window.fetch = async (input, init = {}) => {
+        const url = new URL(typeof input === 'string' ? input : input.url, location.href);
+        if (!url.pathname.startsWith('/api/')) {
+            if (!realFetch)
+                throw new TypeError('fetch is not available');
+            return realFetch(input, init);
+        }
+        let status = 200;
+        let data;
+        try {
+            const route = routes[`${(init.method || 'GET').toUpperCase()} ${url.pathname}`];
+            if (!route)
+                throw new HttpError(404, 'not_found');
+            let u = null;
+            if (!PUBLIC.has(url.pathname)) {
+                const headers = init.headers || {};
+                if ((headers.Authorization || headers.authorization) !== `Bearer ${SESSION}` || !S.me)
+                    throw new HttpError(401, 'unauthorized');
+                u = S.me;
+            }
+            data = await route({ u, url, body: init.body ? JSON.parse(init.body) : {} });
+        }
+        catch (err) {
+            status = err instanceof HttpError ? err.status : 500;
+            data = { error: err instanceof HttpError ? err.code : 'internal' };
+            if (!(err instanceof HttpError))
+                console.error(err);
+        }
+        return new Response(JSON.stringify(data), { status, headers: { 'Content-Type': 'application/json' } });
+    };
+    installPi();
+    installLegalLinks();
+}
+
+}
+  };
+  var cache = {};
+  function join(base, spec) {
+    var parts = base.split('/');
+    parts.pop();
+    spec.split('/').forEach(function (p) { if (p === '..') parts.pop(); else if (p !== '.' && p !== '') parts.push(p); });
+    return parts.join('/');
+  }
+  function load(id) {
+    if (cache[id]) return cache[id].exports;
+    var def = defs[id];
+    if (!def) throw new Error('Missing module: ' + id);
+    var module = { exports: {} };
+    cache[id] = module;
+    def(module.exports, function (spec) { return load(spec.charAt(0) === '.' ? join(id, spec) : spec.replace(/^\//, '')); }, module);
+    return module.exports;
+  }
+  load('demo/backend.js').installDemoBackend();
+  load('js/main.js');
+})();
+</script>
+</body>
+</html>
