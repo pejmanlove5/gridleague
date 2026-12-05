@@ -1,0 +1,22 @@
+name: Unpack project
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          zip=$(ls -1 *.zip | head -n 1)
+          mkdir ../x
+          unzip -q "$zip" -d ../x
+          src=../x
+          if [ "$(ls -A $src | wc -l)" = "1" ] && [ -d "$src/$(ls -A $src)" ]; then src="$src/$(ls -A $src)"; fi
+          git rm -q "$zip"
+          cp -a "$src"/. .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Add GridLeague project"
+          git push
