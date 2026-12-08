@@ -201,11 +201,12 @@ body:has(.shell[data-mode="play"]) #toasts { bottom: calc(18px + env(safe-area-i
 .dot.good { background: var(--good); } .dot.bad { background: var(--bad); }
 
 </style>
+  <script id="pi-sdk" src="https://sdk.minepi.com/pi-sdk.js" async></script>
   </head>
 <body>
   <div id="app"></div>
   <noscript><p style="padding:24px">GridLeague needs JavaScript. / برای اجرای برنامه جاوااسکریپت لازم است.</p></noscript>
-<script>window.__GL_LEGAL__ = {"privacy.html":"<!doctype html>\n<html lang=\"en\" dir=\"ltr\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n  <meta name=\"color-scheme\" content=\"dark light\">\n  <title>Privacy Policy · GridLeague</title>\n  <style>\n/* Shared by privacy.html and terms.html. Follows the system light/dark setting. */\n:root {\n  color-scheme: dark light;\n  --bg: #0f1720; --surface: #182533; --line: #2a3b4e; --text: #e9eff6; --muted: #98a9bc; --accent: #3dd6b0;\n}\n@media (prefers-color-scheme: light) {\n  :root { --bg: #f4f1e8; --surface: #ffffff; --line: #dcd5c4; --text: #1d2733; --muted: #566678; --accent: #0b7d68; }\n}\n* { box-sizing: border-box; }\nbody {\n  margin: 0; background: var(--bg); color: var(--text);\n  font: 16px/1.65 system-ui, -apple-system, \"Segoe UI\", Roboto, \"Noto Sans\", \"Noto Sans Arabic\", sans-serif;\n}\nmain { max-width: 760px; margin: 0 auto; padding: 24px 18px 64px; }\na { color: var(--accent); }\nh1 { font-size: 28px; line-height: 1.2; margin: 8px 0 4px; }\nh2 { font-size: 19px; margin: 32px 0 6px; padding-top: 8px; border-top: 1px solid var(--line); }\np, li { color: var(--text); }\nul { padding-inline-start: 22px; }\nli { margin: 4px 0; }\n.meta { color: var(--muted); font-size: 14px; margin: 0 0 18px; }\n.note { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; margin: 16px 0; }\n.back { display: inline-block; margin-bottom: 8px; text-decoration: none; font-weight: 700; }\ntable { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 15px; }\nth, td { text-align: start; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }\nth { color: var(--muted); font-weight: 600; }\n\n</style>\n</head>\n<body>\n<main>\n  <h1>Privacy Policy</h1>\n  <p class=\"meta\">Last updated: 3 December 2026</p>\n\n  <p>GridLeague is a daily Sudoku league for Pi Network Pioneers, designed and built by Pejman. This page explains in plain language what the app stores, why, for how long, and how you can delete it.</p>\n\n  <div class=\"note\"><strong>Independent app.</strong> GridLeague is not made, operated or endorsed by Pi Network or the Pi Core Team. Signing in and payments run through Pi Network&rsquo;s own SDK and servers, which follow Pi&rsquo;s own terms and privacy policy.</div>\n\n  <h2>1. What we collect</h2>\n  <table>\n    <tr><th>Data</th><th>Why</th></tr>\n    <tr><td>Your Pi user ID and Pi username, received when you sign in with Pi. We ask Pi for the <em>username</em> and <em>payments</em> permissions only.</td><td>To recognise you, show your name on leaderboards and keep your progress.</td></tr>\n    <tr><td>Game data: puzzles started and solved, solve times, hints used, points, streak, streak shields, weekly league group and rank.</td><td>To run the daily puzzles, streaks and leagues.</td></tr>\n    <tr><td>Settings: language, appearance (theme), whether you want a daily reminder, whether your name is hidden on leaderboards.</td><td>To remember your choices on every device.</td></tr>\n    <tr><td>Purchases made with Pi: payment ID, product, amount, status, transaction ID and times.</td><td>To deliver what you bought, prevent double delivery and keep accounting records.</td></tr>\n    <tr><td>Invitations: if you open an invite link, the Pioneer who invited you.</td><td>To give both of you the invite bonus.</td></tr>\n  </table>\n  <p>We do <strong>not</strong> ask for your email address, phone number, real name, contacts, photos or location. There is no advertising and no third-party analytics or tracking in the app.</p>\n\n  <h2>2. On your device</h2>\n  <p>The app keeps a sign-in token, your language, theme and a remembered invite code in your browser&rsquo;s local storage. It does not use cookies. Practice puzzles are generated on your device and are not sent to us.</p>\n\n  <h2>3. Network addresses</h2>\n  <p>Your IP address is used only in server memory for a short time to limit abuse (rate limiting). It is not written to our database. Our hosting provider may keep standard access logs.</p>\n\n  <h2>4. Who can see it</h2>\n  <ul>\n    <li><strong>Other players</strong> see your username, points, times and rank on leaderboards. In <em>Me → Settings</em> you can hide your name; you then appear as an anonymous &ldquo;Pioneer&rdquo; with a short code.</li>\n    <li><strong>Pi Network</strong> processes sign-in and payments. The app loads Pi&rsquo;s SDK from sdk.minepi.com. If you turn on the daily reminder, the app asks Pi to deliver a notification to your Pi user ID.</li>\n    <li><strong>Our hosting provider</strong> stores the database on our behalf.</li>\n    <li>We do not sell your data and do not share it for advertising. We may disclose data if the law requires it.</li>\n  </ul>\n\n  <h2>5. How long we keep it</h2>\n  <ul>\n    <li>Individual puzzle records: about 120 days.</li>\n    <li>Weekly league records: about 10 weeks.</li>\n    <li>Your profile, streak and totals: until you delete your account.</li>\n    <li>Payment records: kept for accounting and to settle disputes, even after you delete your account. After deletion they are linked only to your Pi user ID, not to your username.</li>\n  </ul>\n\n  <h2>6. Your choices</h2>\n  <ul>\n    <li><strong>Delete everything:</strong> <em>Me → Delete my account and data</em>. Your profile, plays, league history and invite links are erased and cannot be restored.</li>\n    <li><strong>Hide your name</strong> on leaderboards, or <strong>turn off reminders</strong>, any time in <em>Me → Settings</em>.</li>\n    <li>Ask us for a copy of your data or for help with deletion using the contact below.</li>\n  </ul>\n\n  <h2>7. Security</h2>\n  <p>The app is served over HTTPS. Every payment is checked against Pi&rsquo;s servers before anything is delivered. We never ask for your Pi wallet passphrase and you should never share it with anyone, including this app.</p>\n\n  <h2>8. Children</h2>\n  <p>The app is meant for people who may use Pi Network under Pi&rsquo;s own terms. We do not knowingly collect data from children.</p>\n\n  <h2>9. Changes</h2>\n  <p>If we change what we collect, we will update this page and its date before the change takes effect.</p>\n\n  <h2>10. Contact</h2>\n  <p>Questions or requests: the developer, Pejman.</p>\n</main>\n</body>\n</html>\n","terms.html":"<!doctype html>\n<html lang=\"en\" dir=\"ltr\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n  <meta name=\"color-scheme\" content=\"dark light\">\n  <title>Terms of Use · GridLeague</title>\n  <style>\n/* Shared by privacy.html and terms.html. Follows the system light/dark setting. */\n:root {\n  color-scheme: dark light;\n  --bg: #0f1720; --surface: #182533; --line: #2a3b4e; --text: #e9eff6; --muted: #98a9bc; --accent: #3dd6b0;\n}\n@media (prefers-color-scheme: light) {\n  :root { --bg: #f4f1e8; --surface: #ffffff; --line: #dcd5c4; --text: #1d2733; --muted: #566678; --accent: #0b7d68; }\n}\n* { box-sizing: border-box; }\nbody {\n  margin: 0; background: var(--bg); color: var(--text);\n  font: 16px/1.65 system-ui, -apple-system, \"Segoe UI\", Roboto, \"Noto Sans\", \"Noto Sans Arabic\", sans-serif;\n}\nmain { max-width: 760px; margin: 0 auto; padding: 24px 18px 64px; }\na { color: var(--accent); }\nh1 { font-size: 28px; line-height: 1.2; margin: 8px 0 4px; }\nh2 { font-size: 19px; margin: 32px 0 6px; padding-top: 8px; border-top: 1px solid var(--line); }\np, li { color: var(--text); }\nul { padding-inline-start: 22px; }\nli { margin: 4px 0; }\n.meta { color: var(--muted); font-size: 14px; margin: 0 0 18px; }\n.note { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; margin: 16px 0; }\n.back { display: inline-block; margin-bottom: 8px; text-decoration: none; font-weight: 700; }\ntable { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 15px; }\nth, td { text-align: start; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }\nth { color: var(--muted); font-weight: 600; }\n\n</style>\n</head>\n<body>\n<main>\n  <h1>Terms of Use</h1>\n  <p class=\"meta\">Last updated: 3 December 2026</p>\n\n  <p>By using GridLeague you agree to these terms. If you do not agree, please do not use the app. Please also read the Privacy Policy.</p>\n\n  <div class=\"note\"><strong>Independent app.</strong> GridLeague was designed and built by Pejman. It is not made, operated or endorsed by Pi Network or the Pi Core Team. Your use of Pi sign-in and Pi payments is also subject to Pi Network&rsquo;s own terms.</div>\n\n  <h2>1. The game</h2>\n  <p>GridLeague offers daily Sudoku puzzles, streaks and weekly leagues. Points and ranks are for fun and for bragging rights. The app does not promise prizes, income or any other reward.</p>\n\n  <h2>2. Your account</h2>\n  <p>You sign in with your Pi account. You are responsible for what happens under it. Do not share your Pi passphrase with anyone; this app will never ask for it.</p>\n\n  <h2>3. Fair play</h2>\n  <ul>\n    <li>Play as one person with one Pi account. No bots, scripts, solvers or other automation.</li>\n    <li>Do not try to attack, overload or reverse-engineer the service, or to get points or items you did not earn.</li>\n    <li>We may remove scores or suspend accounts that break these rules.</li>\n  </ul>\n\n  <h2>4. Optional purchases</h2>\n  <ul>\n    <li>Extras such as streak shields, extra hints, colour themes and a supporter badge are bought with Pi through Pi Browser. They are optional.</li>\n    <li>Nothing you can buy adds points. Hints always cost points, so spending Pi does not decide who wins a league.</li>\n    <li>Items are digital and are delivered once the payment is confirmed with Pi&rsquo;s servers. If a payment went through but the item did not arrive, contact us and we will fix it or refund it.</li>\n    <li>Pi has no value guaranteed by us. Nothing in the app is financial advice.</li>\n  </ul>\n\n  <h2>5. Availability</h2>\n  <p>We try to keep the app running, but it is provided &ldquo;as is&rdquo;, without guarantees. Features, prices and puzzles may change, and the service may be interrupted or stopped.</p>\n\n  <h2>6. Liability</h2>\n  <p>To the extent the law allows, we are not liable for indirect or consequential losses arising from the use of the app. Nothing in these terms limits rights that cannot be limited by law.</p>\n\n  <h2>7. Deleting your account</h2>\n  <p>You can delete your account and data at any time in <em>Me → Delete my account and data</em>. We may also close accounts that break these terms.</p>\n\n  <h2>8. Changes</h2>\n  <p>We may update these terms. The date at the top shows the latest version. Continuing to use the app after a change means you accept it.</p>\n\n  <h2>9. Contact</h2>\n  <p>Questions: the developer, Pejman.</p>\n</main>\n</body>\n</html>\n"};</script>
+<script>window.__GL_LEGAL__ = {"privacy.html":"<!doctype html>\n<html lang=\"en\" dir=\"ltr\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n  <meta name=\"color-scheme\" content=\"dark light\">\n  <title>Privacy Policy · GridLeague</title>\n  <style>\n/* Shared by privacy.html and terms.html. Follows the system light/dark setting. */\n:root {\n  color-scheme: dark light;\n  --bg: #0f1720; --surface: #182533; --line: #2a3b4e; --text: #e9eff6; --muted: #98a9bc; --accent: #3dd6b0;\n}\n@media (prefers-color-scheme: light) {\n  :root { --bg: #f4f1e8; --surface: #ffffff; --line: #dcd5c4; --text: #1d2733; --muted: #566678; --accent: #0b7d68; }\n}\n* { box-sizing: border-box; }\nbody {\n  margin: 0; background: var(--bg); color: var(--text);\n  font: 16px/1.65 system-ui, -apple-system, \"Segoe UI\", Roboto, \"Noto Sans\", \"Noto Sans Arabic\", sans-serif;\n}\nmain { max-width: 760px; margin: 0 auto; padding: 24px 18px 64px; }\na { color: var(--accent); }\nh1 { font-size: 28px; line-height: 1.2; margin: 8px 0 4px; }\nh2 { font-size: 19px; margin: 32px 0 6px; padding-top: 8px; border-top: 1px solid var(--line); }\np, li { color: var(--text); }\nul { padding-inline-start: 22px; }\nli { margin: 4px 0; }\n.meta { color: var(--muted); font-size: 14px; margin: 0 0 18px; }\n.note { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; margin: 16px 0; }\n.back { display: inline-block; margin-bottom: 8px; text-decoration: none; font-weight: 700; }\ntable { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 15px; }\nth, td { text-align: start; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }\nth { color: var(--muted); font-weight: 600; }\n\n</style>\n</head>\n<body>\n<main>\n  <h1>Privacy Policy</h1>\n  <p class=\"meta\">Last updated: 3 December 2026</p>\n\n  <p>GridLeague is a daily Sudoku league for Pi Network Pioneers, designed and built by Pejman. This page explains in plain language what the app stores, why, for how long, and how you can delete it.</p>\n\n  <div class=\"note\"><strong>Independent app.</strong> GridLeague is not made, operated or endorsed by Pi Network or the Pi Core Team. Signing in and payments run through Pi Network&rsquo;s own SDK and servers, which follow Pi&rsquo;s own terms and privacy policy.</div>\n\n  <h2>1. What we collect</h2>\n  <table>\n    <tr><th>Data</th><th>Why</th></tr>\n    <tr><td>Your Pi user ID and Pi username, received when you sign in with Pi. We ask Pi for the <em>username</em> permission when you sign in, and for the <em>payments</em> permission only if you buy something.</td><td>To recognise you, show your name on leaderboards and keep your progress.</td></tr>\n    <tr><td>Game data: puzzles started and solved, solve times, hints used, points, streak, streak shields, weekly league group and rank.</td><td>To run the daily puzzles, streaks and leagues.</td></tr>\n    <tr><td>Settings: language, appearance (theme), whether you want a daily reminder, whether your name is hidden on leaderboards.</td><td>To remember your choices on every device.</td></tr>\n    <tr><td>Purchases made with Pi: payment ID, product, amount, status, transaction ID and times.</td><td>To deliver what you bought, prevent double delivery and keep accounting records.</td></tr>\n    <tr><td>Invitations: if you open an invite link, the Pioneer who invited you.</td><td>To give both of you the invite bonus.</td></tr>\n  </table>\n  <p>We do <strong>not</strong> ask for your email address, phone number, real name, contacts, photos or location. There is no advertising and no third-party analytics or tracking in the app.</p>\n\n  <h2>2. On your device</h2>\n  <p>The app keeps a sign-in token, your language, theme and a remembered invite code in your browser&rsquo;s local storage. It does not use cookies. Practice puzzles are generated on your device and are not sent to us.</p>\n\n  <h2>3. Network addresses</h2>\n  <p>Your IP address is used only in server memory for a short time to limit abuse (rate limiting). It is not written to our database. Our hosting provider may keep standard access logs.</p>\n\n  <h2>4. Who can see it</h2>\n  <ul>\n    <li><strong>Other players</strong> see your username, points, times and rank on leaderboards. In <em>Me → Settings</em> you can hide your name; you then appear as an anonymous &ldquo;Pioneer&rdquo; with a short code.</li>\n    <li><strong>Pi Network</strong> processes sign-in and payments. The app loads Pi&rsquo;s SDK from sdk.minepi.com. If you turn on the daily reminder, the app asks Pi to deliver a notification to your Pi user ID.</li>\n    <li><strong>Our hosting provider</strong> stores the database on our behalf.</li>\n    <li>We do not sell your data and do not share it for advertising. We may disclose data if the law requires it.</li>\n  </ul>\n\n  <h2>5. How long we keep it</h2>\n  <ul>\n    <li>Individual puzzle records: about 120 days.</li>\n    <li>Weekly league records: about 10 weeks.</li>\n    <li>Your profile, streak and totals: until you delete your account.</li>\n    <li>Payment records: kept for accounting and to settle disputes, even after you delete your account. After deletion they are linked only to your Pi user ID, not to your username.</li>\n  </ul>\n\n  <h2>6. Your choices</h2>\n  <ul>\n    <li><strong>Delete everything:</strong> <em>Me → Delete my account and data</em>. Your profile, plays, league history and invite links are erased and cannot be restored.</li>\n    <li><strong>Hide your name</strong> on leaderboards, or <strong>turn off reminders</strong>, any time in <em>Me → Settings</em>.</li>\n    <li>Ask us for a copy of your data or for help with deletion using the contact below.</li>\n  </ul>\n\n  <h2>7. Security</h2>\n  <p>The app is served over HTTPS. Every payment is checked against Pi&rsquo;s servers before anything is delivered. We never ask for your Pi wallet passphrase and you should never share it with anyone, including this app.</p>\n\n  <h2>8. Children</h2>\n  <p>The app is meant for people who may use Pi Network under Pi&rsquo;s own terms. We do not knowingly collect data from children.</p>\n\n  <h2>9. Changes</h2>\n  <p>If we change what we collect, we will update this page and its date before the change takes effect.</p>\n\n  <h2>10. Contact</h2>\n  <p>Questions or requests: the developer, Pejman.</p>\n</main>\n</body>\n</html>\n","terms.html":"<!doctype html>\n<html lang=\"en\" dir=\"ltr\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n  <meta name=\"color-scheme\" content=\"dark light\">\n  <title>Terms of Use · GridLeague</title>\n  <style>\n/* Shared by privacy.html and terms.html. Follows the system light/dark setting. */\n:root {\n  color-scheme: dark light;\n  --bg: #0f1720; --surface: #182533; --line: #2a3b4e; --text: #e9eff6; --muted: #98a9bc; --accent: #3dd6b0;\n}\n@media (prefers-color-scheme: light) {\n  :root { --bg: #f4f1e8; --surface: #ffffff; --line: #dcd5c4; --text: #1d2733; --muted: #566678; --accent: #0b7d68; }\n}\n* { box-sizing: border-box; }\nbody {\n  margin: 0; background: var(--bg); color: var(--text);\n  font: 16px/1.65 system-ui, -apple-system, \"Segoe UI\", Roboto, \"Noto Sans\", \"Noto Sans Arabic\", sans-serif;\n}\nmain { max-width: 760px; margin: 0 auto; padding: 24px 18px 64px; }\na { color: var(--accent); }\nh1 { font-size: 28px; line-height: 1.2; margin: 8px 0 4px; }\nh2 { font-size: 19px; margin: 32px 0 6px; padding-top: 8px; border-top: 1px solid var(--line); }\np, li { color: var(--text); }\nul { padding-inline-start: 22px; }\nli { margin: 4px 0; }\n.meta { color: var(--muted); font-size: 14px; margin: 0 0 18px; }\n.note { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; margin: 16px 0; }\n.back { display: inline-block; margin-bottom: 8px; text-decoration: none; font-weight: 700; }\ntable { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 15px; }\nth, td { text-align: start; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }\nth { color: var(--muted); font-weight: 600; }\n\n</style>\n</head>\n<body>\n<main>\n  <h1>Terms of Use</h1>\n  <p class=\"meta\">Last updated: 3 December 2026</p>\n\n  <p>By using GridLeague you agree to these terms. If you do not agree, please do not use the app. Please also read the Privacy Policy.</p>\n\n  <div class=\"note\"><strong>Independent app.</strong> GridLeague was designed and built by Pejman. It is not made, operated or endorsed by Pi Network or the Pi Core Team. Your use of Pi sign-in and Pi payments is also subject to Pi Network&rsquo;s own terms.</div>\n\n  <h2>1. The game</h2>\n  <p>GridLeague offers daily Sudoku puzzles, streaks and weekly leagues. Points and ranks are for fun and for bragging rights. The app does not promise prizes, income or any other reward.</p>\n\n  <h2>2. Your account</h2>\n  <p>You sign in with your Pi account. You are responsible for what happens under it. Do not share your Pi passphrase with anyone; this app will never ask for it.</p>\n\n  <h2>3. Fair play</h2>\n  <ul>\n    <li>Play as one person with one Pi account. No bots, scripts, solvers or other automation.</li>\n    <li>Do not try to attack, overload or reverse-engineer the service, or to get points or items you did not earn.</li>\n    <li>We may remove scores or suspend accounts that break these rules.</li>\n  </ul>\n\n  <h2>4. Optional purchases</h2>\n  <ul>\n    <li>Extras such as streak shields, extra hints, colour themes and a supporter badge are bought with Pi through Pi Browser. They are optional.</li>\n    <li>Nothing you can buy adds points. Hints always cost points, so spending Pi does not decide who wins a league.</li>\n    <li>Items are digital and are delivered once the payment is confirmed with Pi&rsquo;s servers. If a payment went through but the item did not arrive, contact us and we will fix it or refund it.</li>\n    <li>Pi has no value guaranteed by us. Nothing in the app is financial advice.</li>\n  </ul>\n\n  <h2>5. Availability</h2>\n  <p>We try to keep the app running, but it is provided &ldquo;as is&rdquo;, without guarantees. Features, prices and puzzles may change, and the service may be interrupted or stopped.</p>\n\n  <h2>6. Liability</h2>\n  <p>To the extent the law allows, we are not liable for indirect or consequential losses arising from the use of the app. Nothing in these terms limits rights that cannot be limited by law.</p>\n\n  <h2>7. Deleting your account</h2>\n  <p>You can delete your account and data at any time in <em>Me → Delete my account and data</em>. We may also close accounts that break these terms.</p>\n\n  <h2>8. Changes</h2>\n  <p>We may update these terms. The date at the top shows the latest version. Continuing to use the app after a change means you accept it.</p>\n\n  <h2>9. Contact</h2>\n  <p>Questions: the developer, Pejman.</p>\n</main>\n</body>\n</html>\n"};</script>
 <script>
 (function () {
   'use strict';
@@ -706,7 +707,7 @@ exports.default = {
     'tier.bronze': 'برونز', 'tier.silver': 'فضة', 'tier.gold': 'ذهب', 'tier.sapphire': 'ياقوت', 'tier.diamond': 'ماس',
     'store.title': 'المتجر', 'store.intro': 'إضافات اختيارية تُدفع بعملة Pi. لا شيء هنا يحسم الفائز: التلميحات تخصم نقاطًا دائمًا.',
     'store.buy': '{price} Pi', 'store.owned': 'مملوك', 'store.max': 'ممتلئ', 'store.thanks': 'شكرًا لك!',
-    'store.cancelled': 'تم إلغاء الدفع.', 'store.failed': 'لم تتم عملية الدفع. لم يُخصم أي مبلغ.',
+    'store.cancelled': 'تم إلغاء الدفع.', 'store.failed': 'لم تتم عملية الدفع. لم يُخصم أي مبلغ.', 'store.off': 'المتجر مغلق حاليًا. كل أجزاء اللعبة مجانية.',
     'store.item.shield': 'درع السلسلة', 'store.desc.shield': 'يغطي يومًا فاتك لتبقى سلسلتك. يتسع لـ 3 دروع.',
     'store.item.hints5': '5 تلميحات إضافية', 'store.desc.hints5': 'للأيام التي يصعب فيها اللغز.',
     'store.item.theme_aurora': 'سمة الشفق', 'store.desc.theme_aurora': 'ألوان زرقاء وخضراء هادئة.',
@@ -723,6 +724,7 @@ exports.default = {
     'theme.default': 'الافتراضي (داكن)', 'theme.light': 'فاتح', 'theme.contrast': 'تباين عالٍ', 'theme.aurora': 'الشفق', 'theme.sunset': 'الغروب', 'theme.paper': 'الورق',
     'about.credit': 'تصميم وتطوير: Pejman',
     'demo.banner': 'عرض تفاعلي · تسجيل دخول Pi والدفع واللاعبون كلها محاكاة',
+    'demo.bannerPi': 'عرض تفاعلي · تسجيل دخول Pi حقيقي، أما الدفع واللاعبون فمحاكاة',
 };
 
 },
@@ -777,7 +779,7 @@ exports.default = {
     'tier.bronze': 'Bronze', 'tier.silver': 'Silver', 'tier.gold': 'Gold', 'tier.sapphire': 'Sapphire', 'tier.diamond': 'Diamond',
     'store.title': 'Store', 'store.intro': 'Optional extras, paid in Pi. Nothing here decides who wins: hints always cost points.',
     'store.buy': '{price} Pi', 'store.owned': 'Owned', 'store.max': 'Full', 'store.thanks': 'Thank you!',
-    'store.cancelled': 'Payment cancelled.', 'store.failed': 'The payment did not go through. Nothing was charged.',
+    'store.cancelled': 'Payment cancelled.', 'store.failed': 'The payment did not go through. Nothing was charged.', 'store.off': 'The store is closed for now. Everything in the game is free to play.',
     'store.item.shield': 'Streak Shield', 'store.desc.shield': 'Covers one missed day so your streak survives. Holds up to 3.',
     'store.item.hints5': '5 extra hints', 'store.desc.hints5': 'For the days a puzzle fights back.',
     'store.item.theme_aurora': 'Aurora theme', 'store.desc.theme_aurora': 'Calm blue and green colours.',
@@ -794,6 +796,7 @@ exports.default = {
     'theme.default': 'Default (dark)', 'theme.light': 'Light', 'theme.contrast': 'High contrast', 'theme.aurora': 'Aurora', 'theme.sunset': 'Sunset', 'theme.paper': 'Paper',
     'about.credit': 'Designed & built by Pejman',
     'demo.banner': 'Interactive demo · simulated Pi sign-in, payments and players',
+    'demo.bannerPi': 'Interactive demo · Pi sign-in is real; payments and players are simulated',
 };
 
 },
@@ -848,7 +851,7 @@ exports.default = {
     'tier.bronze': 'Bronce', 'tier.silver': 'Plata', 'tier.gold': 'Oro', 'tier.sapphire': 'Zafiro', 'tier.diamond': 'Diamante',
     'store.title': 'Tienda', 'store.intro': 'Extras opcionales, pagados con Pi. Nada aquí decide quién gana: las pistas siempre cuestan puntos.',
     'store.buy': '{price} Pi', 'store.owned': 'Adquirido', 'store.max': 'Máximo', 'store.thanks': '¡Gracias!',
-    'store.cancelled': 'Pago cancelado.', 'store.failed': 'El pago no se completó. No se cobró nada.',
+    'store.cancelled': 'Pago cancelado.', 'store.failed': 'El pago no se completó. No se cobró nada.', 'store.off': 'La tienda está cerrada por ahora. Todo el juego es gratis.',
     'store.item.shield': 'Escudo de racha', 'store.desc.shield': 'Cubre un día perdido para que tu racha sobreviva. Hasta 3.',
     'store.item.hints5': '5 pistas extra', 'store.desc.hints5': 'Para los días en que un puzzle se pone difícil.',
     'store.item.theme_aurora': 'Tema Aurora', 'store.desc.theme_aurora': 'Colores azules y verdes, muy tranquilos.',
@@ -865,6 +868,7 @@ exports.default = {
     'theme.default': 'Predeterminado (oscuro)', 'theme.light': 'Claro', 'theme.contrast': 'Alto contraste', 'theme.aurora': 'Aurora', 'theme.sunset': 'Atardecer', 'theme.paper': 'Papel',
     'about.credit': 'Diseñado y creado por Pejman',
     'demo.banner': 'Demo interactiva · inicio de sesión, pagos y jugadores de Pi simulados',
+    'demo.bannerPi': 'Demo interactiva · el inicio de sesión de Pi es real; los pagos y los jugadores son simulados',
 };
 
 },
@@ -918,7 +922,7 @@ exports.default = {
     'tier.bronze': 'برنز', 'tier.silver': 'نقره', 'tier.gold': 'طلا', 'tier.sapphire': 'یاقوت کبود', 'tier.diamond': 'الماس',
     'store.title': 'فروشگاه', 'store.intro': 'امکانات اختیاری که با Pi پرداخت می‌شوند. هیچ‌کدام برنده را تعیین نمی‌کنند: راهنما همیشه امتیاز کم می‌کند.',
     'store.buy': '{price} Pi', 'store.owned': 'داری', 'store.max': 'پر است', 'store.thanks': 'ممنون!',
-    'store.cancelled': 'پرداخت لغو شد.', 'store.failed': 'پرداخت انجام نشد. چیزی از حسابت کم نشد.',
+    'store.cancelled': 'پرداخت لغو شد.', 'store.failed': 'پرداخت انجام نشد. چیزی از حسابت کم نشد.', 'store.off': 'فروشگاه فعلاً بسته است. همهٔ بخش‌های بازی رایگان است.',
     'store.item.shield': 'سپر رشته', 'store.desc.shield': 'یک روز غیبت را می‌پوشاند تا رشته‌ات نسوزد. تا 3 سپر.',
     'store.item.hints5': 'پنج راهنمای اضافه', 'store.desc.hints5': 'برای روزهایی که معما سخت می‌گیرد.',
     'store.item.theme_aurora': 'تم شفق', 'store.desc.theme_aurora': 'رنگ‌های آرام آبی و سبز.',
@@ -935,6 +939,7 @@ exports.default = {
     'theme.default': 'پیش‌فرض (تیره)', 'theme.light': 'روشن', 'theme.contrast': 'کنتراست بالا', 'theme.aurora': 'شفق', 'theme.sunset': 'غروب', 'theme.paper': 'کاغذ',
     'about.credit': 'طراحی و ساخت: پژمان',
     'demo.banner': 'نسخهٔ نمایشی تعاملی · ورود Pi، پرداخت و بازیکن‌ها شبیه‌سازی شده‌اند',
+    'demo.bannerPi': 'نسخهٔ نمایشی تعاملی · ورود با Pi واقعی است؛ پرداخت‌ها و بازیکن‌ها شبیه‌سازی شده‌اند',
 };
 
 },
@@ -989,7 +994,7 @@ exports.default = {
     'tier.bronze': 'Perunggu', 'tier.silver': 'Perak', 'tier.gold': 'Emas', 'tier.sapphire': 'Safir', 'tier.diamond': 'Berlian',
     'store.title': 'Toko', 'store.intro': 'Tambahan opsional, dibayar dengan Pi. Tidak ada yang menentukan pemenang: petunjuk selalu memotong poin.',
     'store.buy': '{price} Pi', 'store.owned': 'Dimiliki', 'store.max': 'Penuh', 'store.thanks': 'Terima kasih!',
-    'store.cancelled': 'Pembayaran dibatalkan.', 'store.failed': 'Pembayaran tidak berhasil. Tidak ada yang ditagih.',
+    'store.cancelled': 'Pembayaran dibatalkan.', 'store.failed': 'Pembayaran tidak berhasil. Tidak ada yang ditagih.', 'store.off': 'Toko ditutup untuk sementara. Semua bagian game gratis dimainkan.',
     'store.item.shield': 'Perisai Streak', 'store.desc.shield': 'Menutup satu hari yang terlewat agar streak-mu bertahan. Maksimal 3.',
     'store.item.hints5': '5 petunjuk tambahan', 'store.desc.hints5': 'Untuk hari ketika puzzle terasa sulit.',
     'store.item.theme_aurora': 'Tema Aurora', 'store.desc.theme_aurora': 'Warna biru dan hijau yang tenang.',
@@ -1006,6 +1011,7 @@ exports.default = {
     'theme.default': 'Bawaan (gelap)', 'theme.light': 'Terang', 'theme.contrast': 'Kontras tinggi', 'theme.aurora': 'Aurora', 'theme.sunset': 'Senja', 'theme.paper': 'Kertas',
     'about.credit': 'Dirancang & dibuat oleh Pejman',
     'demo.banner': 'Demo interaktif · login Pi, pembayaran, dan pemain hanya simulasi',
+    'demo.bannerPi': 'Demo interaktif · login Pi asli; pembayaran dan pemain hanya simulasi',
 };
 
 },
@@ -1060,7 +1066,7 @@ exports.default = {
     'tier.bronze': 'Bronz', 'tier.silver': 'Gümüş', 'tier.gold': 'Altın', 'tier.sapphire': 'Safir', 'tier.diamond': 'Elmas',
     'store.title': 'Mağaza', 'store.intro': 'İsteğe bağlı ekstralar, Pi ile ödenir. Burada hiçbir şey kimin kazanacağını belirlemez: ipuçları her zaman puana mal olur.',
     'store.buy': '{price} Pi', 'store.owned': 'Sahipsin', 'store.max': 'Dolu', 'store.thanks': 'Teşekkürler!',
-    'store.cancelled': 'Ödeme iptal edildi.', 'store.failed': 'Ödeme gerçekleşmedi. Hesabından bir şey çekilmedi.',
+    'store.cancelled': 'Ödeme iptal edildi.', 'store.failed': 'Ödeme gerçekleşmedi. Hesabından bir şey çekilmedi.', 'store.off': 'Mağaza şimdilik kapalı. Oyundaki her şey ücretsiz.',
     'store.item.shield': 'Seri Kalkanı', 'store.desc.shield': 'Kaçırılan bir günü kapatır, serin yaşar. En fazla 3 tane taşınır.',
     'store.item.hints5': '5 ekstra ipucu', 'store.desc.hints5': 'Bulmacanın zorlandığı günler için.',
     'store.item.theme_aurora': 'Aurora teması', 'store.desc.theme_aurora': 'Sakin mavi ve yeşil renkler.',
@@ -1077,6 +1083,7 @@ exports.default = {
     'theme.default': 'Varsayılan (koyu)', 'theme.light': 'Açık', 'theme.contrast': 'Yüksek kontrast', 'theme.aurora': 'Aurora', 'theme.sunset': 'Gün batımı', 'theme.paper': 'Kâğıt',
     'about.credit': 'Tasarım ve yapım: Pejman',
     'demo.banner': 'Etkileşimli demo · Pi girişi, ödemeler ve oyuncular simülasyondur',
+    'demo.bannerPi': 'Etkileşimli demo · Pi girişi gerçek; ödemeler ve oyuncular simülasyondur',
 };
 
 },
@@ -1131,7 +1138,7 @@ exports.default = {
     'tier.bronze': 'Đồng', 'tier.silver': 'Bạc', 'tier.gold': 'Vàng', 'tier.sapphire': 'Sapphire', 'tier.diamond': 'Kim cương',
     'store.title': 'Cửa hàng', 'store.intro': 'Phần thêm tùy chọn, trả bằng Pi. Không món nào quyết định ai thắng: gợi ý luôn bị trừ điểm.',
     'store.buy': '{price} Pi', 'store.owned': 'Đã sở hữu', 'store.max': 'Đã đầy', 'store.thanks': 'Cảm ơn bạn!',
-    'store.cancelled': 'Đã hủy thanh toán.', 'store.failed': 'Thanh toán không thành công. Bạn chưa bị trừ khoản nào.',
+    'store.cancelled': 'Đã hủy thanh toán.', 'store.failed': 'Thanh toán không thành công. Bạn chưa bị trừ khoản nào.', 'store.off': 'Cửa hàng tạm đóng. Mọi phần của trò chơi đều miễn phí.',
     'store.item.shield': 'Khiên chuỗi ngày', 'store.desc.shield': 'Che một ngày bị lỡ để chuỗi ngày không bị đứt. Giữ tối đa 3.',
     'store.item.hints5': '5 gợi ý thêm', 'store.desc.hints5': 'Cho những ngày câu đố khó nhằn.',
     'store.item.theme_aurora': 'Giao diện Cực quang', 'store.desc.theme_aurora': 'Màu xanh dương và xanh lá dịu mắt.',
@@ -1148,6 +1155,7 @@ exports.default = {
     'theme.default': 'Mặc định (tối)', 'theme.light': 'Sáng', 'theme.contrast': 'Tương phản cao', 'theme.aurora': 'Cực quang', 'theme.sunset': 'Hoàng hôn', 'theme.paper': 'Giấy',
     'about.credit': 'Thiết kế & xây dựng bởi Pejman',
     'demo.banner': 'Bản demo tương tác · đăng nhập Pi, thanh toán và người chơi đều là mô phỏng',
+    'demo.bannerPi': 'Bản demo tương tác · đăng nhập Pi là thật; thanh toán và người chơi là mô phỏng',
 };
 
 },
@@ -1186,7 +1194,7 @@ function buildShell() {
     chipFlame = (0, h_js_1.h)('span', { class: 'chip flame', hidden: true }, (0, icons_js_1.icon)('flame'), (0, h_js_1.h)('span'));
     chipShield = (0, h_js_1.h)('span', { class: 'chip shield', hidden: true, title: (0, i18n_js_1.t)('home.shields') }, (0, icons_js_1.icon)('shield'), (0, h_js_1.h)('span'));
     main = (0, h_js_1.h)('main', { class: 'view', id: 'view', tabindex: '-1' });
-    shell = (0, h_js_1.h)('div', { class: 'shell' }, state_js_1.state.cfg?.mock ? (0, h_js_1.h)('div', { class: 'demo-banner' }, (0, i18n_js_1.t)('demo.banner')) : null, (0, h_js_1.h)('header', { class: 'topbar' }, (0, h_js_1.h)('a', { class: 'brand', href: '#/' }, (0, h_js_1.h)('img', { src: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkdyaWRMZWFndWUiPgogIDxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTEyIiBmaWxsPSIjMGYxNzIwIi8+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTYgOTYpIj4KICAgIDxyZWN0IHg9IjAiICAgeT0iMCIgICB3aWR0aD0iOTYiIGhlaWdodD0iOTYiIHJ4PSIyMiIgZmlsbD0iIzFmM2E0ZCIvPgogICAgPHJlY3QgeD0iMTEyIiB5PSIwIiAgIHdpZHRoPSI5NiIgaGVpZ2h0PSI5NiIgcng9IjIyIiBmaWxsPSIjMWYzYTRkIi8+CiAgICA8cmVjdCB4PSIyMjQiIHk9IjAiICAgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiByeD0iMjIiIGZpbGw9IiMzZGQ2YjAiLz4KICAgIDxyZWN0IHg9IjAiICAgeT0iMTEyIiB3aWR0aD0iOTYiIGhlaWdodD0iOTYiIHJ4PSIyMiIgZmlsbD0iIzNkZDZiMCIvPgogICAgPHJlY3QgeD0iMTEyIiB5PSIxMTIiIHdpZHRoPSI5NiIgaGVpZ2h0PSI5NiIgcng9IjIyIiBmaWxsPSIjZmZiNDU0Ii8+CiAgICA8cmVjdCB4PSIyMjQiIHk9IjExMiIgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiByeD0iMjIiIGZpbGw9IiMxZjNhNGQiLz4KICAgIDxyZWN0IHg9IjAiICAgeT0iMjI0IiB3aWR0aD0iOTYiIGhlaWdodD0iOTYiIHJ4PSIyMiIgZmlsbD0iIzFmM2E0ZCIvPgogICAgPHJlY3QgeD0iMTEyIiB5PSIyMjQiIHdpZHRoPSI5NiIgaGVpZ2h0PSI5NiIgcng9IjIyIiBmaWxsPSIjM2RkNmIwIi8+CiAgICA8cmVjdCB4PSIyMjQiIHk9IjIyNCIgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiByeD0iMjIiIGZpbGw9IiMxZjNhNGQiLz4KICAgIDxwYXRoIGQ9Ik0xNDYgMTYwbDE0IDE0IDMwLTMyIiBmaWxsPSJub25lIiBzdHJva2U9IiMwZjE3MjAiIHN0cm9rZS13aWR0aD0iMTQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDwvZz4KPC9zdmc+Cg==", alt: '', width: 30, height: 30 }), state_js_1.state.cfg?.appName || 'GridLeague'), (0, h_js_1.h)('div', { class: 'chips' }, chipFlame, chipShield)), main, (0, h_js_1.h)('nav', { class: 'tabbar', 'aria-label': (0, i18n_js_1.t)('nav.label') }, TABS.map(([href, key, ic]) => (0, h_js_1.h)('a', { class: 'tab', href }, (0, icons_js_1.icon)(ic), (0, i18n_js_1.t)(key)))));
+    shell = (0, h_js_1.h)('div', { class: 'shell' }, state_js_1.state.cfg?.mock ? (0, h_js_1.h)('div', { class: 'demo-banner' }, (0, i18n_js_1.t)(state_js_1.state.cfg.piLive ? 'demo.bannerPi' : 'demo.banner')) : null, (0, h_js_1.h)('header', { class: 'topbar' }, (0, h_js_1.h)('a', { class: 'brand', href: '#/' }, (0, h_js_1.h)('img', { src: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkdyaWRMZWFndWUiPgogIDxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTEyIiBmaWxsPSIjMGYxNzIwIi8+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTYgOTYpIj4KICAgIDxyZWN0IHg9IjAiICAgeT0iMCIgICB3aWR0aD0iOTYiIGhlaWdodD0iOTYiIHJ4PSIyMiIgZmlsbD0iIzFmM2E0ZCIvPgogICAgPHJlY3QgeD0iMTEyIiB5PSIwIiAgIHdpZHRoPSI5NiIgaGVpZ2h0PSI5NiIgcng9IjIyIiBmaWxsPSIjMWYzYTRkIi8+CiAgICA8cmVjdCB4PSIyMjQiIHk9IjAiICAgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiByeD0iMjIiIGZpbGw9IiMzZGQ2YjAiLz4KICAgIDxyZWN0IHg9IjAiICAgeT0iMTEyIiB3aWR0aD0iOTYiIGhlaWdodD0iOTYiIHJ4PSIyMiIgZmlsbD0iIzNkZDZiMCIvPgogICAgPHJlY3QgeD0iMTEyIiB5PSIxMTIiIHdpZHRoPSI5NiIgaGVpZ2h0PSI5NiIgcng9IjIyIiBmaWxsPSIjZmZiNDU0Ii8+CiAgICA8cmVjdCB4PSIyMjQiIHk9IjExMiIgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiByeD0iMjIiIGZpbGw9IiMxZjNhNGQiLz4KICAgIDxyZWN0IHg9IjAiICAgeT0iMjI0IiB3aWR0aD0iOTYiIGhlaWdodD0iOTYiIHJ4PSIyMiIgZmlsbD0iIzFmM2E0ZCIvPgogICAgPHJlY3QgeD0iMTEyIiB5PSIyMjQiIHdpZHRoPSI5NiIgaGVpZ2h0PSI5NiIgcng9IjIyIiBmaWxsPSIjM2RkNmIwIi8+CiAgICA8cmVjdCB4PSIyMjQiIHk9IjIyNCIgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiByeD0iMjIiIGZpbGw9IiMxZjNhNGQiLz4KICAgIDxwYXRoIGQ9Ik0xNDYgMTYwbDE0IDE0IDMwLTMyIiBmaWxsPSJub25lIiBzdHJva2U9IiMwZjE3MjAiIHN0cm9rZS13aWR0aD0iMTQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDwvZz4KPC9zdmc+Cg==", alt: '', width: 30, height: 30 }), state_js_1.state.cfg?.appName || 'GridLeague'), (0, h_js_1.h)('div', { class: 'chips' }, chipFlame, chipShield)), main, (0, h_js_1.h)('nav', { class: 'tabbar', 'aria-label': (0, i18n_js_1.t)('nav.label') }, TABS.map(([href, key, ic]) => (0, h_js_1.h)('a', { class: 'tab', href }, (0, icons_js_1.icon)(ic), (0, i18n_js_1.t)(key)))));
     app.replaceChildren(shell, (0, h_js_1.h)('div', { id: 'toasts', 'aria-live': 'polite' }));
     updateChips();
 }
@@ -1245,7 +1253,7 @@ async function boot() {
         return;
     }
     if (await (0, pi_js_1.sdkReady)())
-        (0, pi_js_1.initPi)(state_js_1.state.cfg);
+        await (0, pi_js_1.initPi)();
     const token = (0, api_js_1.storedToken)();
     if (token) {
         (0, api_js_1.setToken)(token);
@@ -1296,20 +1304,29 @@ function sdkReady(timeoutMs = 4000) {
         setTimeout(() => resolve((0, exports.hasPi)()), timeoutMs);
     });
 }
-function initPi(cfg) {
+let initDone = null;
+/** Pi.init has to finish before Pi.authenticate. The SDK detects the sandbox by itself, so no "sandbox" option is passed. */
+function initPi() {
     if (!(0, exports.hasPi)())
-        return false;
-    try {
-        window.Pi.init({ version: '2.0', sandbox: !!cfg.sandbox });
-        (0, state_js_1.patch)({ piReady: true });
-        return true;
-    }
-    catch (err) {
-        console.warn('Pi.init failed', err);
-        return false;
-    }
+        return Promise.resolve(false);
+    initDone || (initDone = (async () => {
+        try {
+            await window.Pi.init({ version: "2.0" });
+            (0, state_js_1.patch)({ piReady: true });
+            return true;
+        }
+        catch (err) {
+            console.warn('Pi.init failed', err);
+            return false;
+        }
+    })());
+    return initDone;
 }
 const incomplete = [];
+const onIncompletePaymentFound = (payment) => {
+    if (payment?.identifier)
+        incomplete.push(payment.identifier);
+};
 async function settleIncomplete() {
     for (const id of incomplete.splice(0)) {
         try {
@@ -1321,17 +1338,17 @@ async function settleIncomplete() {
     }
 }
 let inFlight = null;
-/** Pi.authenticate -> our server verifies the access token with Pi and returns a session. */
+/**
+ * Pi.authenticate gives an access token. We only keep that token: the uid and username next to it come from the browser,
+ * so they are ignored. The server exchanges the token with Pi App Studio and trusts only the answer.
+ */
 function signIn() {
     if (inFlight)
         return inFlight;
     inFlight = (async () => {
-        if (!(0, exports.hasPi)())
+        if (!(0, exports.hasPi)() || !(await initPi()))
             throw new api_js_1.ApiError(0, 'no_pi');
-        const auth = await window.Pi.authenticate(['username', 'payments'], (payment) => {
-            if (payment?.identifier)
-                incomplete.push(payment.identifier);
-        });
+        const auth = await window.Pi.authenticate(["username"], onIncompletePaymentFound);
         const ref = (() => {
             try {
                 return sessionStorage.getItem('gl:ref') || undefined;
@@ -1352,7 +1369,14 @@ function signIn() {
     return inFlight;
 }
 /** Start a user-to-app payment. Resolves { status: 'completed' | 'cancelled' | 'error', code? }. */
-function pay(item, memo) {
+async function pay(item, memo) {
+    try {
+        // Signing in only asks for the username. The payments permission is requested here, when the player actually buys something.
+        await window.Pi.authenticate(['username', 'payments'], onIncompletePaymentFound);
+    }
+    catch (err) {
+        return { status: 'error', code: String(err?.message || err) };
+    }
     return new Promise((resolve) => {
         let settled = false;
         const done = (v) => {
@@ -2182,7 +2206,8 @@ function shopView() {
         return (0, h_js_1.h)('div', { class: 'card shop-item' }, (0, h_js_1.h)('div', { class: 'shop-ico' }, (0, icons_js_1.icon)(ICON[item.id] || 'star')), (0, h_js_1.h)('div', { class: 'grow' }, (0, h_js_1.h)('h3', null, (0, i18n_js_1.t)(`store.item.${item.id}`)), (0, h_js_1.h)('p', { class: 'muted small' }, (0, i18n_js_1.t)(`store.desc.${item.id}`))), btn);
     }
     function render() {
-        el.replaceChildren((0, h_js_1.h)('h2', null, (0, i18n_js_1.t)('store.title')), (0, h_js_1.h)('p', { class: 'muted' }, (0, i18n_js_1.t)('store.intro')), ...state_js_1.state.cfg.catalog.map(card));
+        const off = state_js_1.state.cfg.payments === false; // no Pi API key on the server: the shop is closed
+        el.replaceChildren((0, h_js_1.h)('h2', null, (0, i18n_js_1.t)('store.title')), (0, h_js_1.h)('p', { class: 'muted' }, (0, i18n_js_1.t)(off ? 'store.off' : 'store.intro')), ...(off ? [] : state_js_1.state.cfg.catalog.map(card)));
     }
     const unsub = (0, state_js_1.subscribe)(() => {
         if (!busy)
@@ -2764,18 +2789,48 @@ function grant(u, item) {
         u.supporter = true;
 }
 // ---------------------------------------------------------------- routes
+// ---------------------------------------------------------------- Pi sign-in
+// Inside Pi Browser the sign-in is the real one: Pi.authenticate gives an access token and Pi App Studio (Pi's login service)
+// checks it with Pi and answers with the player's uid and username. A static page has no server, so the page asks App Studio itself.
+const APP_STUDIO_LOGIN = 'https://backend.appstudio-u7cm9zhmha0ruwv8.piappengine.com/pi/auth/v1/login';
+let realFetch = null;
+let appStudioSession = null; // App Studio's sessionToken: kept in memory only
+const inPiBrowser = () => /PiBrowser/i.test(navigator.userAgent || '') || new URLSearchParams(location.search).get('pi') === '1';
+async function appStudioLogin(accessToken) {
+    if (!realFetch)
+        throw new HttpError(502, 'pi_unavailable');
+    let res;
+    try {
+        res = await realFetch(APP_STUDIO_LOGIN, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ accessToken }) });
+    }
+    catch {
+        throw new HttpError(502, 'pi_unavailable');
+    }
+    if ([400, 401, 403].includes(res.status))
+        throw new HttpError(401, 'pi_auth_failed');
+    if (!res.ok)
+        throw new HttpError(502, 'pi_unavailable');
+    const data = await res.json().catch(() => null);
+    const uid = data?.user?.uid;
+    const username = data?.user?.username;
+    if (typeof uid !== 'string' || !/^[\w-]{1,64}$/.test(uid) || typeof username !== 'string')
+        throw new HttpError(502, 'pi_unavailable');
+    appStudioSession = data.sessionToken ?? null;
+    return { uid, username };
+}
 const PUBLIC = new Set(['/api/config', '/api/auth']);
 const routes = {
     'GET /api/config': () => ({
-        appName: 'GridLeague', version: 'demo', sandbox: true, mock: true, now: Date.now(), day: dayKey(Date.now()), langs: LANGS, catalog: CATALOG,
+        appName: 'GridLeague', version: 'demo', sandbox: true, mock: true, piLive: inPiBrowser(), payments: true, now: Date.now(), day: dayKey(Date.now()), langs: LANGS, catalog: CATALOG,
         maxShields: MAX_SHIELDS, freeHintsPerDay: FREE_HINTS, notifications: false, kinds: KINDS, publicUrl: '',
     }),
-    'POST /api/auth': ({ body }) => {
-        const m = /^mock\.([\w-]{1,40})\.([\w.-]{1,40})$/.exec(String(body.accessToken || ''));
-        if (!m)
-            throw new HttpError(401, 'pi_auth_failed');
-        if (!S.me || S.me.uid !== m[1])
-            S = { ...fresh(), me: newUser(m[1], m[2], body.lang) };
+    'POST /api/auth': async ({ body }) => {
+        const token = String(body.accessToken || '');
+        const m = /^mock\.([\w-]{1,40})\.([\w.-]{1,40})$/.exec(token);
+        // Normal browsers: the pretend sign-in names a local demo player. Pi Browser: only App Studio's answer says who the player is.
+        const who = m && !inPiBrowser() ? { uid: m[1], username: m[2] } : await appStudioLogin(token);
+        if (!S.me || S.me.uid !== who.uid)
+            S = { ...fresh(), me: newUser(who.uid, who.username, body.lang) };
         save();
         return { token: SESSION, user: publicUser(S.me) };
     },
@@ -2873,7 +2928,24 @@ function confirmDialog(amount, memo) {
         document.body.append(overlay);
     });
 }
-function installPi() {
+/** The pretend payment: the demo never charges anything, not even inside Pi Browser. */
+function simulatedPayment(data, cb) {
+    (async () => {
+        const id = `demo-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+        S.payments[id] = { product: data?.metadata?.product, amount: data.amount, approved: false, completed: false };
+        save();
+        cb.onReadyForServerApproval(id);
+        for (let i = 0; i < 50 && !S.payments[id].approved; i++)
+            await new Promise((r) => setTimeout(r, 40));
+        if (!S.payments[id].approved)
+            throw new Error('payment_not_approved');
+        if (!(await confirmDialog(data.amount, data.memo)))
+            return cb.onCancel(id);
+        return cb.onReadyForServerCompletion(id, `demo-tx-${Math.random().toString(16).slice(2, 12)}`);
+    })().catch((err) => cb.onError(err, null));
+}
+/** Normal browsers: a pretend Pi that signs in a local demo player. The real SDK (the page loads it) must never replace it. */
+function installFakePi() {
     let uid = new URLSearchParams(location.search).get('mockuser');
     try {
         uid = uid || localStorage.getItem('gl:mockuser');
@@ -2884,27 +2956,61 @@ function installPi() {
         localStorage.setItem('gl:mockuser', uid);
     }
     catch { /* ignore */ }
-    window.Pi = {
+    const fake = {
         init() { },
         async authenticate() {
             return { accessToken: `mock.${uid}.${uid}`, user: { uid, username: uid } };
         },
-        createPayment(data, cb) {
-            (async () => {
-                const id = `demo-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
-                S.payments[id] = { product: data?.metadata?.product, amount: data.amount, approved: false, completed: false };
-                save();
-                cb.onReadyForServerApproval(id);
-                for (let i = 0; i < 50 && !S.payments[id].approved; i++)
-                    await new Promise((r) => setTimeout(r, 40));
-                if (!S.payments[id].approved)
-                    throw new Error('payment_not_approved');
-                if (!(await confirmDialog(data.amount, data.memo)))
-                    return cb.onCancel(id);
-                return cb.onReadyForServerCompletion(id, `demo-tx-${Math.random().toString(16).slice(2, 12)}`);
-            })().catch((err) => cb.onError(err, null));
-        },
+        createPayment: simulatedPayment,
     };
+    try {
+        Object.defineProperty(window, 'Pi', { configurable: false, enumerable: true, get: () => fake, set() { } });
+    }
+    catch {
+        window.Pi = fake;
+    }
+}
+/** Pi Browser: the real SDK signs the player in (App Studio checks the token, see /api/auth); only the payment stays pretend. */
+function installLivePi() {
+    let real = null;
+    let last = null;
+    const live = {
+        init: (opts) => real.init(opts),
+        async authenticate(scopes, onIncompletePaymentFound) {
+            // Payments are simulated here, so Pi is never asked for the payments permission: reuse the sign-in we already have.
+            const wantsPay = Array.isArray(scopes) && scopes.includes('payments');
+            if (wantsPay && last)
+                return last;
+            last = await real.authenticate(wantsPay ? scopes.filter((x) => x !== 'payments') : scopes, onIncompletePaymentFound);
+            return last;
+        },
+        createPayment: simulatedPayment,
+    };
+    const swap = () => {
+        const sdk = window.Pi;
+        if (!sdk || sdk === live)
+            return Boolean(real);
+        real = sdk;
+        try {
+            window.Pi = live;
+        }
+        catch { /* keep the SDK as it is */ }
+        return true;
+    };
+    if (swap())
+        return;
+    document.getElementById('pi-sdk')?.addEventListener('load', swap);
+    const timer = setInterval(() => {
+        if (swap())
+            clearInterval(timer);
+    }, 50);
+    setTimeout(() => clearInterval(timer), 20000);
+}
+function installPi() {
+    if (inPiBrowser())
+        installLivePi();
+    else
+        installFakePi();
 }
 /** The privacy and terms pages are embedded in the demo file; open them as blob pages. */
 function installLegalLinks() {
@@ -2921,7 +3027,7 @@ function installLegalLinks() {
     });
 }
 function installDemoBackend() {
-    const realFetch = typeof window.fetch === 'function' ? window.fetch.bind(window) : null;
+    realFetch = typeof window.fetch === 'function' ? window.fetch.bind(window) : null;
     window.fetch = async (input, init = {}) => {
         const url = new URL(typeof input === 'string' ? input : input.url, location.href);
         if (!url.pathname.startsWith('/api/')) {
