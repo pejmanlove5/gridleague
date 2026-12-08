@@ -168,7 +168,7 @@ html[dir="rtl"] .back svg { transform: scaleX(-1); }
 .switch::after { content: ""; position: absolute; top: 3px; inset-inline-start: 3px; width: 22px; height: 22px; border-radius: 50%; background: var(--muted); transition: inset-inline-start .15s, background .15s; }
 .switch:checked { background: var(--accent); }
 .switch:checked::after { inset-inline-start: 25px; background: var(--accent-ink); }
-.code { font-family: ui-monospace, Menlo, Consolas, monospace; background: var(--surface2); padding: 2px 8px; border-radius: 8px; direction: ltr; display: inline-block; }
+.code { font-family: ui-monospace, Menlo, Consolas, monospace; background: var(--surface2); padding: 2px 8px; border-radius: 8px; direction: ltr; display: inline-block; max-width: 100%; overflow-wrap: anywhere; }
 
 /* ---- overlays ---- */
 #toasts { position: fixed; bottom: calc(76px + env(safe-area-inset-bottom)); inset-inline: 0; display: flex; flex-direction: column-reverse; align-items: center; gap: 8px; z-index: 30; pointer-events: none; padding: 0 12px; }
@@ -199,6 +199,7 @@ body:has(.shell[data-mode="play"]) #toasts { bottom: calc(18px + env(safe-area-i
 .item svg.i { width: 14px; height: 14px; vertical-align: -2px; color: var(--accent2); }
 .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-inline-end: 6px; }
 .dot.good { background: var(--good); } .dot.bad { background: var(--bad); }
+.diag { white-space: pre-wrap; word-break: break-word; font: 12px/1.5 ui-monospace, Menlo, monospace; direction: ltr; text-align: left; max-height: 40vh; overflow: auto; background: var(--surface2); border-radius: 10px; padding: 10px; margin: 8px 0; }
 
 </style>
   <script id="pi-sdk" src="https://sdk.minepi.com/pi-sdk.js" async></script>
@@ -500,6 +501,25 @@ function createBoard({ kind, puzzle, values, notes, hints = [], onChange }) {
 }
 
 },
+"js/diag.js": function (exports, require, module) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.diagText = void 0;
+exports.diag = diag;
+// A short, token-free log of what the Pi sign-in is doing. When a sign-in gets stuck, the failure dialog shows it,
+// so one screenshot is enough to see which step stopped. Never put tokens or secrets in here.
+const lines = (window.__glDiag || (window.__glDiag = []));
+function diag(message) {
+    lines.push(`${new Date().toISOString().slice(11, 19)} ${String(message).slice(0, 200)}`);
+    if (lines.length > 40)
+        lines.shift();
+}
+const diagText = () => lines.join('\n');
+exports.diagText = diagText;
+window.addEventListener('error', (e) => diag(`page error: ${e.message}`));
+window.addEventListener('unhandledrejection', (e) => diag(`unhandled: ${e.reason?.message || e.reason}`));
+
+},
 "js/h.js": function (exports, require, module) {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
@@ -665,7 +685,7 @@ exports.default = {
     'common.close': 'إغلاق', 'common.cancel': 'إلغاء', 'common.back': 'رجوع', 'common.retry': 'حاول مجددًا',
     'common.error': 'حدث خطأ ما. حاول مرة أخرى.', 'common.offline': 'يبدو أنك غير متصل بالإنترنت.', 'common.copied': 'تم النسخ',
     'time.hm': '{h} س {m} د', 'time.dh': '{d} ي {h} س',
-    'auth.signIn': 'تسجيل الدخول عبر Pi', 'auth.failed': 'لم يكتمل تسجيل الدخول. حاول مرة أخرى.',
+    'auth.signIn': 'تسجيل الدخول عبر Pi', 'auth.failed': 'لم يكتمل تسجيل الدخول. حاول مرة أخرى.', 'auth.working': 'جارٍ تسجيل الدخول عبر Pi…',
     'auth.needPi.title': 'افتح التطبيق في Pi Browser',
     'auth.needPi.body': 'يحتاج الدوري اليومي إلى حسابك في Pi. افتح هذا التطبيق في Pi Browser لتسجيل الدخول. ألغاز التدريب تعمل في أي مكان.',
     'home.heroTitle': 'دوري ألغاز جديد كل يوم',
@@ -737,7 +757,7 @@ exports.default = {
     'common.close': 'Close', 'common.cancel': 'Cancel', 'common.back': 'Back', 'common.retry': 'Try again',
     'common.error': 'Something went wrong. Please try again.', 'common.offline': 'You seem to be offline.', 'common.copied': 'Copied',
     'time.hm': '{h}h {m}m', 'time.dh': '{d}d {h}h',
-    'auth.signIn': 'Sign in with Pi', 'auth.failed': 'Sign-in did not finish. Please try again.',
+    'auth.signIn': 'Sign in with Pi', 'auth.failed': 'Sign-in did not finish. Please try again.', 'auth.working': 'Signing in with Pi…',
     'auth.needPi.title': 'Open in Pi Browser',
     'auth.needPi.body': 'The daily league needs your Pi account. Open this app in Pi Browser to sign in. Practice puzzles work everywhere.',
     'home.heroTitle': 'A fresh puzzle league, every day',
@@ -809,7 +829,7 @@ exports.default = {
     'common.close': 'Cerrar', 'common.cancel': 'Cancelar', 'common.back': 'Atrás', 'common.retry': 'Reintentar',
     'common.error': 'Algo salió mal. Inténtalo de nuevo.', 'common.offline': 'Parece que no tienes conexión.', 'common.copied': 'Copiado',
     'time.hm': '{h} h {m} min', 'time.dh': '{d} d {h} h',
-    'auth.signIn': 'Entrar con Pi', 'auth.failed': 'No se completó el inicio de sesión. Inténtalo de nuevo.',
+    'auth.signIn': 'Entrar con Pi', 'auth.failed': 'No se completó el inicio de sesión. Inténtalo de nuevo.', 'auth.working': 'Iniciando sesión con Pi…',
     'auth.needPi.title': 'Ábrela en Pi Browser',
     'auth.needPi.body': 'La liga diaria necesita tu cuenta de Pi. Abre esta app en Pi Browser para entrar. Los puzzles de práctica funcionan en cualquier lugar.',
     'home.heroTitle': 'Una liga de puzzles nueva cada día',
@@ -880,7 +900,7 @@ exports.default = {
     'common.close': 'بستن', 'common.cancel': 'انصراف', 'common.back': 'بازگشت', 'common.retry': 'تلاش دوباره',
     'common.error': 'مشکلی پیش آمد. دوباره تلاش کن.', 'common.offline': 'به نظر می‌رسد آفلاین هستی.', 'common.copied': 'کپی شد',
     'time.hm': '{h} ساعت و {m} دقیقه', 'time.dh': '{d} روز و {h} ساعت',
-    'auth.signIn': 'ورود با Pi', 'auth.failed': 'ورود کامل نشد. دوباره تلاش کن.',
+    'auth.signIn': 'ورود با Pi', 'auth.failed': 'ورود کامل نشد. دوباره تلاش کن.', 'auth.working': 'در حال ورود با Pi…',
     'auth.needPi.title': 'در Pi Browser باز کن',
     'auth.needPi.body': 'لیگ روزانه به حساب Pi نیاز دارد. برنامه را در Pi Browser باز کن تا وارد شوی. معماهای تمرینی همه‌جا کار می‌کنند.',
     'home.heroTitle': 'هر روز یک لیگ معمای تازه',
@@ -952,7 +972,7 @@ exports.default = {
     'common.close': 'Tutup', 'common.cancel': 'Batal', 'common.back': 'Kembali', 'common.retry': 'Coba lagi',
     'common.error': 'Terjadi kesalahan. Silakan coba lagi.', 'common.offline': 'Sepertinya kamu sedang offline.', 'common.copied': 'Disalin',
     'time.hm': '{h} j {m} mnt', 'time.dh': '{d} hr {h} j',
-    'auth.signIn': 'Masuk dengan Pi', 'auth.failed': 'Proses masuk belum selesai. Silakan coba lagi.',
+    'auth.signIn': 'Masuk dengan Pi', 'auth.failed': 'Proses masuk belum selesai. Silakan coba lagi.', 'auth.working': 'Masuk dengan Pi…',
     'auth.needPi.title': 'Buka di Pi Browser',
     'auth.needPi.body': 'Liga harian memerlukan akun Pi kamu. Buka aplikasi ini di Pi Browser untuk masuk. Puzzle latihan bisa dimainkan di mana saja.',
     'home.heroTitle': 'Liga puzzle baru setiap hari',
@@ -1024,7 +1044,7 @@ exports.default = {
     'common.close': 'Kapat', 'common.cancel': 'İptal', 'common.back': 'Geri', 'common.retry': 'Tekrar dene',
     'common.error': 'Bir şeyler ters gitti. Lütfen tekrar dene.', 'common.offline': 'Çevrimdışı görünüyorsun.', 'common.copied': 'Kopyalandı',
     'time.hm': '{h} sa {m} dk', 'time.dh': '{d} g {h} sa',
-    'auth.signIn': 'Pi ile giriş yap', 'auth.failed': 'Giriş tamamlanamadı. Lütfen tekrar dene.',
+    'auth.signIn': 'Pi ile giriş yap', 'auth.failed': 'Giriş tamamlanamadı. Lütfen tekrar dene.', 'auth.working': 'Pi ile giriş yapılıyor…',
     'auth.needPi.title': 'Pi Browser’da aç',
     'auth.needPi.body': 'Günlük lig için Pi hesabın gerekir. Giriş yapmak için bu uygulamayı Pi Browser’da aç. Alıştırma bulmacaları her yerde çalışır.',
     'home.heroTitle': 'Her gün yeni bir bulmaca ligi',
@@ -1096,7 +1116,7 @@ exports.default = {
     'common.close': 'Đóng', 'common.cancel': 'Hủy', 'common.back': 'Quay lại', 'common.retry': 'Thử lại',
     'common.error': 'Đã xảy ra lỗi. Vui lòng thử lại.', 'common.offline': 'Có vẻ bạn đang ngoại tuyến.', 'common.copied': 'Đã sao chép',
     'time.hm': '{h} g {m} p', 'time.dh': '{d} ng {h} g',
-    'auth.signIn': 'Đăng nhập bằng Pi', 'auth.failed': 'Chưa đăng nhập xong. Vui lòng thử lại.',
+    'auth.signIn': 'Đăng nhập bằng Pi', 'auth.failed': 'Chưa đăng nhập xong. Vui lòng thử lại.', 'auth.working': 'Đang đăng nhập bằng Pi…',
     'auth.needPi.title': 'Mở trong Pi Browser',
     'auth.needPi.body': 'Giải đấu hằng ngày cần tài khoản Pi của bạn. Hãy mở ứng dụng này trong Pi Browser để đăng nhập. Câu đố luyện tập chơi được ở mọi nơi.',
     'home.heroTitle': 'Mỗi ngày một giải đố mới',
@@ -1287,6 +1307,7 @@ exports.initPi = initPi;
 exports.signIn = signIn;
 exports.pay = pay;
 const api_js_1 = require("./api.js");
+const diag_js_1 = require("./diag.js");
 const i18n_js_1 = require("./i18n.js");
 const state_js_1 = require("./state.js");
 const hasPi = () => typeof window.Pi !== 'undefined';
@@ -1304,22 +1325,47 @@ function sdkReady(timeoutMs = 4000) {
         setTimeout(() => resolve((0, exports.hasPi)()), timeoutMs);
     });
 }
+// Pi can stay silent (for example while the app is not verified yet). Every wait has a limit, so the player always gets an answer.
+const limits = () => ({ init: 10000, auth: 90000, ...window.__glPiLimits });
+const why = (err) => err?.code || err?.message || String(err);
+function within(work, ms, code) {
+    return new Promise((resolve, reject) => {
+        const timer = setTimeout(() => reject(new api_js_1.ApiError(0, code)), ms);
+        Promise.resolve(work).then((v) => {
+            clearTimeout(timer);
+            resolve(v);
+        }, (e) => {
+            clearTimeout(timer);
+            reject(e);
+        });
+    });
+}
 let initDone = null;
 /** Pi.init has to finish before Pi.authenticate. The SDK detects the sandbox by itself, so no "sandbox" option is passed. */
 function initPi() {
     if (!(0, exports.hasPi)())
         return Promise.resolve(false);
-    initDone || (initDone = (async () => {
-        try {
-            await window.Pi.init({ version: "2.0" });
-            (0, state_js_1.patch)({ piReady: true });
-            return true;
-        }
-        catch (err) {
-            console.warn('Pi.init failed', err);
-            return false;
-        }
-    })());
+    if (!initDone) {
+        const run = (async () => {
+            await null; // a synchronous throw from Pi.init then lands in the catch below
+            try {
+                (0, diag_js_1.diag)('Pi.init({ version: "2.0" })');
+                await within(window.Pi.init({ version: "2.0" }), limits().init, 'init_timeout');
+                (0, diag_js_1.diag)('Pi.init ok');
+                (0, state_js_1.patch)({ piReady: true });
+                return true;
+            }
+            catch (err) {
+                (0, diag_js_1.diag)(`Pi.init failed: ${why(err)}`);
+                return false;
+            }
+        })();
+        initDone = run;
+        run.then((ok) => {
+            if (!ok && initDone === run)
+                initDone = null; // a failed start may be tried again
+        });
+    }
     return initDone;
 }
 const incomplete = [];
@@ -1346,9 +1392,24 @@ function signIn() {
     if (inFlight)
         return inFlight;
     inFlight = (async () => {
-        if (!(0, exports.hasPi)() || !(await initPi()))
+        const sdk = (0, exports.hasPi)() ? ['init', 'authenticate', 'createPayment'].map((k) => `${k}:${typeof window.Pi[k]}`).join(' ') : 'missing';
+        (0, diag_js_1.diag)(`PiBrowser UA: ${/PiBrowser/i.test(navigator.userAgent) ? 'yes' : 'no'}, framed: ${window.top !== window ? 'yes' : 'no'}, Pi SDK: ${sdk}`);
+        if (!(0, exports.hasPi)())
             throw new api_js_1.ApiError(0, 'no_pi');
-        const auth = await window.Pi.authenticate(["username"], onIncompletePaymentFound);
+        if (!(await initPi()))
+            throw new api_js_1.ApiError(0, 'init_failed');
+        (0, diag_js_1.diag)('Pi.authenticate(["username"]): waiting for Pi');
+        let auth;
+        try {
+            auth = await within((async () => window.Pi.authenticate(["username"], onIncompletePaymentFound))(), limits().auth, 'auth_timeout');
+        }
+        catch (err) {
+            (0, diag_js_1.diag)(`Pi.authenticate failed: ${why(err)}`);
+            throw err;
+        }
+        if (typeof auth?.accessToken !== 'string' || !auth.accessToken)
+            throw new api_js_1.ApiError(0, 'no_token');
+        (0, diag_js_1.diag)('Pi gave an access token');
         const ref = (() => {
             try {
                 return sessionStorage.getItem('gl:ref') || undefined;
@@ -1357,7 +1418,11 @@ function signIn() {
                 return undefined;
             }
         })();
-        const res = await (0, api_js_1.api)('POST', '/api/auth', { accessToken: auth.accessToken, lang: i18n_js_1.lang, ref });
+        const res = await (0, api_js_1.api)('POST', '/api/auth', { accessToken: auth.accessToken, lang: i18n_js_1.lang, ref }).catch((err) => {
+            (0, diag_js_1.diag)(`sign-in check failed: ${why(err)}`);
+            throw err;
+        });
+        (0, diag_js_1.diag)('signed in');
         (0, api_js_1.setToken)(res.token);
         (0, state_js_1.patch)({ user: res.user });
         await settleIncomplete();
@@ -1370,13 +1435,17 @@ function signIn() {
 }
 /** Start a user-to-app payment. Resolves { status: 'completed' | 'cancelled' | 'error', code? }. */
 async function pay(item, memo) {
-    try {
-        // Signing in only asks for the username. The payments permission is requested here, when the player actually buys something.
-        await window.Pi.authenticate(['username', 'payments'], onIncompletePaymentFound);
+    const pretend = window.__glPay; // only the single-file demo sets this: its payments are always pretend, Pi is not involved
+    if (!pretend) {
+        try {
+            // Signing in only asks for the username. The payments permission is requested here, when the player actually buys something.
+            await window.Pi.authenticate(['username', 'payments'], onIncompletePaymentFound);
+        }
+        catch (err) {
+            return { status: 'error', code: String(err?.message || err) };
+        }
     }
-    catch (err) {
-        return { status: 'error', code: String(err?.message || err) };
-    }
+    const createPayment = pretend || ((data, callbacks) => window.Pi.createPayment(data, callbacks));
     return new Promise((resolve) => {
         let settled = false;
         const done = (v) => {
@@ -1386,7 +1455,7 @@ async function pay(item, memo) {
             }
         };
         try {
-            window.Pi.createPayment({ amount: item.amount, memo, metadata: { product: item.id } }, {
+            createPayment({ amount: item.amount, memo, metadata: { product: item.id } }, {
                 onReadyForServerApproval: (paymentId) => {
                     (0, api_js_1.api)('POST', '/api/payments/approve', { paymentId }).catch((e) => done({ status: 'error', code: e.code }));
                 },
@@ -1429,6 +1498,7 @@ exports.rememberReferral = rememberReferral;
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.ensureSignedIn = ensureSignedIn;
+const diag_js_1 = require("./diag.js");
 const h_js_1 = require("./h.js");
 const i18n_js_1 = require("./i18n.js");
 const pi_js_1 = require("./pi.js");
@@ -1446,12 +1516,19 @@ async function ensureSignedIn() {
         });
         return false;
     }
+    (0, ui_js_1.toast)((0, i18n_js_1.t)('auth.working'));
     try {
         await (0, pi_js_1.signIn)();
         return true;
     }
-    catch {
-        (0, ui_js_1.toast)((0, i18n_js_1.t)('auth.failed'), 'bad');
+    catch (err) {
+        (0, diag_js_1.diag)(`sign-in stopped: ${err?.code || err?.message || err}`);
+        // The dialog shows the sign-in log, so a stuck sign-in can be understood from one screenshot.
+        (0, ui_js_1.modal)({
+            title: (0, i18n_js_1.t)('auth.failed'),
+            body: (0, h_js_1.h)('pre', { class: 'diag' }, (0, diag_js_1.diagText)()),
+            actions: [{ label: (0, i18n_js_1.t)('common.close'), primary: true }],
+        });
         return false;
     }
 }
@@ -2126,7 +2203,8 @@ function profileView() {
     }
     function signedIn() {
         const u = state_js_1.state.user;
-        const link = `${state_js_1.state.cfg.publicUrl || location.origin}/?ref=${u.refCode}`;
+        const base = (state_js_1.state.cfg.publicUrl || location.origin).replace(/\/+$/, '');
+        const link = `${base}${base.endsWith('.html') ? '' : '/'}?ref=${u.refCode}`;
         const stat = (label, value) => (0, h_js_1.h)('div', { class: 'stat' }, (0, h_js_1.h)('b', null, (0, i18n_js_1.fmt)(value)), (0, h_js_1.h)('span', { class: 'muted small' }, label));
         return [
             (0, h_js_1.h)('div', { class: 'card row-flex' }, (0, h_js_1.h)('div', { class: 'shop-ico' }, (0, icons_js_1.icon)('user')), (0, h_js_1.h)('div', { class: 'grow' }, (0, h_js_1.h)('h2', null, u.name, u.supporter ? [' ', (0, icons_js_1.icon)('star')] : null), (0, h_js_1.h)('p', { class: 'muted small' }, (0, i18n_js_1.t)('home.streakDays', { n: (0, i18n_js_1.fmt)(u.streak) }))), (0, ui_js_1.tierBadge)(TIERS[u.tier] || 'bronze')),
@@ -2796,16 +2874,26 @@ const APP_STUDIO_LOGIN = 'https://backend.appstudio-u7cm9zhmha0ruwv8.piappengine
 let realFetch = null;
 let appStudioSession = null; // App Studio's sessionToken: kept in memory only
 const inPiBrowser = () => /PiBrowser/i.test(navigator.userAgent || '') || new URLSearchParams(location.search).get('pi') === '1';
+/** One line for the sign-in log that the failure dialog shows (never a token). */
+const note = (message) => {
+    try {
+        (window.__glDiag || (window.__glDiag = [])).push(`${new Date().toISOString().slice(11, 19)} ${message}`);
+    }
+    catch { /* ignore */ }
+};
 async function appStudioLogin(accessToken) {
     if (!realFetch)
         throw new HttpError(502, 'pi_unavailable');
     let res;
     try {
+        note('asking Pi App Studio who this access token belongs to');
         res = await realFetch(APP_STUDIO_LOGIN, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ accessToken }) });
     }
-    catch {
+    catch (err) {
+        note(`App Studio request failed: ${err?.message || err} (offline, blocked or CORS)`);
         throw new HttpError(502, 'pi_unavailable');
     }
+    note(`App Studio answered HTTP ${res.status}`);
     if ([400, 401, 403].includes(res.status))
         throw new HttpError(401, 'pi_auth_failed');
     if (!res.ok)
@@ -2813,16 +2901,18 @@ async function appStudioLogin(accessToken) {
     const data = await res.json().catch(() => null);
     const uid = data?.user?.uid;
     const username = data?.user?.username;
-    if (typeof uid !== 'string' || !/^[\w-]{1,64}$/.test(uid) || typeof username !== 'string')
+    if (typeof uid !== 'string' || !/^[\w-]{1,64}$/.test(uid) || typeof username !== 'string') {
+        note('App Studio answer had no usable user');
         throw new HttpError(502, 'pi_unavailable');
+    }
     appStudioSession = data.sessionToken ?? null;
     return { uid, username };
 }
 const PUBLIC = new Set(['/api/config', '/api/auth']);
 const routes = {
     'GET /api/config': () => ({
-        appName: 'GridLeague', version: 'demo', sandbox: true, mock: true, piLive: inPiBrowser(), payments: true, now: Date.now(), day: dayKey(Date.now()), langs: LANGS, catalog: CATALOG,
-        maxShields: MAX_SHIELDS, freeHintsPerDay: FREE_HINTS, notifications: false, kinds: KINDS, publicUrl: '',
+        appName: 'GridLeague', version: 'demo-2', sandbox: true, mock: true, piLive: inPiBrowser(), payments: true, now: Date.now(), day: dayKey(Date.now()), langs: LANGS, catalog: CATALOG,
+        maxShields: MAX_SHIELDS, freeHintsPerDay: FREE_HINTS, notifications: false, kinds: KINDS, publicUrl: location.href.split(/[?#]/)[0],
     }),
     'POST /api/auth': async ({ body }) => {
         const token = String(body.accessToken || '');
@@ -2970,46 +3060,13 @@ function installFakePi() {
         window.Pi = fake;
     }
 }
-/** Pi Browser: the real SDK signs the player in (App Studio checks the token, see /api/auth); only the payment stays pretend. */
-function installLivePi() {
-    let real = null;
-    let last = null;
-    const live = {
-        init: (opts) => real.init(opts),
-        async authenticate(scopes, onIncompletePaymentFound) {
-            // Payments are simulated here, so Pi is never asked for the payments permission: reuse the sign-in we already have.
-            const wantsPay = Array.isArray(scopes) && scopes.includes('payments');
-            if (wantsPay && last)
-                return last;
-            last = await real.authenticate(wantsPay ? scopes.filter((x) => x !== 'payments') : scopes, onIncompletePaymentFound);
-            return last;
-        },
-        createPayment: simulatedPayment,
-    };
-    const swap = () => {
-        const sdk = window.Pi;
-        if (!sdk || sdk === live)
-            return Boolean(real);
-        real = sdk;
-        try {
-            window.Pi = live;
-        }
-        catch { /* keep the SDK as it is */ }
-        return true;
-    };
-    if (swap())
-        return;
-    document.getElementById('pi-sdk')?.addEventListener('load', swap);
-    const timer = setInterval(() => {
-        if (swap())
-            clearInterval(timer);
-    }, 50);
-    setTimeout(() => clearInterval(timer), 20000);
-}
+/**
+ * Pi Browser: the real Pi SDK is left completely alone (it is not wrapped or replaced) and signs the player in.
+ * Payments are pretend everywhere in the demo: pay() uses window.__glPay instead of Pi.createPayment, so Pi is never asked to charge.
+ */
 function installPi() {
-    if (inPiBrowser())
-        installLivePi();
-    else
+    window.__glPay = simulatedPayment;
+    if (!inPiBrowser())
         installFakePi();
 }
 /** The privacy and terms pages are embedded in the demo file; open them as blob pages. */
@@ -3030,7 +3087,8 @@ function installDemoBackend() {
     realFetch = typeof window.fetch === 'function' ? window.fetch.bind(window) : null;
     window.fetch = async (input, init = {}) => {
         const url = new URL(typeof input === 'string' ? input : input.url, location.href);
-        if (!url.pathname.startsWith('/api/')) {
+        // Only this page's own /api/ calls go to the fake server. Everything else, Pi's SDK included, reaches the real network untouched.
+        if (url.origin !== location.origin || !url.pathname.startsWith('/api/')) {
             if (!realFetch)
                 throw new TypeError('fetch is not available');
             return realFetch(input, init);
